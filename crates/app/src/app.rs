@@ -3605,6 +3605,7 @@ impl App {
         }
         self.proxy_notice();
         self.note_toasts(&ctx);
+        crate::snapshot::capture_tick(&ctx);
         self.poll_snapshot(&ctx);
         if here {
             self.menus(&ctx);

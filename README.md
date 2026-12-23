@@ -19,6 +19,8 @@ telemetry. Your data stays on your computer.
 
 <sub>SonicView is a rebrand of <a href="https://github.com/ahaan-shah/opentern">Opentern</a>, MIT-licensed. Original work by Ahaan Shah.</sub>
 
+<img src="site/media/home-dark.png" alt="SonicView's chart with a Supertrend strategy, a volume profile and MACD, with a row of workspaces" width="900">
+
 </div>
 
 ## Features
@@ -99,6 +101,8 @@ change, or the week's, month's, quarter's, six months', year to date or year's. 
 sector to zoom in, click a tile to open its chart. Your watchlists and the
 agent stay beside it.
 
+<img src="site/media/overview.png" alt="The market overview: the S&P 500 as a heatmap, grouped by sector" width="900">
+
 **Seasonality.** See how the chart's symbol did in every month of every year,
 with a slider to pick the years and a count of rises and falls per month.
 
@@ -142,6 +146,8 @@ Graphite and Snow, Ember and Paper. The moon and sun button switches to the othe
 one of the pair, with a crossfade. Candles, the canvas and volume take the theme's
 colours, and colours you set yourself are kept for the theme you set them in.
 
+<img src="site/media/home-light.png" alt="SonicView in the Sonic Light theme" width="900">
+
 **Everything else.**
 - 9 interface fonts.
 - In English, German, Spanish, French, Portuguese, Swedish, Russian, Hindi, Japanese and Simplified Chinese.
@@ -169,7 +175,7 @@ What the script does on each platform:
 - **macOS:** installs `SonicView.app` (universal, Apple Silicon + Intel) into `/Applications`.
 
 The script checks every download against the release's `SHA256SUMS`. To pin a
-version, set `SONICVIEW_VERSION=0.3.30`.
+version, set `SONICVIEW_VERSION=1.0.0`.
 
 Or download `SonicView-macos-universal.dmg` from the
 [latest release](https://github.com/mistyoxvoid-dotcom/sonicview/releases/latest), open it

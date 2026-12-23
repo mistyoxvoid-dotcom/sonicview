@@ -1,5 +1,19 @@
 # Changelog
 
+## 1.0.0 (2026-12-24)
+
+SonicView is launched as its own app: a rebrand of the open-source Opentern terminal with the SonicView mark, exact wordmark and aqua-to-blue identity, now in a single fresh repository.
+
+### Added
+- **SonicView identity:** the exact SonicView wave mark and `SONICVIEW` wordmark, a new aqua-to-blue app icon for Linux, macOS and Windows, and matching cyan/blue accents.
+- **Sonic Dark and Sonic Light themes:** the default theme pair, with SonicView's brand colours.
+- **SonicView website and README:** the live site at https://mistyoxvoid-dotcom.github.io/sonicview/ and a refreshed README.
+
+### Changed
+- Renamed the app, binary, crates, Python SDK, data and config folders, environment variables (`SONICVIEW_*`), installers and release assets to SonicView.
+- Upgraded `rquickjs` to 0.15 with QuickJS memory-safety fixes.
+- CI: installer checks wait for a published release; macOS jobs use the Intel runner.
+
 ## 0.3.30 (2026-12-22)
 
 Agents can change far more of the app, with a glowing dot showing where they work, their own modes and `/` commands, and lighter, quicker messages; symbol search opens exactly what you type; hotlists cover every crypto exchange; indicator lines can be dashed or dotted; Telegram alerts are easier to read.

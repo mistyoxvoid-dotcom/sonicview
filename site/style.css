@@ -468,3 +468,12 @@ footer a { color: var(--text2); }
 @media (max-width: 860px) {
   .pair-grid { grid-template-columns: 1fr; }
 }
+
+/* Theme-aware hero screenshot: the matching shot for the page's theme. */
+.hero-shot .on-dark { display: none; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .hero-shot .on-light { display: none; }
+  :root:not([data-theme="light"]) .hero-shot .on-dark { display: block; }
+}
+:root[data-theme="dark"] .hero-shot .on-light { display: none; }
+:root[data-theme="dark"] .hero-shot .on-dark { display: block; }

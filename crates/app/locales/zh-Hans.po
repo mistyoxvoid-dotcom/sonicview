@@ -201,6 +201,9 @@ msgstr "市价单没有可移动的价格。"
 msgid "A new agent panel"
 msgstr "全新的智能体面板"
 
+msgid "A new name, the SonicView mark and a fresh aqua-to-blue look across the app, with the themes now called Sonic Dark and Sonic Light."
+msgstr ""
+
 msgid "A sharper, calmer look"
 msgstr "更清晰、更沉静的外观"
 
@@ -1411,6 +1414,9 @@ msgstr "图表类型"
 
 msgid "Charts"
 msgstr "图表"
+
+msgid "Charts and indicators"
+msgstr ""
 
 msgid "Charts download their prices again when you open them. Older minute and hour bars may not come back: data sources only keep recent ones (Yahoo: about a week of 1-minute bars, 60 days of 15-minute). Muhurat and other special sessions recorded live won't come back either."
 msgstr "图表打开时会重新下载价格。较早的分钟和小时 K 线可能无法恢复：数据源只保留近期数据（Yahoo：1 分钟线约一周，15 分钟线 60 天）。实时记录的 Muhurat 等特别时段也无法恢复。"
@@ -3899,6 +3905,9 @@ msgstr "从此来源加载 {0}"
 msgid "Local"
 msgstr "本地"
 
+msgid "Local-first and private"
+msgstr ""
+
 msgid "Lock"
 msgstr "锁定"
 
@@ -4748,6 +4757,9 @@ msgstr "除英语外新增九种语言。默认跟随系统语言，可在设置
 msgid "Nine more drawing tools"
 msgstr "新增九种绘图工具"
 
+msgid "No account and no telemetry: your data, charts, notes and API keys stay on your computer."
+msgstr ""
+
 msgid "No agents yet"
 msgstr "还没有代理"
 
@@ -5107,14 +5119,14 @@ msgstr "持仓量"
 msgid "Open Local Network settings"
 msgstr "打开本地网络设置"
 
-msgid "Open SonicView automatically when your computer starts"
-msgstr "电脑启动时自动打开 SonicView"
-
 msgid "Open Order flow"
 msgstr "打开订单流"
 
 msgid "Open P&L"
 msgstr "浮动盈亏"
+
+msgid "Open SonicView automatically when your computer starts"
+msgstr "电脑启动时自动打开 SonicView"
 
 msgid "Open a symbol in a new workspace"
 msgstr "在新工作区中打开品种"
@@ -5208,59 +5220,6 @@ msgstr "已打开 {0}"
 #, message
 msgid "Opened {0} in the editor"
 msgstr "已在编辑器中打开 {0}"
-
-msgid "SonicView can open when your computer starts: Settings → General → Startup."
-msgstr "电脑启动时可以自动打开 SonicView：设置 → 常规 → 启动。"
-
-msgid "SonicView couldn't start"
-msgstr "SonicView 无法启动"
-
-msgid "SonicView export"
-msgstr "SonicView 导出文件"
-
-msgid "SonicView hit an internal error running this script."
-msgstr "SonicView 运行此脚本时出现内部错误。"
-
-msgid "SonicView in your language"
-msgstr "SonicView 支持您的语言"
-
-msgid "SonicView is already open."
-msgstr "SonicView 已经打开。"
-
-msgid "SonicView is open in another window. Close it, then import."
-msgstr "SonicView 已在另一个窗口打开。请关闭后再导入。"
-
-msgid "SonicView is up to date"
-msgstr "SonicView 已是最新版本"
-
-msgid "SonicView isn't allowed to replace itself where it's installed."
-msgstr "SonicView 没有权限在其安装位置替换自身。"
-
-msgid "SonicView now looks for a new release every 6 hours, not only when it starts."
-msgstr "SonicView 现在每 6 小时检查一次新版本，而不仅在启动时。"
-
-msgid "SonicView {0}"
-msgstr ""
-
-msgid "SonicView {0} is available. Click to update."
-msgstr "SonicView {0} 可用。点击更新。"
-
-msgid "SonicView {0} is available. {why}."
-msgstr "SonicView {0} 可用。{why}。"
-
-msgid "SonicView {0} is installed. Click to restart."
-msgstr "SonicView {0} 已安装。点击重启。"
-
-#, message
-msgid "SonicView {0} is installed. Restart to use it."
-msgstr "SonicView {0} 已安装。重启后生效。"
-
-#, message
-msgid "SonicView {0} is ready to install from the rail."
-msgstr "SonicView {0} 可从侧边栏安装。"
-
-msgid "SonicView {version}"
-msgstr ""
 
 msgid "Open|price"
 msgstr "开盘"
@@ -5564,6 +5523,9 @@ msgstr "固定"
 msgid "Pin files to the top, drag tabs into order, and open the file you closed last again."
 msgstr "把文件固定在顶部，拖动标签页排序，并重新打开上次关闭的文件。"
 
+msgid "Pine Script-compatible scripting plus Python, Luau, JavaScript and TypeScript, with the Editor, debugger and Strategy Report beside it."
+msgstr ""
+
 msgid "Pine functions in loops, one-cancels-the-other orders and Heikin Ashi fills match TradingView, and alerts no longer fire on a late price."
 msgstr "循环中的 Pine 函数、二择一委托单以及平均 K 线上的成交都与 TradingView 一致，警报也不再因迟到的价格而触发。"
 
@@ -5575,6 +5537,9 @@ msgstr "与 TradingView 一致的 Pine 绘图"
 
 msgid "Pine, Luau and JavaScript scripts stay sealed inside SonicView. They are safer alternatives."
 msgstr "Pine、Luau 和 JavaScript 脚本被隔离在 SonicView 内，是更安全的选择。"
+
+msgid "Pine, Python and more"
+msgstr ""
 
 msgid "Ping"
 msgstr "短音"
@@ -7056,6 +7021,59 @@ msgstr "要记住的内容"
 msgid "Something went wrong in the run."
 msgstr "运行中出现问题。"
 
+msgid "SonicView can open when your computer starts: Settings → General → Startup."
+msgstr "电脑启动时可以自动打开 SonicView：设置 → 常规 → 启动。"
+
+msgid "SonicView couldn't start"
+msgstr "SonicView 无法启动"
+
+msgid "SonicView export"
+msgstr "SonicView 导出文件"
+
+msgid "SonicView hit an internal error running this script."
+msgstr "SonicView 运行此脚本时出现内部错误。"
+
+msgid "SonicView in your language"
+msgstr "SonicView 支持您的语言"
+
+msgid "SonicView is already open."
+msgstr "SonicView 已经打开。"
+
+msgid "SonicView is open in another window. Close it, then import."
+msgstr "SonicView 已在另一个窗口打开。请关闭后再导入。"
+
+msgid "SonicView is up to date"
+msgstr "SonicView 已是最新版本"
+
+msgid "SonicView isn't allowed to replace itself where it's installed."
+msgstr "SonicView 没有权限在其安装位置替换自身。"
+
+msgid "SonicView now looks for a new release every 6 hours, not only when it starts."
+msgstr "SonicView 现在每 6 小时检查一次新版本，而不仅在启动时。"
+
+msgid "SonicView {0}"
+msgstr ""
+
+msgid "SonicView {0} is available. Click to update."
+msgstr "SonicView {0} 可用。点击更新。"
+
+msgid "SonicView {0} is available. {why}."
+msgstr "SonicView {0} 可用。{why}。"
+
+msgid "SonicView {0} is installed. Click to restart."
+msgstr "SonicView {0} 已安装。点击重启。"
+
+#, message
+msgid "SonicView {0} is installed. Restart to use it."
+msgstr "SonicView {0} 已安装。重启后生效。"
+
+#, message
+msgid "SonicView {0} is ready to install from the rail."
+msgstr "SonicView {0} 可从侧边栏安装。"
+
+msgid "SonicView {version}"
+msgstr ""
+
 msgid "Sort by name"
 msgstr "按名称排序"
 
@@ -7900,6 +7918,9 @@ msgstr "交易时段"
 msgid "TradingView's Pine libraries"
 msgstr "TradingView 的 Pine 库"
 
+msgid "TradingView-style charts, 103 built-in indicators, 27 drawing tools and workspaces that keep their own layouts."
+msgstr ""
+
 msgid "Traditional"
 msgstr "传统"
 
@@ -8486,6 +8507,9 @@ msgstr "暂时等权：有成分股缺少股本数据。"
 
 msgid "Weighting"
 msgstr "加权方式"
+
+msgid "Welcome to SonicView"
+msgstr ""
 
 msgid "What do you trade?"
 msgstr "你交易什么？"

@@ -201,6 +201,9 @@ msgstr "Una orden a mercado no tiene precio que mover."
 msgid "A new agent panel"
 msgstr "Un nuevo panel de agentes"
 
+msgid "A new name, the SonicView mark and a fresh aqua-to-blue look across the app, with the themes now called Sonic Dark and Sonic Light."
+msgstr ""
+
 msgid "A sharper, calmer look"
 msgstr "Un aspecto más nítido y sereno"
 
@@ -1411,6 +1414,9 @@ msgstr "Tipo de gráfico"
 
 msgid "Charts"
 msgstr "Gráficos"
+
+msgid "Charts and indicators"
+msgstr ""
 
 msgid "Charts download their prices again when you open them. Older minute and hour bars may not come back: data sources only keep recent ones (Yahoo: about a week of 1-minute bars, 60 days of 15-minute). Muhurat and other special sessions recorded live won't come back either."
 msgstr "Los gráficos vuelven a descargar sus precios al abrirlos. Es posible que las barras antiguas de minutos y horas no se recuperen: las fuentes solo guardan las recientes (Yahoo: una semana de barras de 1 minuto, 60 días de 15 minutos). Las sesiones Muhurat y otras especiales grabadas en vivo tampoco se recuperan."
@@ -3899,6 +3905,9 @@ msgstr "Carga {0} desde esta fuente"
 msgid "Local"
 msgstr "Local"
 
+msgid "Local-first and private"
+msgstr ""
+
 msgid "Lock"
 msgstr "Bloquear"
 
@@ -4748,6 +4757,9 @@ msgstr "Nueve idiomas además del inglés. Sigue el de tu sistema; elige otro en
 msgid "Nine more drawing tools"
 msgstr "Nueve herramientas de dibujo más"
 
+msgid "No account and no telemetry: your data, charts, notes and API keys stay on your computer."
+msgstr ""
+
 msgid "No agents yet"
 msgstr "Aún no hay agentes"
 
@@ -5107,14 +5119,14 @@ msgstr "Interés abierto"
 msgid "Open Local Network settings"
 msgstr "Abrir ajustes de red local"
 
-msgid "Open SonicView automatically when your computer starts"
-msgstr "Abrir SonicView automáticamente al encender el ordenador"
-
 msgid "Open Order flow"
 msgstr "Abrir el flujo de órdenes"
 
 msgid "Open P&L"
 msgstr "PyG abierta"
+
+msgid "Open SonicView automatically when your computer starts"
+msgstr "Abrir SonicView automáticamente al encender el ordenador"
 
 msgid "Open a symbol in a new workspace"
 msgstr "Abrir un símbolo en un espacio nuevo"
@@ -5208,59 +5220,6 @@ msgstr "Abrió {0}"
 #, message
 msgid "Opened {0} in the editor"
 msgstr "Abrió {0} en el editor"
-
-msgid "SonicView can open when your computer starts: Settings → General → Startup."
-msgstr "SonicView puede abrirse al encender el ordenador: Ajustes → General → Inicio."
-
-msgid "SonicView couldn't start"
-msgstr "SonicView no pudo iniciarse"
-
-msgid "SonicView export"
-msgstr "Exportación de SonicView"
-
-msgid "SonicView hit an internal error running this script."
-msgstr "SonicView encontró un error interno al ejecutar este script."
-
-msgid "SonicView in your language"
-msgstr "SonicView en tu idioma"
-
-msgid "SonicView is already open."
-msgstr "SonicView ya está abierto."
-
-msgid "SonicView is open in another window. Close it, then import."
-msgstr "SonicView está abierto en otra ventana. Ciérrala e importa después."
-
-msgid "SonicView is up to date"
-msgstr "SonicView está actualizado"
-
-msgid "SonicView isn't allowed to replace itself where it's installed."
-msgstr "SonicView no tiene permiso para reemplazarse donde está instalado."
-
-msgid "SonicView now looks for a new release every 6 hours, not only when it starts."
-msgstr "SonicView ahora busca una nueva versión cada 6 horas, no solo al iniciarse."
-
-msgid "SonicView {0}"
-msgstr ""
-
-msgid "SonicView {0} is available. Click to update."
-msgstr "SonicView {0} está disponible. Haz clic para actualizar."
-
-msgid "SonicView {0} is available. {why}."
-msgstr "SonicView {0} está disponible. {why}."
-
-msgid "SonicView {0} is installed. Click to restart."
-msgstr "SonicView {0} está instalado. Haz clic para reiniciar."
-
-#, message
-msgid "SonicView {0} is installed. Restart to use it."
-msgstr "SonicView {0} está instalado. Reinicia para usarlo."
-
-#, message
-msgid "SonicView {0} is ready to install from the rail."
-msgstr "SonicView {0} está listo para instalarse desde la barra."
-
-msgid "SonicView {version}"
-msgstr ""
 
 msgid "Open|price"
 msgstr "Apertura"
@@ -5564,6 +5523,9 @@ msgstr "Fijar"
 msgid "Pin files to the top, drag tabs into order, and open the file you closed last again."
 msgstr "Fija archivos arriba, arrastra las pestañas para ordenarlas y vuelve a abrir el último archivo cerrado."
 
+msgid "Pine Script-compatible scripting plus Python, Luau, JavaScript and TypeScript, with the Editor, debugger and Strategy Report beside it."
+msgstr ""
+
 msgid "Pine functions in loops, one-cancels-the-other orders and Heikin Ashi fills match TradingView, and alerts no longer fire on a late price."
 msgstr "Las funciones de Pine en bucles, las órdenes en las que una cancela la otra y las ejecuciones en Heikin Ashi coinciden con TradingView, y las alertas ya no se activan con un precio atrasado."
 
@@ -5575,6 +5537,9 @@ msgstr "Gráficos de Pine como en TradingView"
 
 msgid "Pine, Luau and JavaScript scripts stay sealed inside SonicView. They are safer alternatives."
 msgstr "Los scripts de Pine, Luau y JavaScript quedan aislados dentro de SonicView. Son alternativas más seguras."
+
+msgid "Pine, Python and more"
+msgstr ""
 
 msgid "Ping"
 msgstr "Ping"
@@ -7056,6 +7021,59 @@ msgstr "Algo para recordar"
 msgid "Something went wrong in the run."
 msgstr "Algo salió mal en la ejecución."
 
+msgid "SonicView can open when your computer starts: Settings → General → Startup."
+msgstr "SonicView puede abrirse al encender el ordenador: Ajustes → General → Inicio."
+
+msgid "SonicView couldn't start"
+msgstr "SonicView no pudo iniciarse"
+
+msgid "SonicView export"
+msgstr "Exportación de SonicView"
+
+msgid "SonicView hit an internal error running this script."
+msgstr "SonicView encontró un error interno al ejecutar este script."
+
+msgid "SonicView in your language"
+msgstr "SonicView en tu idioma"
+
+msgid "SonicView is already open."
+msgstr "SonicView ya está abierto."
+
+msgid "SonicView is open in another window. Close it, then import."
+msgstr "SonicView está abierto en otra ventana. Ciérrala e importa después."
+
+msgid "SonicView is up to date"
+msgstr "SonicView está actualizado"
+
+msgid "SonicView isn't allowed to replace itself where it's installed."
+msgstr "SonicView no tiene permiso para reemplazarse donde está instalado."
+
+msgid "SonicView now looks for a new release every 6 hours, not only when it starts."
+msgstr "SonicView ahora busca una nueva versión cada 6 horas, no solo al iniciarse."
+
+msgid "SonicView {0}"
+msgstr ""
+
+msgid "SonicView {0} is available. Click to update."
+msgstr "SonicView {0} está disponible. Haz clic para actualizar."
+
+msgid "SonicView {0} is available. {why}."
+msgstr "SonicView {0} está disponible. {why}."
+
+msgid "SonicView {0} is installed. Click to restart."
+msgstr "SonicView {0} está instalado. Haz clic para reiniciar."
+
+#, message
+msgid "SonicView {0} is installed. Restart to use it."
+msgstr "SonicView {0} está instalado. Reinicia para usarlo."
+
+#, message
+msgid "SonicView {0} is ready to install from the rail."
+msgstr "SonicView {0} está listo para instalarse desde la barra."
+
+msgid "SonicView {version}"
+msgstr ""
+
 msgid "Sort by name"
 msgstr "Ordenar por nombre"
 
@@ -7900,6 +7918,9 @@ msgstr "Sesiones de mercado"
 msgid "TradingView's Pine libraries"
 msgstr "Las bibliotecas Pine de TradingView"
 
+msgid "TradingView-style charts, 103 built-in indicators, 27 drawing tools and workspaces that keep their own layouts."
+msgstr ""
+
 msgid "Traditional"
 msgstr "Tradicional"
 
@@ -8486,6 +8507,9 @@ msgstr "Con el mismo peso por ahora: falta el número de acciones de un miembro.
 
 msgid "Weighting"
 msgstr "Ponderación"
+
+msgid "Welcome to SonicView"
+msgstr ""
 
 msgid "What do you trade?"
 msgstr "¿En qué operas?"

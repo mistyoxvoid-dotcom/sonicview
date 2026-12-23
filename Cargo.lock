@@ -4895,7 +4895,7 @@ dependencies = [
 
 [[package]]
 name = "sonicview"
-version = "0.3.30"
+version = "1.0.0"
 dependencies = [
  "arboard",
  "base64 0.22.1",
@@ -4946,7 +4946,7 @@ dependencies = [
 
 [[package]]
 name = "sonicview-core"
-version = "0.3.30"
+version = "1.0.0"
 dependencies = [
  "chacha20poly1305 0.10.1",
  "directories",
@@ -4970,7 +4970,7 @@ dependencies = [
 
 [[package]]
 name = "sonicview-data"
-version = "0.3.30"
+version = "1.0.0"
 dependencies = [
  "crc32fast",
  "crossbeam-channel",
@@ -4986,7 +4986,7 @@ dependencies = [
 
 [[package]]
 name = "sonicview-engine"
-version = "0.3.30"
+version = "1.0.0"
 dependencies = [
  "jiff",
  "rayon",
@@ -4997,11 +4997,11 @@ dependencies = [
 
 [[package]]
 name = "sonicview-i18n-macros"
-version = "0.3.30"
+version = "1.0.0"
 
 [[package]]
 name = "sonicview-pine"
-version = "0.3.30"
+version = "1.0.0"
 dependencies = [
  "fancy-regex",
  "jiff",
@@ -5014,7 +5014,7 @@ dependencies = [
 
 [[package]]
 name = "sonicview-script"
-version = "0.3.30"
+version = "1.0.0"
 dependencies = [
  "crossbeam-channel",
  "jiff",
@@ -5032,7 +5032,7 @@ dependencies = [
 
 [[package]]
 name = "sonicview-series"
-version = "0.3.30"
+version = "1.0.0"
 dependencies = [
  "jiff",
  "serde",

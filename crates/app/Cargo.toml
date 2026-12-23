@@ -25,13 +25,13 @@ jiff = "0.2.37"
 lettre = { version = "0.11.23", default-features = false, features = ["smtp-transport", "builder", "rustls-tls", "hostname"] }
 notify = "9.0.0"
 notify-rust = "4"
-sonicview-core = { version = "0.3.30", path = "../core" }
-sonicview-data = { version = "0.3.30", path = "../data" }
-sonicview-engine = { version = "0.3.30", path = "../engine" }
-sonicview-i18n-macros = { version = "0.3.30", path = "../i18n-macros" }
-sonicview-pine = { version = "0.3.30", path = "../pine" }
-sonicview-script = { version = "0.3.30", path = "../script" }
-sonicview-series = { version = "0.3.30", path = "../series" }
+sonicview-core = { version = "1.0.0", path = "../core" }
+sonicview-data = { version = "1.0.0", path = "../data" }
+sonicview-engine = { version = "1.0.0", path = "../engine" }
+sonicview-i18n-macros = { version = "1.0.0", path = "../i18n-macros" }
+sonicview-pine = { version = "1.0.0", path = "../pine" }
+sonicview-script = { version = "1.0.0", path = "../script" }
+sonicview-series = { version = "1.0.0", path = "../series" }
 # The packed colour emoji (emoji.rs); already in the tree.
 flate2 = "1.1"
 # Fonts on the computer, as fallbacks for scripts the bundled ones lack

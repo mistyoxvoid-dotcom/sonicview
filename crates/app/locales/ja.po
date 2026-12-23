@@ -201,6 +201,9 @@ msgstr "成行注文には動かす価格がありません。"
 msgid "A new agent panel"
 msgstr "新しいエージェントパネル"
 
+msgid "A new name, the SonicView mark and a fresh aqua-to-blue look across the app, with the themes now called Sonic Dark and Sonic Light."
+msgstr ""
+
 msgid "A sharper, calmer look"
 msgstr "よりくっきり、落ち着いた見た目"
 
@@ -1411,6 +1414,9 @@ msgstr "チャートタイプ"
 
 msgid "Charts"
 msgstr "チャート"
+
+msgid "Charts and indicators"
+msgstr ""
 
 msgid "Charts download their prices again when you open them. Older minute and hour bars may not come back: data sources only keep recent ones (Yahoo: about a week of 1-minute bars, 60 days of 15-minute). Muhurat and other special sessions recorded live won't come back either."
 msgstr "チャートを開くと価格を再ダウンロードします。古い分足・時間足は戻らないことがあります。データ元は直近分しか保持しません(Yahoo: 1分足は約1週間、15分足は60日)。ライブで記録したムフーラト等の特別セッションも戻りません。"
@@ -3899,6 +3905,9 @@ msgstr "このソースから {0} を読み込みます"
 msgid "Local"
 msgstr "ローカル"
 
+msgid "Local-first and private"
+msgstr ""
+
 msgid "Lock"
 msgstr "ロック"
 
@@ -4748,6 +4757,9 @@ msgstr "英語のほかに9言語に対応しました。システムの言語�
 msgid "Nine more drawing tools"
 msgstr "描画ツールが9つ追加"
 
+msgid "No account and no telemetry: your data, charts, notes and API keys stay on your computer."
+msgstr ""
+
 msgid "No agents yet"
 msgstr "エージェントはまだありません"
 
@@ -5107,14 +5119,14 @@ msgstr "オープンインタレスト"
 msgid "Open Local Network settings"
 msgstr "ローカルネットワーク設定を開く"
 
-msgid "Open SonicView automatically when your computer starts"
-msgstr "コンピューターの起動時に SonicView を自動で開く"
-
 msgid "Open Order flow"
 msgstr "オーダーフローを開く"
 
 msgid "Open P&L"
 msgstr "評価損益"
+
+msgid "Open SonicView automatically when your computer starts"
+msgstr "コンピューターの起動時に SonicView を自動で開く"
 
 msgid "Open a symbol in a new workspace"
 msgstr "銘柄を新しいワークスペースで開く"
@@ -5208,59 +5220,6 @@ msgstr "{0}を開きました"
 #, message
 msgid "Opened {0} in the editor"
 msgstr "{0}をエディターで開きました"
-
-msgid "SonicView can open when your computer starts: Settings → General → Startup."
-msgstr "コンピューターの起動時に SonicView を開けます: 設定 → 一般 → 起動。"
-
-msgid "SonicView couldn't start"
-msgstr "SonicViewを起動できませんでした"
-
-msgid "SonicView export"
-msgstr "SonicViewエクスポート"
-
-msgid "SonicView hit an internal error running this script."
-msgstr "このスクリプトの実行中に SonicView で内部エラーが発生しました。"
-
-msgid "SonicView in your language"
-msgstr "あなたの言語で使える SonicView"
-
-msgid "SonicView is already open."
-msgstr "SonicView はすでに開いています。"
-
-msgid "SonicView is open in another window. Close it, then import."
-msgstr "SonicViewが別のウィンドウで開いています。閉じてからインポートしてください。"
-
-msgid "SonicView is up to date"
-msgstr "SonicViewは最新です"
-
-msgid "SonicView isn't allowed to replace itself where it's installed."
-msgstr "SonicView はインストール先で自分自身を置き換える権限がありません。"
-
-msgid "SonicView now looks for a new release every 6 hours, not only when it starts."
-msgstr "SonicView は起動時だけでなく、6 時間ごとに新しいリリースを確認するようになりました。"
-
-msgid "SonicView {0}"
-msgstr ""
-
-msgid "SonicView {0} is available. Click to update."
-msgstr "SonicView {0}が利用できます。クリックで更新します。"
-
-msgid "SonicView {0} is available. {why}."
-msgstr "SonicView {0}が利用できます。{why}。"
-
-msgid "SonicView {0} is installed. Click to restart."
-msgstr "SonicView {0}をインストールしました。クリックで再起動します。"
-
-#, message
-msgid "SonicView {0} is installed. Restart to use it."
-msgstr "SonicView {0}をインストールしました。再起動すると使えます。"
-
-#, message
-msgid "SonicView {0} is ready to install from the rail."
-msgstr "SonicView {0}はサイドのバーからインストールできます。"
-
-msgid "SonicView {version}"
-msgstr ""
 
 msgid "Open|price"
 msgstr "始値"
@@ -5564,6 +5523,9 @@ msgstr "ピン留め"
 msgid "Pin files to the top, drag tabs into order, and open the file you closed last again."
 msgstr "ファイルを上にピン留めし、タブをドラッグで並べ替え、最後に閉じたファイルを開き直せます。"
 
+msgid "Pine Script-compatible scripting plus Python, Luau, JavaScript and TypeScript, with the Editor, debugger and Strategy Report beside it."
+msgstr ""
+
 msgid "Pine functions in loops, one-cancels-the-other orders and Heikin Ashi fills match TradingView, and alerts no longer fire on a late price."
 msgstr "ループ内の Pine 関数、OCO 注文、平均足での約定が TradingView と一致し、遅れて届いた価格でアラートが発火することもなくなりました。"
 
@@ -5575,6 +5537,9 @@ msgstr "TradingView と同じ Pine のプロット"
 
 msgid "Pine, Luau and JavaScript scripts stay sealed inside SonicView. They are safer alternatives."
 msgstr "Pine、Luau、JavaScriptのスクリプトはSonicView内に隔離されます。より安全な選択肢です。"
+
+msgid "Pine, Python and more"
+msgstr ""
 
 msgid "Ping"
 msgstr "ピン"
@@ -7056,6 +7021,59 @@ msgstr "メモしておきたいこと"
 msgid "Something went wrong in the run."
 msgstr "実行中に問題が発生しました。"
 
+msgid "SonicView can open when your computer starts: Settings → General → Startup."
+msgstr "コンピューターの起動時に SonicView を開けます: 設定 → 一般 → 起動。"
+
+msgid "SonicView couldn't start"
+msgstr "SonicViewを起動できませんでした"
+
+msgid "SonicView export"
+msgstr "SonicViewエクスポート"
+
+msgid "SonicView hit an internal error running this script."
+msgstr "このスクリプトの実行中に SonicView で内部エラーが発生しました。"
+
+msgid "SonicView in your language"
+msgstr "あなたの言語で使える SonicView"
+
+msgid "SonicView is already open."
+msgstr "SonicView はすでに開いています。"
+
+msgid "SonicView is open in another window. Close it, then import."
+msgstr "SonicViewが別のウィンドウで開いています。閉じてからインポートしてください。"
+
+msgid "SonicView is up to date"
+msgstr "SonicViewは最新です"
+
+msgid "SonicView isn't allowed to replace itself where it's installed."
+msgstr "SonicView はインストール先で自分自身を置き換える権限がありません。"
+
+msgid "SonicView now looks for a new release every 6 hours, not only when it starts."
+msgstr "SonicView は起動時だけでなく、6 時間ごとに新しいリリースを確認するようになりました。"
+
+msgid "SonicView {0}"
+msgstr ""
+
+msgid "SonicView {0} is available. Click to update."
+msgstr "SonicView {0}が利用できます。クリックで更新します。"
+
+msgid "SonicView {0} is available. {why}."
+msgstr "SonicView {0}が利用できます。{why}。"
+
+msgid "SonicView {0} is installed. Click to restart."
+msgstr "SonicView {0}をインストールしました。クリックで再起動します。"
+
+#, message
+msgid "SonicView {0} is installed. Restart to use it."
+msgstr "SonicView {0}をインストールしました。再起動すると使えます。"
+
+#, message
+msgid "SonicView {0} is ready to install from the rail."
+msgstr "SonicView {0}はサイドのバーからインストールできます。"
+
+msgid "SonicView {version}"
+msgstr ""
+
 msgid "Sort by name"
 msgstr "名前順"
 
@@ -7900,6 +7918,9 @@ msgstr "取引セッション"
 msgid "TradingView's Pine libraries"
 msgstr "TradingViewのPineライブラリ"
 
+msgid "TradingView-style charts, 103 built-in indicators, 27 drawing tools and workspaces that keep their own layouts."
+msgstr ""
+
 msgid "Traditional"
 msgstr "従来型"
 
@@ -8486,6 +8507,9 @@ msgstr "株式数のない構成銘柄があるため、当面は均等ウェイ
 
 msgid "Weighting"
 msgstr "加重方法"
+
+msgid "Welcome to SonicView"
+msgstr ""
 
 msgid "What do you trade?"
 msgstr "何を取引しますか?"

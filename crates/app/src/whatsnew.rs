@@ -33,6 +33,41 @@ pub struct Notes {
 /// changed and why it helps, not how it works.
 pub const RELEASES: &[Notes] = &[
     Notes {
+        version: "1.0.0",
+        items: &[
+            Item {
+                icon: ph::FIRE,
+                title: nt!("Welcome to SonicView"),
+                body: nt!(
+                    "A new name, the SonicView mark and a fresh aqua-to-blue look across the app, with the themes now called Sonic Dark and Sonic Light."
+                ),
+                image: None,
+            },
+            Item {
+                icon: ph::MAGNIFYING_GLASS,
+                title: nt!("Charts and indicators"),
+                body: nt!(
+                    "TradingView-style charts, 103 built-in indicators, 27 drawing tools and workspaces that keep their own layouts."
+                ),
+                image: None,
+            },
+            Item {
+                icon: ph::TERMINAL_WINDOW,
+                title: nt!("Pine, Python and more"),
+                body: nt!(
+                    "Pine Script-compatible scripting plus Python, Luau, JavaScript and TypeScript, with the Editor, debugger and Strategy Report beside it."
+                ),
+                image: None,
+            },
+            Item {
+                icon: ph::CURSOR_CLICK,
+                title: nt!("Local-first and private"),
+                body: nt!("No account and no telemetry: your data, charts, notes and API keys stay on your computer."),
+                image: None,
+            },
+        ],
+    },
+    Notes {
         version: "0.3.30",
         items: &[
             Item {

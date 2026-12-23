@@ -13,6 +13,42 @@ pub enum Snap {
     Agent,
 }
 
+/// For documentation screenshots: `SONICVIEW_CAPTURE=<file.png>` saves the
+/// whole window once the app has settled (`SONICVIEW_CAPTURE_AFTER` seconds,
+/// default 5) and quits.
+pub(crate) fn capture_tick(ctx: &egui::Context) {
+    let Ok(path) = std::env::var("SONICVIEW_CAPTURE") else {
+        return;
+    };
+    use std::sync::atomic::{AtomicBool, Ordering};
+    static START: std::sync::OnceLock<f64> = std::sync::OnceLock::new();
+    static ASKED: AtomicBool = AtomicBool::new(false);
+    let after: f64 = std::env::var("SONICVIEW_CAPTURE_AFTER")
+        .ok()
+        .and_then(|v| v.parse().ok())
+        .unwrap_or(5.0);
+    let t = ctx.input(|i| i.time);
+    let start = *START.get_or_init(|| t);
+    if !ASKED.load(Ordering::Relaxed) && t >= start + after {
+        ASKED.store(true, Ordering::Relaxed);
+        ctx.send_viewport_cmd(egui::ViewportCommand::Screenshot(egui::UserData::default()));
+        ctx.request_repaint();
+        return;
+    }
+    let image = ctx.input(|i| {
+        i.events.iter().find_map(|e| match e {
+            egui::Event::Screenshot { image, .. } => Some(image.clone()),
+            _ => None,
+        })
+    });
+    if let Some(image) = image {
+        if let Ok(bytes) = png_bytes(&image) {
+            let _ = std::fs::write(&path, bytes);
+        }
+        std::process::exit(0);
+    }
+}
+
 impl App {
     /// Asks the window for a screenshot; the chart area is cut from it
     /// when it arrives (next frame or so).
