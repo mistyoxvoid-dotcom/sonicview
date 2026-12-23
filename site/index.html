@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SonicView · A fast, local-first market analysis terminal</title>
+<meta name="description" content="TradingView-style charts, TradingView's built-in indicators, Pine Script-compatible scripting, backtests checked trade for trade against TradingView's Strategy Report, and paper trading, in a native app for Linux, macOS and Windows. Free and open source.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#14181F">
+<link rel="canonical" href="https://mistyoxvoid-dotcom.github.io/sonicview/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SonicView">
+<meta property="og:url" content="https://mistyoxvoid-dotcom.github.io/sonicview/">
+<meta property="og:title" content="SonicView">
+<meta property="og:description" content="TradingView-style charts, Pine Script and backtests in a fast native app for Linux, macOS and Windows. Free and open source.">
+<meta property="og:image" content="https://mistyoxvoid-dotcom.github.io/sonicview/media/card.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="SonicView: your markets, on your machine. A BTCUSDT chart with indicators and a strategy.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="SonicView">
+<meta name="twitter:description" content="TradingView-style charts, Pine Script and backtests in a fast native app. Free and open source.">
+<meta name="twitter:image" content="https://mistyoxvoid-dotcom.github.io/sonicview/media/card.png">
+<meta name="twitter:image:alt" content="SonicView: your markets, on your machine. A BTCUSDT chart with indicators and a strategy.">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/Figtree-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/PlusJakartaSans-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/PlusJakartaSans-SemiBoldItalic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script>
+  // Before first paint, so a saved light/dark choice never flashes.
+  (() => {
+    const r = document.documentElement;
+    try { const t = localStorage.getItem("theme"); if (t === "light" || t === "dark") r.dataset.theme = t; } catch {}
+    r.toggleAttribute("data-dark", r.dataset.theme ? r.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches);
+  })();
+</script>
+</head>
+<body>
+
+<header class="top">
+  <a class="brand" href="#"><img class="brand-logo on-light" src="media/sonicview-logo-light.png" alt="SonicView" height="32"><img class="brand-logo on-dark" src="media/sonicview-logo-dark.png" alt="SonicView" height="32"></a>
+  <nav>
+    <a href="#markets">Features</a>
+    <a href="#install">Install</a>
+    <a href="#backtests">Backtests</a>
+    <button class="mode" type="button" aria-label="Switch between light and dark"><svg class="moon" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M16.5 12.3A6.8 6.8 0 0 1 7.7 3.5a6.8 6.8 0 1 0 8.8 8.8Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><svg class="sun" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="3.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 1.8v2M10 16.2v2M1.8 10h2M16.2 10h2M4.2 4.2l1.4 1.4M14.4 14.4l1.4 1.4M4.2 15.8l1.4-1.4M14.4 5.6l1.4-1.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+    <a class="gh" href="https://github.com/mistyoxvoid-dotcom/sonicview" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" width="17" height="17" aria-hidden="true"><path fill="currentColor" d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg><span>GitHub</span></a>
+  </nav>
+</header>
+
+<main>
+
+<section class="hero">
+  <div class="glide" aria-hidden="true"><img class="hero-icon" src="icon.svg" alt="" width="128" height="128"></div>
+  <h1>Meet SonicView,<br><em>your markets, on your machine</em></h1>
+  <p class="lede">TradingView’s charts, indicators and Strategy Report, with the Pine Script you already know, in a native app that opens in a blink. No account, and nothing leaves your computer.</p>
+  <div class="cta">
+    <a class="btn primary" href="#install">Install SonicView</a>
+    <a class="btn ghost" href="#markets">See features</a>
+  </div>
+  <p class="platforms">Free and open source · Linux, macOS and Windows</p>
+</section>
+
+<section class="facts reveal">
+  <div><strong>Native, written in Rust</strong><span>Opens in a blink, idles at 0% CPU</span></div>
+  <div><strong>Laid out like TradingView</strong><span>Nothing new to learn</span></div>
+  <div><strong>Pine Script®-compatible</strong><span>Plus Python, Luau, JS and TS</span></div>
+  <div><strong>Private, no account</strong><span>No telemetry, keys in your keychain</span></div>
+</section>
+
+
+<section id="install" class="install">
+  <h2 class="reveal">Install SonicView</h2>
+  <div class="installer reveal">
+    <div class="seg" role="tablist" aria-label="Platform">
+      <button role="tab" data-os="linux" aria-selected="true">Linux</button>
+      <button role="tab" data-os="mac" aria-selected="false">macOS</button>
+      <button role="tab" data-os="win" aria-selected="false">Windows</button>
+    </div>
+    <div class="panes">
+    <div class="pane" data-os="linux">
+      <div class="cmd">
+        <span class="prompt">$</span>
+        <code>curl -fsSL https://raw.githubusercontent.com/mistyoxvoid-dotcom/sonicview/main/install.sh | sh</code>
+        <button class="copy" type="button">Copy</button>
+      </div>
+      <p class="how">Paste this in your terminal</p>
+    </div>
+    <div class="pane" data-os="mac" hidden>
+      <a class="btn primary big" href="https://github.com/mistyoxvoid-dotcom/sonicview/releases/latest/download/SonicView-macos-universal.dmg" download><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M10 3v10m0 0-4-4m4 4 4-4M4 16.5h12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Download SonicView</a>
+      <p class="how">Open the file and drag SonicView into Applications. That’s it.</p>
+      <p class="first-open">It isn’t notarized by Apple yet, so the first time macOS won’t open it: go to System Settings → Privacy &amp; Security and click <strong>Open Anyway</strong>.</p>
+      <p class="or">or paste this in a Terminal</p>
+      <div class="cmd">
+        <span class="prompt">$</span>
+        <code>curl -fsSL https://raw.githubusercontent.com/mistyoxvoid-dotcom/sonicview/main/install.sh | sh</code>
+        <button class="copy" type="button">Copy</button>
+      </div>
+    </div>
+    <div class="pane" data-os="win" hidden>
+      <a class="btn primary big" href="https://github.com/mistyoxvoid-dotcom/sonicview/releases/latest/download/SonicView-windows-setup.exe" download><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M10 3v10m0 0-4-4m4 4 4-4M4 16.5h12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Download SonicView</a>
+      <p class="how">Open the file and SonicView installs itself.</p>
+      <p class="or">or paste this in PowerShell</p>
+      <div class="cmd">
+        <span class="prompt">PS&gt;</span>
+        <code>irm https://raw.githubusercontent.com/mistyoxvoid-dotcom/sonicview/main/install.ps1 | iex</code>
+        <button class="copy" type="button">Copy</button>
+      </div>
+    </div>
+    </div>
+  </div>
+  <p class="fine reveal">Portable archives and ARM builds are on the <a href="https://github.com/mistyoxvoid-dotcom/sonicview/releases/latest">latest release</a>.</p>
+</section>
+
+<section id="markets" class="solo">
+  <h2 class="reveal">Every market, <em>at a glance</em></h2>
+  <p class="sub reveal">Heatmaps of the S&amp;P 500, the NIFTY 500 and the top 150 coins, from today back to a year. Indices and rates from around the world, perpetual futures from the big exchanges and Hyperliquid with their funding, the Fed funds rate, and holiday calendars for fifteen exchanges. Search shows each symbol’s price before you open it.</p>
+</section>
+
+<section id="backtests" class="pair">
+  <h2 class="reveal">Backtests checked <em>trade for trade</em></h2>
+  <p class="sub reveal">TradingView’s fill rules, metrics and Strategy Report, checked against TradingView’s own numbers. Margin calls work like a real broker’s, or exactly like TradingView’s if you prefer. Then optimize, walk it forward, or stress it with Monte Carlo.</p>
+</section>
+
+<section id="drawings" class="pair">
+  <h2 class="reveal">Plan the trade, <em>on the chart</em></h2>
+  <p class="sub reveal">Long and Short positions work out the size from your account and risk. Choose your own Fib levels, write along your lines, and drag alerts into place. Each workspace keeps its own charts, a Ctrl+Tab away.</p>
+</section>
+
+<section id="agent" class="tour agents">
+  <h2 class="reveal">An agent <em>beside the chart</em></h2>
+  <p class="sub reveal">Claude Code, Codex, Antigravity or OpenCode can do anything in SonicView that you can: write and backtest a strategy, plan a trade, mark up the chart, set alerts, change the layout, run the screener. Just ask. It sees the chart and works with your own sign-in, and OpenCode can run a model on your own computer.</p>
+</section>
+
+<section id="themes" class="themes">
+  <h2 class="reveal">Make it yours</h2>
+  <p class="sub reveal">Six pairs of themes, each dark one with a light partner a click away, and nine fonts. Every chart keeps its own colours for each theme.</p>
+</section>
+
+<section class="quotes">
+  <h2 class="reveal">What traders are definitely saying</h2>
+  <div class="deck quote-deck reveal" data-auto="6000" aria-roledescription="carousel" aria-label="Made-up testimonials">
+    <div class="cards">
+      <figure class="card quote"><blockquote>“My backtest matched TradingView trade for trade. My actual trading still doesn’t match my backtest, but that’s on me.”</blockquote><figcaption><b>Priya K.</b>Overfit, but honest</figcaption></figure>
+      <figure class="card quote"><blockquote>“It opened before I finished saying ‘let me just pull up the chart’. I had to find a new filler phrase.”</blockquote><figcaption><b>Marcus D.</b>Day trader, fast talker</figcaption></figure>
+      <figure class="card quote"><blockquote>“I asked the agent for ‘buy the dip, but smarter’. It wrote the strategy, put it on my chart and showed me the backtest before my coffee cooled.”</blockquote><figcaption><b>Jonah P.</b>Coffee still warm</figcaption></figure>
+      <figure class="card quote"><blockquote>“I practised on paper until my strategy finally clicked. Now my real account and I are on very good terms.”</blockquote><figcaption><b>Ravi S.</b>Graduated from paper</figcaption></figure>
+      <figure class="card quote"><blockquote>“I ran the optimizer over 50,000 combinations. The best one was the default settings. I’ve never felt so seen.”</blockquote><figcaption><b>Elena M.</b>Back to 14, 70, 30</figcaption></figure>
+      <figure class="card quote"><blockquote>“No account, no sign-in, no telemetry. For the first time, my charts don’t know more about me than my bank.”</blockquote><figcaption><b>Theo B.</b>Privacy enjoyer</figcaption></figure>
+    </div>
+    <button class="nav prev" type="button" aria-label="Previous"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M12.5 4.5 7 10l5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <button class="nav next" type="button" aria-label="Next"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M7.5 4.5 13 10l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  </div>
+  <p class="fine reveal">Testimonials are made up. The app is real. Nothing here is financial advice.</p>
+</section>
+
+<section class="credits reveal">
+  <h2>Standing on good shoulders</h2>
+  <p>The window is <a href="https://github.com/emilk/egui">egui</a>, the scripts run on SonicView’s own Pine engine, <a href="https://luau.org">Luau</a> and <a href="https://bellard.org/quickjs/">QuickJS</a>, and the market data comes from the exchanges and providers you choose. TradingView’s open-source <code>ta</code> library ships with it under the MPL 2.0.</p>
+  <p>Pine Script® and TradingView® are trademarks of <b>TradingView, Inc.</b> Claude and the Claude logo are trademarks of Anthropic, OpenAI, Codex and the OpenAI logo are trademarks of OpenAI, Google, Antigravity and the Antigravity logo are trademarks of Google LLC, and OpenCode and the OpenCode logo are trademarks of Anomaly. SonicView is an independent project, not affiliated with or endorsed by any of them.</p>
+</section>
+
+<section class="maker reveal">
+  <div class="card">
+    <img src="icon.svg" alt="" width="64" height="64">
+    <span><small>Built by</small><b>Reion Daniel</b></span>
+    <span class="links">SonicView is an MIT-licensed rebrand of Opentern, originally by Ahaan Shah.</span>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <span>SonicView · MIT licensed · Not affiliated with TradingView</span>
+  <span><a href="https://github.com/mistyoxvoid-dotcom/sonicview">Source</a> · <a href="https://github.com/mistyoxvoid-dotcom/sonicview/releases">Releases</a> · <a href="https://github.com/mistyoxvoid-dotcom/sonicview/blob/main/THIRD-PARTY-LICENSES.txt">Licenses</a></span>
+</footer>
+
+<script src="site.js" defer></script>
+</body>
+</html>

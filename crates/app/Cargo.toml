@@ -1,0 +1,101 @@
+[package]
+name = "sonicview"
+description = "SonicView — a fast, local-first market analysis terminal with charts, scripting and backtests"
+readme = "../../README.md"
+default-run = "sonicview"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+homepage.workspace = true
+rust-version.workspace = true
+
+[[bin]]
+name = "sonicview"
+path = "src/main.rs"
+
+[dependencies]
+getrandom = "0.3.4"
+eframe = { version = "0.36.2", default-features = false, features = ["glow", "default_fonts", "wayland", "x11", "persistence"] }
+egui = "0.36.2"
+egui-phosphor = { version = "0.14.0", features = ["regular", "fill"] }
+crossbeam-channel = "0.5.15"
+jiff = "0.2.37"
+lettre = { version = "0.11.23", default-features = false, features = ["smtp-transport", "builder", "rustls-tls", "hostname"] }
+notify = "9.0.0"
+notify-rust = "4"
+sonicview-core = { version = "0.3.30", path = "../core" }
+sonicview-data = { version = "0.3.30", path = "../data" }
+sonicview-engine = { version = "0.3.30", path = "../engine" }
+sonicview-i18n-macros = { version = "0.3.30", path = "../i18n-macros" }
+sonicview-pine = { version = "0.3.30", path = "../pine" }
+sonicview-script = { version = "0.3.30", path = "../script" }
+sonicview-series = { version = "0.3.30", path = "../series" }
+# The packed colour emoji (emoji.rs); already in the tree.
+flate2 = "1.1"
+# Fonts on the computer, as fallbacks for scripts the bundled ones lack
+# (sysfonts.rs); mapped, not read, so only glyphs drawn cost memory.
+fontdb = { version = "0.24", default-features = false, features = ["std", "fs", "fontconfig"] }
+memmap2 = "0.9"
+# Pictures in Markdown notes (editor/live.rs); png was in the tree already.
+image = { version = "0.25.10", default-features = false, features = ["png", "jpeg", "gif", "webp", "bmp"] }
+png = "0.18"
+pollster = "1.0.1"
+base64 = "0.22.1"
+percent-encoding = "2.3.2"
+# Markdown's structure, with where each piece is in the text (editor/live.rs).
+pulldown-cmark = { version = "0.13.6", default-features = false }
+rayon = "1.10"
+# The Script Editor's Find (already in the tree through sonicview-script).
+regex = "1.13"
+resvg = { version = "0.45.1", default-features = false }
+rfd = "0.17.2"
+serde = { version = "1.0.229", features = ["derive"] }
+serde_json = "1.0.151"
+# Fonts' vertical metrics, read as egui reads them (egui is built on it), to put
+# fallback fonts on the interface font's baseline (theme::baseline_shift).
+skrifa = { version = "0.44.0", default-features = false, features = ["std"] }
+# The system's language, for the first launch.
+sys-locale = "0.3"
+ureq = { version = "3.4.2", features = ["socks-proxy"] }
+
+[target.'cfg(target_os = "linux")'.dependencies]
+libc = "0.2"
+# Clipboard images on Wayland too (egui's own clipboard is text only).
+arboard = { version = "3.6.1", features = ["wayland-data-control"] }
+
+[target.'cfg(not(target_os = "linux"))'.dependencies]
+arboard = "3.6.1"
+
+# macOS: alert notifications sent in SonicView's name that say when they're
+# clicked or cleared (notify-rust uses it underneath without either), and the
+# run loop the background helper keeps turning for them. Both already in the
+# tree.
+[target.'cfg(target_os = "macos")'.dependencies]
+mac-notification-sys = "0.6.15"
+objc2 = "0.6.4"
+raw-window-handle = "0.6.2"
+core-foundation-sys = "0.8.7"
+
+# Windows: glow (OpenGL) first, with wgpu (Direct3D 12, including its software
+# rasterizer) as the fallback for machines without a usable OpenGL driver.
+[target.'cfg(windows)'.dependencies]
+eframe = { version = "0.36.2", default-features = false, features = ["glow", "wgpu", "default_fonts", "persistence"] }
+windows-sys = { version = "0.61", features = ["Win32_System_Console", "Win32_Foundation", "Win32_Media_Audio", "Win32_UI_WindowsAndMessaging", "Win32_UI_Shell", "Win32_Graphics_Dwm", "Win32_Graphics_Gdi"] }
+# The window handle eframe doesn't hand to the app, for `win.rs` (already in
+# the tree through eframe, so this is free).
+raw-window-handle = "0.6.2"
+# Alert notifications that say when they're cleared (to stop the sound);
+# notify-rust uses it underneath but doesn't pass that on.
+tauri-winrt-notification = "0.7.3"
+
+# The exe's icon and version info (build.rs).
+[target.'cfg(windows)'.build-dependencies]
+winresource = "0.1"
+
+[dev-dependencies]
+# How eframe stores the arrangement (already in the tree through eframe).
+ron = "0.12"
+# Breaks a table to see failed saves handled (already in the tree through sonicview-core).
+rusqlite = { version = "0.41.1", features = ["bundled"] }

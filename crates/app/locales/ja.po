@@ -1,0 +1,9354 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: SonicView\n"
+"Language: ja\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "\nSurprise {0}{1}%"
+msgstr "\nサプライズ {0}{1}%"
+
+msgid "\nVol {0}"
+msgstr "\n出来高 {0}"
+
+msgid " What can I help you with?"
+msgstr " ご用件をどうぞ"
+
+msgid " · opens {0}"
+msgstr " · 開場 {0}"
+
+#, message
+msgid "\"{0}\" isn't an email address."
+msgstr "「{0}」はメールアドレスではありません。"
+
+msgid "% of equity"
+msgstr "資産の%"
+
+msgid "%-d %b %H:%M"
+msgstr "%-m月%-d日 %H:%M"
+
+msgid "%-d %b %Y"
+msgstr "%Y年%-m月%-d日"
+
+msgid "%B %Y"
+msgstr "%Y年%-m月"
+
+msgid "%D"
+msgstr ""
+
+msgid "%D Length"
+msgstr "%D 期間"
+
+msgid "%D Smoothing"
+msgstr "%D 平滑化"
+
+msgid "%K"
+msgstr ""
+
+msgid "%K Length"
+msgstr "%K 期間"
+
+msgid "%K Smoothing"
+msgstr "%K 平滑化"
+
+msgid "%R"
+msgstr ""
+
+msgid "%a"
+msgstr ""
+
+msgid "%a %-d %b %Y"
+msgstr "%Y年%-m月%-d日 (%a)"
+
+msgid "%a %H:%M"
+msgstr "%-m月%-d日(%a)%H:%M"
+
+msgid "%a %d %b '%y"
+msgstr "%y年%-m月%-d日(%a)"
+
+msgid "%a %d %b '%y %H:%M"
+msgstr "%y年%-m月%-d日(%a) %H:%M"
+
+msgid "%a %d %b '%y %H:%M:%S"
+msgstr "%y年%-m月%-d日(%a) %H:%M:%S"
+
+msgid "%b %-d"
+msgstr "%-m月%-d日"
+
+msgid "%b '%y"
+msgstr "%y年%-m月"
+
+msgid "%d %b"
+msgstr "%-m月%-d日"
+
+msgid "%d %b %H:%M:%S"
+msgstr "%-m月%-d日 %H:%M:%S"
+
+msgid "%d %b %Y"
+msgstr "%Y年%-m月%-d日"
+
+msgid "+DI"
+msgstr ""
+
+msgid "-DI"
+msgstr ""
+
+msgid "1 chart"
+msgstr "1チャート"
+
+msgid "1 day"
+msgstr "1日"
+
+msgid "1 file has unsaved changes. Save it to include them."
+msgstr "1個のファイルに未保存の変更があります。含めるには保存してください。"
+
+msgid "1 hour"
+msgstr "1時間"
+
+msgid "1 minute"
+msgstr "1分"
+
+msgid "1 month"
+msgstr "1か月"
+
+msgid "1 more trade"
+msgstr "他 1 件のトレード"
+
+msgid "1 second"
+msgstr "1秒"
+
+msgid "1 symbol"
+msgstr "1銘柄"
+
+msgid "1 week"
+msgstr "1週間"
+
+msgid "1M return"
+msgstr "1か月リターン"
+
+msgid "1Y return"
+msgstr "1年リターン"
+
+msgid "1× is cash only. Below half the margin in use, every position is closed"
+msgstr "1×は現金のみです。使用証拠金の半分を下回ると全ポジションが決済されます"
+
+msgid "200 SMA"
+msgstr "200 SMA"
+
+msgid "24-hour Volume"
+msgstr "24時間出来高"
+
+msgid "24h Volume"
+msgstr "24時間出来高"
+
+msgid "24h volume"
+msgstr "24時間出来高"
+
+msgid "3M return"
+msgstr "3か月リターン"
+
+msgid "5-hour limit"
+msgstr "5時間の上限"
+
+msgid "50 SMA"
+msgstr "50 SMA"
+
+msgid "6M return"
+msgstr "6か月リターン"
+
+msgid "A Long or Short position shows its size box while it's selected or under the pointer, or all the time with Always show stats."
+msgstr "買いポジションと売りポジションは、選択中かポインターが上にあるときにサイズの枠を表示します。統計を常に表示をオンにすると常に表示します。"
+
+msgid "A Python script runs in your own system's Python. Based on the code, it can read and change your files and go online, and that includes code an agent writes for you. Only run the ones you trust."
+msgstr "Pythonスクリプトはお使いのシステムのPythonで動きます。コードによってはファイルの読み書きやインターネット接続ができ、エージェントが書いたコードも同様です。信頼できるものだけを実行してください。"
+
+msgid "A cross on any of the last this many bars"
+msgstr "直近この本数のどこかで抜けたもの"
+
+msgid "A debugger for Pine"
+msgstr "Pine のデバッガー"
+
+msgid "A deeper equity chart"
+msgstr "さらに詳しい資産チャート"
+
+msgid "A drawing tool stays picked after each drawing. Esc puts it down."
+msgstr "描画ツールは描いた後も選ばれたままです。Esc で解除します。"
+
+msgid "A fast, local-first market analysis terminal."
+msgstr "高速でローカルファーストな市場分析ターミナル。"
+
+msgid "A full check of the Pine engine and the other languages fixed many errors and added over 80 missing functions."
+msgstr "Pine エンジンとほかの言語を全面的に点検し、多くのエラーを修正して、不足していた80以上の関数を追加しました。"
+
+msgid "A headline says what happened, with the price and today's change below. New alerts remember how you like to be told."
+msgstr "見出しで何が起きたかがわかり、その下に価格と今日の変化が並びます。新しいアラートは前回の通知方法を覚えています。"
+
+msgid "A layout for each workspace"
+msgstr "ワークスペースごとのレイアウト"
+
+msgid "A live order book in three tabs: Book, Delta and DOM. Turn on Trade to click a price and place a paper order."
+msgstr "ライブの板を3つのタブで：Book、Delta、DOM。Tradeをオンにすると、価格をクリックして仮想注文を出せます。"
+
+msgid "A margin call comes as soon as equity falls below the full margin. It sells four times the shortfall, at the bar's price then. A reversal opens at full size even when a little short of margin, and is trimmed by a margin call."
+msgstr "純資産が証拠金全額を下回るとすぐにマージンコールになります。不足分の4倍を、その時点のバーの価格で売ります。ドテンは証拠金がわずかに足りなくても全量で建て、マージンコールで削られます。"
+
+msgid "A margin call comes when equity falls below half the margin in use. It sells just enough to cover the full margin again, at the price where equity crossed that line. A reversal a little short of margin opens smaller."
+msgstr "純資産が使用中の証拠金の半分を下回るとマージンコールになります。証拠金全額を再び満たす分だけ売り、純資産がその線を割った価格で約定します。証拠金がわずかに足りないドテンは小さく建てます。"
+
+#, message
+msgid "A market order has no price to move."
+msgstr "成行注文には動かす価格がありません。"
+
+msgid "A new agent panel"
+msgstr "新しいエージェントパネル"
+
+msgid "A sharper, calmer look"
+msgstr "よりくっきり、落ち着いた見た目"
+
+msgid "A small helper keeps checking your alerts and notifies you. It stops when you open SonicView again, or when no alert is left."
+msgstr "小さなヘルパーがアラートの監視を続けて通知します。SonicViewを再び開くか、アラートがなくなると停止します。"
+
+msgid "A smaller grid keeps its charts"
+msgstr "グリッドを小さくしてもチャートは消えません"
+
+msgid "A special session"
+msgstr "特別セッション"
+
+msgid "A steadier install line"
+msgstr "より確実なインストールコマンド"
+
+msgid "A table of each month's change by year, and a box showing where an average month would end."
+msgstr "年ごとの各月の変化の表と、平均的な月ならどこで終わるかを示す枠を表示します。"
+
+msgid "A top bar that fits"
+msgstr "収まるトップバー"
+
+#, message
+msgid "A trailing stop follows the price; it can't be moved."
+msgstr "トレーリングストップは価格に追従するため、動かせません。"
+
+msgid "A valuation or quality measure across, the change over the period up the side"
+msgstr "横軸にバリュエーションや質の指標、縦軸に期間中の変化"
+
+msgid "A value"
+msgstr "値"
+
+msgid "AB=CD {0}"
+msgstr "AB=CD {0}"
+
+msgid "ABCD pattern"
+msgstr "ABCDパターン"
+
+msgid "ACCOUNTS"
+msgstr "アカウント"
+
+msgid "ADJ"
+msgstr "調整"
+
+msgid "ADR"
+msgstr ""
+
+msgid "ADX"
+msgstr ""
+
+msgid "ADX Smoothing"
+msgstr "ADX 平滑化"
+
+msgid "AO"
+msgstr ""
+
+msgid "API keys and passwords aren't included."
+msgstr "APIキーとパスワードは含まれません。"
+
+msgid "API price equivalent"
+msgstr "API料金換算"
+
+msgid "API token"
+msgstr "APIトークン"
+
+msgid "ASX"
+msgstr ""
+
+msgid "ATR"
+msgstr ""
+
+msgid "ATR %"
+msgstr ""
+
+msgid "ATR Coefficient"
+msgstr "ATR 係数"
+
+msgid "ATR Length"
+msgstr "ATR 期間"
+
+msgid "ATR Multiplier"
+msgstr "ATR 倍率"
+
+msgid "ATR length"
+msgstr "ATR 期間"
+
+msgid "AVG"
+msgstr "平均"
+
+msgid "About"
+msgstr "このアプリについて"
+
+msgid "About 150 more coins and tokenized stocks show their logo instead of a letter."
+msgstr "約 150 の暗号資産とトークン化株式が、文字の代わりにロゴを表示します。"
+
+msgid "About {0}"
+msgstr "{0}について"
+
+msgid "Above"
+msgstr "上"
+
+msgid "Absolute"
+msgstr "絶対値"
+
+msgid "Accept and restart"
+msgstr "受け入れて再起動"
+
+msgid "Accept edits"
+msgstr "編集を許可"
+
+msgid "Access token"
+msgstr "アクセストークン"
+
+msgid "Account"
+msgstr "口座"
+
+msgid "Account ID"
+msgstr "口座ID"
+
+msgid "Account settings"
+msgstr "口座設定"
+
+msgid "Account size"
+msgstr "口座サイズ"
+
+msgid "Account size required"
+msgstr "必要口座資金"
+
+msgid "Accounts"
+msgstr "アカウント"
+
+msgid "Accumulation/Distribution"
+msgstr "累積/分配"
+
+msgid "Across"
+msgstr "横軸"
+
+msgid "Active"
+msgstr "有効"
+
+msgid "Add a strategy to the chart first. A strategy is a script that starts with strategy(…)."
+msgstr "まずチャートにストラテジーを追加してください。ストラテジーは strategy(…) で始まるスクリプトです。"
+
+msgid "Add agent"
+msgstr "エージェントを追加"
+
+msgid "Add alert at {0}"
+msgstr "{0} にアラートを追加"
+
+msgid "Add alert on {ticker} at {0}"
+msgstr "{ticker} の {0} にアラートを作成"
+
+msgid "Add filter"
+msgstr "フィルターを追加"
+
+msgid "Add indicator"
+msgstr "インジケーターを追加"
+
+msgid "Add level"
+msgstr "水準を追加"
+
+msgid "Add section"
+msgstr "セクションを追加"
+
+msgid "Add symbol"
+msgstr "シンボルを追加"
+
+msgid "Add this library"
+msgstr "このライブラリを追加"
+
+msgid "Add to a watchlist section"
+msgstr "ウォッチリストのセクションに追加"
+
+msgid "Add to chart"
+msgstr "チャートに追加"
+
+msgid "Add to favorites"
+msgstr "お気に入りに追加"
+
+msgid "Add to watchlist"
+msgstr "ウォッチリストに追加"
+
+msgid "Add to watchlist (Shift+Enter)"
+msgstr "ウォッチリストに追加 (Shift+Enter)"
+
+msgid "Add your own libraries by version. jdehorty's KernelFunctions and MLExtensions come built in, so scripts like Lorentzian Classification run."
+msgstr "自分のライブラリをバージョンごとに追加できます。jdehortyのKernelFunctionsとMLExtensionsを内蔵したので、Lorentzian Classificationなどのスクリプトが動きます。"
+
+#, message
+msgid "Add {0}"
+msgstr "{0}を追加"
+
+#, message
+msgid "Add {0} to the chart"
+msgstr "{0}をチャートに追加"
+
+msgid "Added 1 symbol"
+msgstr "1 銘柄を追加しました"
+
+#, message
+msgid "Added {0}"
+msgstr "{0}を追加しました"
+
+#, message
+msgid "Added {0} to the chart"
+msgstr "{0}をチャートに追加しました"
+
+#, message
+msgid "Added {file} to the chart."
+msgstr "{file}をチャートに追加しました。"
+
+msgid "Added {n} symbols"
+msgstr "{n} 銘柄を追加しました"
+
+msgid "Adding {done} of {all}"
+msgstr "{all} 件中 {done} 件を追加中"
+
+msgid "Address, like 192.168.1.20"
+msgstr "アドレス(例: 192.168.1.20)"
+
+msgid "Adelaide"
+msgstr "アデレード"
+
+msgid "Adjust prices for dividends"
+msgstr "配当で価格を調整"
+
+msgid "After drawing"
+msgstr "描画後"
+
+msgid "After hours"
+msgstr "時間外"
+
+msgid "After trade {0}"
+msgstr "{0}回目の取引後"
+
+msgid "Against market, stop and trailing fills; limits fill at their price"
+msgstr "成行・逆指値・トレーリングの約定に適用。指値は指定価格で約定します"
+
+msgid "Against {0}"
+msgstr "{0}比"
+
+msgid "Agent"
+msgstr "エージェント"
+
+msgid "Agent animations"
+msgstr "エージェントのアニメーション"
+
+msgid "Agent panel"
+msgstr "エージェントパネル"
+
+msgid "Agents"
+msgstr "エージェント"
+
+msgid "Agents are easier to find"
+msgstr "エージェントが見つかりやすく"
+
+msgid "Agents can do more"
+msgstr "エージェントにできることがさらに増えました"
+
+msgid "Alarm"
+msgstr "アラーム"
+
+msgid "Alert"
+msgstr "アラート"
+
+#, message
+msgid "Alert fired at {when}: {name}. {body}"
+msgstr "{when} にアラートが作動: {name}。{body}"
+
+msgid "Alert lines"
+msgstr "アラートライン"
+
+msgid "Alert or line from the price scale"
+msgstr "価格スケールからアラートや水平線"
+
+msgid "Alert sounds of their own"
+msgstr "アラート独自のサウンド"
+
+msgid "Alerts"
+msgstr "アラート"
+
+msgid "Alerts in this file send to {0}."
+msgstr "このファイルのアラートは{0}に送信されます。"
+
+msgid "Alerts on any interval"
+msgstr "どの時間足でもアラート"
+
+msgid "Alerts on moves and watchlists"
+msgstr "値動きとウォッチリストのアラート"
+
+msgid "Alerts on the price scale"
+msgstr "価格スケールにアラート"
+
+msgid "Alerts only fire while SonicView is open."
+msgstr "アラートはSonicViewを開いている間だけ発動します。"
+
+#, message
+msgid "Alerts: {0}"
+msgstr "アラート: {0}"
+
+msgid "All"
+msgstr "すべて"
+
+msgid "All Souls' Day"
+msgstr "死者の日"
+
+msgid "All bars"
+msgstr "全バー"
+
+msgid "All caught up"
+msgstr "すべて確認済み"
+
+msgid "All exchanges"
+msgstr "すべての取引所"
+
+msgid "All files"
+msgstr "すべてのファイル"
+
+msgid "All sectors (Esc)"
+msgstr "全セクター (Esc)"
+
+msgid "All types"
+msgstr "すべての種類"
+
+msgid "Allow"
+msgstr "許可"
+
+msgid "Allow for this chat"
+msgstr "このチャットで許可"
+
+msgid "Allow through Windows Firewall"
+msgstr "Windowsファイアウォールで許可"
+
+msgid "Allowed"
+msgstr "許可済み"
+
+msgid "Allowed through Windows Firewall"
+msgstr "Windowsファイアウォールで許可済み"
+
+msgid "Almaty"
+msgstr "アルマトイ"
+
+#, message
+msgid "Alpaca has no {0} bars"
+msgstr "Alpacaに{0}足はありません"
+
+msgid "Also change the charts already open, in every workspace"
+msgstr "開いているチャートも、すべてのワークスペースで変更"
+
+msgid "Also used by {0}"
+msgstr "{0}でも使用中"
+
+msgid "Alt H, Alt V and the other one-point tools draw where the pointer is. With the magnet on, the crosshair jumps to the open, high, low or close."
+msgstr "Alt H、Alt V などの 1 点ツールは、ポインターのある位置に描画します。マグネットがオンのときは、十字線が始値・高値・安値・終値に吸い付きます。"
+
+msgid "Always show stats"
+msgstr "統計を常に表示"
+
+msgid "Americas"
+msgstr "南北アメリカ"
+
+msgid "Amount"
+msgstr "金額"
+
+msgid "Amounts in"
+msgstr "数量の単位"
+
+msgid "Amsterdam"
+msgstr "アムステルダム"
+
+msgid "An alert fired while SonicView was closed"
+msgstr "SonicView終了中にアラートが発動しました"
+
+msgid "An app password, not your login"
+msgstr "ログイン用ではなくアプリパスワード"
+
+msgid "An economic calendar"
+msgstr "経済カレンダー"
+
+msgid "An empty list"
+msgstr "空のリスト"
+
+msgid "An indicator's or a script's alert picks its intervals in the alert dialog, one or several, instead of taking the chart's."
+msgstr "インジケーターやスクリプトのアラートは、チャートの時間足ではなく、アラート画面で選んだ時間足（1つでも複数でも）で動きます。"
+
+msgid "An indicator's ⋯ menu has Move to: the pane above or below, a new pane, or the main chart."
+msgstr "インジケーターの ⋯ メニューに移動先があります：上または下のペイン、新しいペイン、メインチャート。"
+
+msgid "An order a strategy places while a bar is still forming now waits and fills, as on TradingView."
+msgstr "足の形成中にストラテジーが出した注文は、TradingViewと同じく、待機して約定するようになりました。"
+
+msgid "An update no longer sits at 100%. A slow or dropped connection picks up where it stopped, and if it can't finish you'll see why and can try again."
+msgstr "アップデートが100%のまま止まらなくなりました。遅い接続や切れた接続は止まったところから再開し、完了できないときは理由が表示され、もう一度試せます。"
+
+msgid "Anchor Period"
+msgstr "アンカー期間"
+
+msgid "Anchorage"
+msgstr "アンカレッジ"
+
+msgid "Anchored"
+msgstr "アンカー"
+
+msgid "Anchored VWAP"
+msgstr "アンカーVWAP"
+
+msgid "Anchored volume profile"
+msgstr "アンカー出来高プロファイル"
+
+msgid "Annotation tools"
+msgstr "注釈ツール"
+
+msgid "Answer a prompt"
+msgstr "質問に答える"
+
+msgid "Antigravity asks before it edits files or runs commands."
+msgstr "Antigravity はファイルの編集やコマンドの実行の前に確認します。"
+
+msgid "Antigravity couldn't be started."
+msgstr "Antigravity を起動できませんでした。"
+
+msgid "Antigravity didn't share your usage."
+msgstr "Antigravity から使用量を取得できませんでした。"
+
+msgid "Antigravity edits files in your scripts folder without asking, and asks before commands."
+msgstr "Antigravity はスクリプトフォルダー内のファイルを確認なしで編集し、コマンドの前には確認します。"
+
+msgid "Antigravity in the agent panel"
+msgstr "エージェントパネルに Antigravity"
+
+msgid "Antigravity plans carefully before it does the task."
+msgstr "Antigravity はタスクを行う前にしっかり計画します。"
+
+msgid "Antigravity took too long to answer."
+msgstr "Antigravity の応答に時間がかかりすぎました。"
+
+msgid "Antigravity's answer couldn't be read."
+msgstr "Antigravity の応答を読み取れませんでした。"
+
+msgid "Antigravity's auto mode: it decides what's safe and asks when it isn't."
+msgstr "Antigravity の自動モード：安全かどうかを自分で判断し、安全でないときは確認します。"
+
+msgid "Any alert() call"
+msgstr "任意のalert()呼び出し"
+
+msgid "Any colour you like"
+msgstr "好きな色を選べます"
+
+msgid "Anzac Day"
+msgstr "アンザック・デー"
+
+msgid "Applied a lab result"
+msgstr "ラボの結果を適用しました"
+
+#, message
+msgid "Applied the template {0}"
+msgstr "テンプレート{0}を適用しました"
+
+msgid "Applied to the chart."
+msgstr "チャートに適用しました。"
+
+msgid "Apply a lab result"
+msgstr "ラボの結果を適用"
+
+msgid "Apply best"
+msgstr "最良を適用"
+
+msgid "Apply defaults"
+msgstr "既定値を適用"
+
+#, message
+msgid "Apply the template {0}"
+msgstr "テンプレート{0}を適用"
+
+msgid "Apply to all charts"
+msgstr "すべてのチャートに適用"
+
+msgid "Apply to all charts in current workspace"
+msgstr "現在のワークスペースのすべてのチャートに適用"
+
+msgid "Apr"
+msgstr "4月"
+
+msgid "April"
+msgstr "4月"
+
+msgid "Area"
+msgstr "エリア"
+
+msgid "Area with breaks"
+msgstr "途切れのあるエリア"
+
+msgid "Arnaud Legoux Moving Average"
+msgstr "アルノー・ルグー移動平均"
+
+msgid "Aroon"
+msgstr "アルーン"
+
+msgid "Aroon Down"
+msgstr "アルーンダウン"
+
+msgid "Aroon Up"
+msgstr "アルーンアップ"
+
+msgid "Arrange your files"
+msgstr "ファイルを整理"
+
+msgid "Arrow"
+msgstr "矢印"
+
+msgid "Arrow keys in lists and menus"
+msgstr "リストとメニューで矢印キー"
+
+msgid "Arrow mark down"
+msgstr "下矢印マーク"
+
+msgid "Arrow mark up"
+msgstr "上矢印マーク"
+
+msgid "As you type, a list shows the language's built-ins and your script's own names. Enter or Tab takes one."
+msgstr "入力中に、言語の組み込み関数とスクリプト内の名前が一覧で表示されます。Enter か Tab で選びます。"
+
+msgid "Ascension Day"
+msgstr "キリスト昇天祭"
+
+msgid "Asia-Pacific"
+msgstr "アジア太平洋"
+
+msgid "Ask first"
+msgstr "先に確認"
+
+msgid "Ask it to compare sectors in the market overview, save templates and layouts, set any kind of alert, read the news or recolour your charts."
+msgstr "マーケット概要でのセクター比較、テンプレートやレイアウトの保存、あらゆる種類のアラート設定、ニュースの確認、チャートの配色変更を頼めます。"
+
+msgid "Ask which type"
+msgstr "種類を確認する"
+
+msgid "Asks"
+msgstr "売り板"
+
+msgid "Asks added (+) or pulled (−) in the last {win}"
+msgstr "直近{win}に追加 (+) または取り消し (−) された売り注文"
+
+msgid "Athens"
+msgstr "アテネ"
+
+msgid "Attach files"
+msgstr "ファイルを添付"
+
+msgid "Attachments"
+msgstr "添付ファイル"
+
+msgid "Aug"
+msgstr "8月"
+
+msgid "August"
+msgstr "8月"
+
+msgid "Australia Day"
+msgstr "オーストラリア・デー"
+
+msgid "Auto"
+msgstr "自動"
+
+msgid "Auto (fits data to screen)"
+msgstr "自動 (データを画面に合わせる)"
+
+msgid "Auto ({0})"
+msgstr "自動（{0}）"
+
+msgid "Auto Fib Extension"
+msgstr "自動フィボエクステンション"
+
+msgid "Auto Fib Retracement"
+msgstr "自動フィボリトレースメント"
+
+msgid "Auto fits the candles; indicators far from the price go off screen"
+msgstr "自動はローソク足に合わせます。価格から外れたインジケーターは画面外になります"
+
+msgid "Auto-center"
+msgstr "自動で中央に"
+
+msgid "Autosave"
+msgstr "自動保存"
+
+msgid "Average"
+msgstr "平均"
+
+msgid "Average Day Range"
+msgstr "平均日中値幅"
+
+msgid "Average Directional Index"
+msgstr "平均方向性指数 (ADX)"
+
+msgid "Average True Range"
+msgstr "アベレージトゥルーレンジ (ATR)"
+
+msgid "Average {0}"
+msgstr "平均 {0}"
+
+msgid "Avg"
+msgstr "平均"
+
+msgid "Avg # bars in losing trades"
+msgstr "負けトレードの平均足数"
+
+msgid "Avg # bars in trades"
+msgstr "トレードの平均足数"
+
+msgid "Avg # bars in winning trades"
+msgstr "勝ちトレードの平均足数"
+
+msgid "Avg P&L"
+msgstr "平均損益"
+
+msgid "Avg P&L %"
+msgstr "平均損益 %"
+
+msgid "Avg drawdown duration (bars)"
+msgstr "平均ドローダウン期間 (足)"
+
+msgid "Avg equity drawdown"
+msgstr "平均資産ドローダウン"
+
+msgid "Avg equity run-up"
+msgstr "平均資産ランアップ"
+
+msgid "Avg losing trade"
+msgstr "平均負けトレード"
+
+msgid "Avg margin used"
+msgstr "平均使用証拠金"
+
+msgid "Avg price"
+msgstr "平均価格"
+
+msgid "Avg run-up duration (bars)"
+msgstr "平均ランアップ期間 (足)"
+
+msgid "Avg winning trade"
+msgstr "平均勝ちトレード"
+
+msgid "Awesome Oscillator"
+msgstr "オーサムオシレーター"
+
+msgid "B3 prices from Yahoo are 15 minutes behind the exchange."
+msgstr "Yahoo の B3 の価格は取引所より 15 分遅れています。"
+
+msgid "BBPower"
+msgstr ""
+
+msgid "BOP"
+msgstr ""
+
+msgid "Back"
+msgstr "戻る"
+
+msgid "Back to alerts"
+msgstr "アラートに戻る"
+
+msgid "Back to the cursor"
+msgstr "カーソルに戻る"
+
+msgid "Back to the indicator's defaults"
+msgstr "インジケーターの既定値に戻す"
+
+msgid "Back up automatically"
+msgstr "自動でバックアップ"
+
+msgid "Background"
+msgstr "背景"
+
+msgid "Backing up"
+msgstr "バックアップ中"
+
+msgid "Backtest's max drawdown"
+msgstr "バックテストの最大ドローダウン"
+
+msgid "Backtests closer to a broker's"
+msgstr "ブローカーに近いバックテスト"
+
+msgid "Backup"
+msgstr "バックアップ"
+
+msgid "Backup folder"
+msgstr "バックアップ先フォルダー"
+
+msgid "Bahrain"
+msgstr "バーレーン"
+
+msgid "Bakri Id"
+msgstr ""
+
+msgid "Balance"
+msgstr "残高"
+
+msgid "Balance of Power"
+msgstr "バランス・オブ・パワー"
+
+msgid "Bands Calculation Mode"
+msgstr "バンドの計算モード"
+
+msgid "Bands Fill #1"
+msgstr "バンド塗り 1"
+
+msgid "Bands Fill #2"
+msgstr "バンド塗り 2"
+
+msgid "Bands Fill #3"
+msgstr "バンド塗り 3"
+
+msgid "Bands Multiplier #1"
+msgstr "バンド倍率 1"
+
+msgid "Bands Multiplier #2"
+msgstr "バンド倍率 2"
+
+msgid "Bands Multiplier #3"
+msgstr "バンド倍率 3"
+
+msgid "Bands Settings"
+msgstr "バンド設定"
+
+msgid "Bands Style"
+msgstr "バンドスタイル"
+
+msgid "Bands and channels"
+msgstr "バンドとチャネル"
+
+msgid "Bangkok"
+msgstr "バンコク"
+
+msgid "Bar change values"
+msgstr "足の変化値"
+
+msgid "Bar color"
+msgstr "バーの色"
+
+msgid "Bar magnifier"
+msgstr "バーマグニファイア"
+
+msgid "Bar magnifier for strategies"
+msgstr "ストラテジーのバーマグニファイア"
+
+msgid "Bar replay"
+msgstr "バーリプレイ"
+
+msgid "Bar {0} · {when}"
+msgstr "足 {0} · {when}"
+
+msgid "Bars"
+msgstr "バー"
+
+msgid "Bars per symbol"
+msgstr "銘柄あたりの足数"
+
+msgid "Bars style"
+msgstr "バーのスタイル"
+
+msgid "Base Line"
+msgstr "基準線"
+
+msgid "Base Line Length"
+msgstr "基準線の期間"
+
+msgid "Base level"
+msgstr "基準レベル"
+
+msgid "Baseline"
+msgstr "ベースライン"
+
+msgid "Basis"
+msgstr "ベーシス"
+
+msgid "Basis MA Type"
+msgstr "ベーシスのMAタイプ"
+
+msgid "Bayesian"
+msgstr "ベイズ"
+
+msgid "Beep"
+msgstr "ビープ"
+
+msgid "Begin"
+msgstr "始める"
+
+msgid "Belgrade"
+msgstr "ベオグラード"
+
+msgid "Below"
+msgstr "下"
+
+msgid "Berchtold's Day"
+msgstr "ベルヒトルトの日"
+
+msgid "Berlin"
+msgstr "ベルリン"
+
+msgid "Best: {0}  →  {1} ({2}), {3} trades"
+msgstr "最良: {0}  →  {1} ({2})、{3}トレード"
+
+msgid "Bids"
+msgstr "買い板"
+
+msgid "Bids added (+) or pulled (−) in the last {win}"
+msgstr "直近{win}に追加 (+) または取り消し (−) された買い注文"
+
+#, message
+msgid "Binance has no {0} bars"
+msgstr "Binanceに{0}足はありません"
+
+msgid "Bitfinex and Gemini"
+msgstr "Bitfinex と Gemini"
+
+#, message
+msgid "Bitfinex has no {0} bars"
+msgstr "Bitfinexに{0}足はありません"
+
+msgid "Biyearly"
+msgstr "2年ごと"
+
+msgid "Black Consciousness Day"
+msgstr "黒人意識の日"
+
+msgid "Blank chart"
+msgstr "空のチャート"
+
+msgid "Blue"
+msgstr "青"
+
+msgid "Blue list"
+msgstr "青のリスト"
+
+msgid "BoE rate decision"
+msgstr "BoE 政策金利発表"
+
+msgid "BoJ rate decision"
+msgstr "日銀 政策金利発表"
+
+msgid "Body"
+msgstr "実体"
+
+msgid "Body Middle"
+msgstr "実体の中央"
+
+msgid "Bogotá"
+msgstr "ボゴタ"
+
+msgid "Bold"
+msgstr "太字"
+
+msgid "Bold in a note"
+msgstr "メモで太字"
+
+msgid "Bollinger BandWidth"
+msgstr "ボリンジャーバンド幅"
+
+msgid "Bollinger Bands"
+msgstr "ボリンジャーバンド"
+
+msgid "Bollinger Bands %B"
+msgstr "ボリンジャーバンド %B"
+
+msgid "Bollinger Bars"
+msgstr "ボリンジャーバー"
+
+msgid "Book"
+msgstr "板"
+
+msgid "Borders"
+msgstr "枠線"
+
+msgid "Bot token"
+msgstr "ボットのトークン"
+
+msgid "Bottom"
+msgstr "下"
+
+msgid "Bought"
+msgstr "買われた"
+
+msgid "Bought here by buyers lifting asks, since {since}"
+msgstr "売り板を買い上がった買い手の約定、{since}から"
+
+msgid "Bought minus sold here in the last {win}"
+msgstr "直近{win}のこの価格の買い − 売り"
+
+msgid "Bought minus sold here, since {since}"
+msgstr "この価格の買い − 売り、{since}から"
+
+#, message
+msgid "Bought {qty} {sym} at {price}"
+msgstr "{sym}を{qty}、{price}で買いました"
+
+msgid "Box size"
+msgstr "ボックスサイズ"
+
+msgid "Boxing Day"
+msgstr "ボクシング・デー"
+
+msgid "Brazilian Markets"
+msgstr "ブラジル市場"
+
+msgid "Brazilian stocks"
+msgstr "ブラジル株"
+
+msgid "Bring forward"
+msgstr "前面へ移動"
+
+msgid "Bring to front"
+msgstr "最前面へ移動"
+
+msgid "Brisbane"
+msgstr "ブリスベン"
+
+msgid "Brush"
+msgstr "ブラシ"
+
+msgid "Brussels"
+msgstr "ブリュッセル"
+
+msgid "Buddha's Birthday"
+msgstr "釈迦誕生日"
+
+msgid "Buenos Aires"
+msgstr "ブエノスアイレス"
+
+msgid "Build"
+msgstr "ビルド"
+
+msgid "Built-in indicators"
+msgstr "内蔵インジケーター"
+
+msgid "Built-in source, read-only. Make a copy to change and run it."
+msgstr "内蔵ソース(読み取り専用)。変更して実行するにはコピーを作成してください。"
+
+msgid "Built-ins"
+msgstr "内蔵"
+
+msgid "Bull Bear Power"
+msgstr "ブルベアパワー"
+
+msgid "Buy"
+msgstr "買い"
+
+msgid "Buy & hold"
+msgstr "バイ&ホールド"
+
+msgid "Buy & hold return"
+msgstr "バイ&ホールドのリターン"
+
+msgid "Buy order filled."
+msgstr "買い注文が約定しました。"
+
+#, message
+msgid "Bybit has no {0} bars"
+msgstr "Bybitに{0}足はありません"
+
+msgid "B−S"
+msgstr "買−売"
+
+msgid "CAGR"
+msgstr ""
+
+msgid "CCI"
+msgstr ""
+
+msgid "CCI Histogram"
+msgstr "CCI ヒストグラム"
+
+msgid "CCI Length"
+msgstr "CCI 期間"
+
+msgid "CCI Turbo"
+msgstr "CCI ターボ"
+
+msgid "CCI Turbo Length"
+msgstr "CCI ターボ期間"
+
+msgid "CHARTS IN THIS WINDOW"
+msgstr "このウィンドウのチャート"
+
+msgid "CHOP"
+msgstr ""
+
+msgid "CPI"
+msgstr "CPI"
+
+msgid "CRSI"
+msgstr ""
+
+msgid "CSV"
+msgstr ""
+
+msgid "Cairo"
+msgstr "カイロ"
+
+msgid "Calculated from a broader set of trades since 1 March 2016; earlier values are as published then."
+msgstr "2016年3月1日以降はより広い取引から算出。それ以前の値は当時の公表どおり。"
+
+msgid "Calendar"
+msgstr "カレンダー"
+
+msgid "Callout"
+msgstr "吹き出し"
+
+msgid "Camarilla"
+msgstr "カマリラ"
+
+msgid "Can't find your other device. Keep its code showing, and check that both are on the same network and no firewall is blocking SonicView."
+msgstr "もう一方のデバイスが見つかりません。コードを表示したまま、両方が同じネットワークにあり、ファイアウォールがSonicViewをブロックしていないか確認してください。"
+
+msgid "Can't reach the IBKR gateway. Start it and log in."
+msgstr "IBKR ゲートウェイに接続できません。起動してログインしてください。"
+
+#, message
+msgid "Can't reach the IBKR gateway. Start the Client Portal gateway and log in, then try again."
+msgstr "IBKRゲートウェイに接続できません。Client Portalゲートウェイを起動してログインし、もう一度お試しください。"
+
+msgid "Can't reach {name}. Check your connection or proxy (Settings → General)."
+msgstr "{name} に接続できません。接続またはプロキシを確認してください（設定 → 一般）。"
+
+msgid "Canada Day"
+msgstr "カナダ・デー"
+
+msgid "Cancel"
+msgstr "キャンセル"
+
+msgid "Cancel the working orders on this symbol"
+msgstr "この銘柄の未約定注文を取り消す"
+
+msgid "Cancel this order"
+msgstr "この注文を取り消す"
+
+msgid "Cancel {orders}"
+msgstr "{orders}件を取り消す"
+
+msgid "Candles"
+msgstr "ローソク足"
+
+msgid "Canvas"
+msgstr "背景と表示"
+
+msgid "Capital and size"
+msgstr "資金とサイズ"
+
+msgid "Caracas"
+msgstr "カラカス"
+
+msgid "Carnival"
+msgstr "カーニバル"
+
+msgid "Casablanca"
+msgstr "カサブランカ"
+
+msgid "Cash"
+msgstr "現金"
+
+msgid "Categories"
+msgstr "カテゴリー"
+
+msgid "Caution"
+msgstr "警告"
+
+msgid "Center on the last price"
+msgstr "最終価格を中央に"
+
+msgid "Centered"
+msgstr "中央"
+
+msgid "Chaikin Money Flow"
+msgstr "チャイキンマネーフロー"
+
+msgid "Chaikin Oscillator"
+msgstr "チャイキンオシレーター"
+
+msgid "Chance of a loss"
+msgstr "損失の確率"
+
+msgid "Chance of ruin"
+msgstr "破産の確率"
+
+msgid "Chande Kroll Stop"
+msgstr "シャンデクロールストップ"
+
+msgid "Chande MO"
+msgstr "シャンデMO"
+
+msgid "Chande Momentum Oscillator"
+msgstr "シャンデモメンタムオシレーター"
+
+msgid "Change"
+msgstr "変化"
+
+msgid "Change %"
+msgstr "変化率 %"
+
+msgid "Change a queued message"
+msgstr "待機中のメッセージを変更"
+
+msgid "Change any shortcut in Settings → Keyboard shortcuts: press the pencil, then the keys."
+msgstr "設定 → キーボードショートカットで、どのショートカットも変更できます。鉛筆を押してからキーを押します。"
+
+msgid "Change in %"
+msgstr "変化率 (%)"
+
+msgid "Change interval"
+msgstr "時間足を変更"
+
+msgid "Change over the last 24 hours"
+msgstr "過去24時間の変化"
+
+msgid "Change over the last month"
+msgstr "過去1か月の変化"
+
+msgid "Change over the last six months"
+msgstr "過去6か月の変化"
+
+msgid "Change over the last three months"
+msgstr "過去3か月の変化"
+
+msgid "Change over the last year"
+msgstr "過去1年の変化"
+
+msgid "Change settings"
+msgstr "設定を変更"
+
+msgid "Change since the last close"
+msgstr "直近終値からの変化"
+
+msgid "Change since the previous close"
+msgstr "前回終値からの変化"
+
+msgid "Change the interval"
+msgstr "時間足を変更"
+
+msgid "Change the layout"
+msgstr "レイアウトを変更"
+
+msgid "Change the strategy settings"
+msgstr "ストラテジー設定を変更"
+
+msgid "Change the theme"
+msgstr "テーマを変更"
+
+#, message
+msgid "Change the {what}"
+msgstr "{what}を変更"
+
+msgid "Change {0}"
+msgstr "{0}を変更"
+
+#, message
+msgid "Change {0}'s inputs"
+msgstr "{0}の入力を変更"
+
+msgid "Changed settings"
+msgstr "設定を変更しました"
+
+msgid "Changed the layout"
+msgstr "レイアウトを変更しました"
+
+msgid "Changed the theme"
+msgstr "テーマを変更しました"
+
+#, message
+msgid "Changed the {what}"
+msgstr "{what}を変更しました"
+
+#, message
+msgid "Changed {0}'s inputs"
+msgstr "{0}の入力を変更しました"
+
+msgid "Change|button"
+msgstr "変更"
+
+msgid "Channel settings"
+msgstr "チャネル設定"
+
+msgid "Chart"
+msgstr "チャート"
+
+msgid "Chart above"
+msgstr "上のチャート"
+
+msgid "Chart basic styles"
+msgstr "チャートの基本スタイル"
+
+msgid "Chart below"
+msgstr "下のチャート"
+
+msgid "Chart margins"
+msgstr "チャートの余白"
+
+msgid "Chart settings"
+msgstr "チャート設定"
+
+msgid "Chart settings → Canvas sets the space above and below the prices, and the empty bars after the latest candle."
+msgstr "チャート設定 → 背景と表示で、価格の上下の余白と、最新のローソク足の後の空きバーを設定できます。"
+
+msgid "Chart to the left"
+msgstr "左のチャート"
+
+msgid "Chart to the right"
+msgstr "右のチャート"
+
+msgid "Chart type"
+msgstr "チャートタイプ"
+
+msgid "Charts"
+msgstr "チャート"
+
+msgid "Charts download their prices again when you open them. Older minute and hour bars may not come back: data sources only keep recent ones (Yahoo: about a week of 1-minute bars, 60 days of 15-minute). Muhurat and other special sessions recorded live won't come back either."
+msgstr "チャートを開くと価格を再ダウンロードします。古い分足・時間足は戻らないことがあります。データ元は直近分しか保持しません(Yahoo: 1分足は約1週間、15分足は60日)。ライブで記録したムフーラト等の特別セッションも戻りません。"
+
+msgid "Charts for markets and indices"
+msgstr "市場と指数のチャート"
+
+msgid "Charts in their own windows"
+msgstr "チャートを別ウィンドウに"
+
+msgid "Charts, scripts and backtests. All on your own machine."
+msgstr "チャート、スクリプト、バックテスト。すべて自分のマシンで。"
+
+msgid "Chat id"
+msgstr "チャット ID"
+
+msgid "Chat with OpenCode beside the chart, local models included. Add and manage agents in Settings → Agents."
+msgstr "チャートの横でOpenCodeとチャットできます。ローカルモデルも使えます。エージェントの追加と管理は設定 → エージェントで。"
+
+msgid "Chatham Islands"
+msgstr "チャタム諸島"
+
+msgid "Chats"
+msgstr "チャット"
+
+msgid "Check again"
+msgstr "再確認"
+
+msgid "Check for updates"
+msgstr "更新を確認"
+
+msgid "Check for updates automatically"
+msgstr "自動で更新を確認"
+
+msgid "Check that both screens show this code."
+msgstr "両方の画面にこのコードが表示されていることを確認してください。"
+
+#, message
+msgid "Check {0}"
+msgstr "{0}を確認"
+
+#, message
+msgid "Checked {0}"
+msgstr "{0}を確認しました"
+
+msgid "Checking"
+msgstr "確認中"
+
+msgid "Checking the download"
+msgstr "ダウンロードを確認しています"
+
+msgid "Chg%"
+msgstr "変化%"
+
+msgid "Chg% 24h"
+msgstr "変化% 24h"
+
+msgid "Chg% today"
+msgstr "本日変化%"
+
+msgid "Chicago"
+msgstr "シカゴ"
+
+msgid "Children's Day"
+msgstr "こどもの日"
+
+msgid "Chime"
+msgstr "チャイム"
+
+msgid "Choose a Fib's levels with Levels on its bar, and save any drawing's style as a template."
+msgstr "Fib のバーの「水準」で水準を選び、どの描画のスタイルもテンプレートとして保存できます。"
+
+msgid "Choose a backup folder"
+msgstr "バックアップ先フォルダーを選択"
+
+msgid "Choose a device"
+msgstr "デバイスを選択"
+
+msgid "Choose a folder for the Editor's files"
+msgstr "エディターのファイル用フォルダーを選択"
+
+msgid "Choose a snapshots folder"
+msgstr "スナップショットフォルダーを選択"
+
+msgid "Choose a source for US stocks, Indian stocks and forex in Settings → Data providers."
+msgstr "米国株、インド株、FXの取得元を設定 → データプロバイダーで選べます。"
+
+msgid "Choose an attachments folder"
+msgstr "添付ファイルのフォルダーを選択"
+
+msgid "Choose file"
+msgstr "ファイルを選択"
+
+msgid "Chop Zone"
+msgstr "チョップゾーン"
+
+msgid "Choppiness Index"
+msgstr "チョピネス指数"
+
+msgid "Christmas"
+msgstr "クリスマス"
+
+msgid "Christmas Day"
+msgstr "クリスマス"
+
+msgid "Christmas Eve"
+msgstr "クリスマス・イブ"
+
+msgid "Chuseok"
+msgstr "秋夕"
+
+msgid "Circles"
+msgstr "円"
+
+msgid "Civic Holiday"
+msgstr "シビック・ホリデー"
+
+msgid "Classic"
+msgstr "クラシック"
+
+msgid "Claude Code decides what's safe and asks only when it isn't sure."
+msgstr "Claude Codeが安全性を判断し、確信がないときだけ確認します。"
+
+msgid "Claude asks before it edits files or runs commands."
+msgstr "Claudeはファイル編集やコマンド実行の前に確認します。"
+
+msgid "Claude edits files without asking, and asks before commands."
+msgstr "Claude はファイルを確認なしで編集し、コマンドの前には確認します。"
+
+msgid "Claude plans first and changes nothing until you agree to the plan."
+msgstr "Claude はまず計画を立て、計画に同意するまで何も変更しません。"
+
+msgid "Cleaner candles"
+msgstr "すっきりしたローソク足"
+
+msgid "Clear all"
+msgstr "すべて消去"
+
+msgid "Clear cache"
+msgstr "キャッシュを消去"
+
+msgid "Clear everything?"
+msgstr "すべて消去しますか?"
+
+msgid "Clear filters"
+msgstr "フィルターをクリア"
+
+msgid "Clear history"
+msgstr "履歴を消去"
+
+msgid "Clear list"
+msgstr "リストを空にする"
+
+msgid "Clear price cache"
+msgstr "価格キャッシュを消去"
+
+msgid "Clear saved logos"
+msgstr "保存済みロゴを消去"
+
+msgid "Clear the price cache?"
+msgstr "価格キャッシュを消去しますか?"
+
+msgid "Clearer Pine errors"
+msgstr "わかりやすいPineのエラー"
+
+msgid "Clearer Telegram alerts"
+msgstr "見やすくなった Telegram アラート"
+
+msgid "Clearing…"
+msgstr "消去中…"
+
+msgid "Click a bar to start from it"
+msgstr "開始する足をクリック"
+
+msgid "Click a row's left edge to flag a symbol in one of seven colours. Each colour is a list of its own."
+msgstr "行の左端をクリックすると、7色のいずれかで銘柄にフラグを付けられます。色ごとに独自のリストになります。"
+
+msgid "Click an alert's card or its line in the history, and its chart opens in a new workspace, so the charts you're working on stay as they are."
+msgstr "アラートのカードや履歴の行をクリックすると、そのチャートが新しいワークスペースで開きます。作業中のチャートはそのままです。"
+
+msgid "Click the + by the price scale to add an alert or a horizontal line at that price."
+msgstr "価格スケール横の + をクリックすると、その価格にアラートや水平線を追加できます。"
+
+msgid "Click the + on a section's header to add a symbol straight into it."
+msgstr "セクションの見出しの + をクリックすると、そのセクションに直接シンボルを追加できます。"
+
+msgid "Close"
+msgstr "閉じる"
+
+msgid "Close others"
+msgstr "他を閉じる"
+
+msgid "Close the file"
+msgstr "ファイルを閉じる"
+
+msgid "Close the market overview"
+msgstr "マーケット概要を閉じる"
+
+msgid "Close the panel"
+msgstr "パネルを閉じる"
+
+msgid "Close the position at market"
+msgstr "ポジションを成行で決済"
+
+msgid "Close workspace"
+msgstr "ワークスペースを閉じる"
+
+msgid "Closed"
+msgstr "休場"
+
+msgid "Closed bars"
+msgstr "確定足のみ"
+
+msgid "Closed the market overview"
+msgstr "マーケット概要を閉じました"
+
+msgid "Closed the panel"
+msgstr "パネルを閉じました"
+
+#, message
+msgid "Closed {0}."
+msgstr "{0}を決済しました。"
+
+msgid "Closer to TradingView"
+msgstr "TradingView にさらに近く"
+
+msgid "Closes {0}"
+msgstr "{0}終了"
+
+msgid "Close|position"
+msgstr "決済"
+
+msgid "Close|price"
+msgstr "終値"
+
+msgid "Codex asks before it edits files or runs anything it doesn't know is safe."
+msgstr "Codexはファイル編集や安全か不明なものの実行前に確認します。"
+
+msgid "Codex works freely in your scripts folder and asks before going outside it."
+msgstr "Codexはスクリプトフォルダー内で自由に作業し、外に出る前に確認します。"
+
+#, message
+msgid "Coinbase has no {0} bars"
+msgstr "Coinbaseに{0}足はありません"
+
+msgid "Coinbase, Kraken, Bitfinex, Gemini, OANDA and custom indices now have monthly charts, built from their daily bars."
+msgstr "Coinbase、Kraken、Bitfinex、Gemini、OANDA とカスタム指数で、日足から作った月足チャートが使えるようになりました。"
+
+msgid "Collapse panel"
+msgstr "パネルをたたむ"
+
+msgid "Collapse the legend"
+msgstr "レジェンドをたたむ"
+
+msgid "Collapse toolbar"
+msgstr "ツールバーをたたむ"
+
+msgid "Colombo"
+msgstr "コロンボ"
+
+msgid "Color bars based on previous close"
+msgstr "前の終値で足を色分け"
+
+msgid "Color based on previous close"
+msgstr "前の終値で色分け"
+
+msgid "Colours"
+msgstr "色"
+
+msgid "Colours each session's hours behind the candles, on intraday intervals"
+msgstr "日中足で、各セッションの時間帯をローソク足の背景に色付けします"
+
+msgid "Columns"
+msgstr "カラム"
+
+msgid "Coming of Age Day"
+msgstr "成人の日"
+
+msgid "Comment lines"
+msgstr "行をコメント化"
+
+msgid "Comment or uncomment"
+msgstr "コメントの切り替え"
+
+msgid "Commission"
+msgstr "手数料"
+
+msgid "Commission paid"
+msgstr "支払手数料"
+
+msgid "Commodities"
+msgstr "商品"
+
+msgid "Commodity Channel Index"
+msgstr "商品チャネル指数 (CCI)"
+
+msgid "Common slips say what's wrong and how to fix it, on the right line, and misspelt names get a suggestion."
+msgstr "よくあるミスは、何が間違いでどう直すかを正しい行に表示し、名前の打ち間違いには候補を示します。"
+
+msgid "Compare"
+msgstr "比較"
+
+msgid "Compare indices"
+msgstr "指数を比較"
+
+msgid "Compare or add symbol"
+msgstr "比較または銘柄を追加"
+
+msgid "Compare symbol"
+msgstr "銘柄を比較"
+
+msgid "Compare the indices"
+msgstr "指数を比較"
+
+msgid "Compared the indices"
+msgstr "指数を比較しました"
+
+msgid "Completions in the Script Editor"
+msgstr "スクリプトエディターの入力補完"
+
+msgid "Confirm inputs"
+msgstr "入力を確認"
+
+msgid "Connecting"
+msgstr "接続中"
+
+msgid "Connecting directly until it's back. Check that it's running, or set a proxy in Settings → General."
+msgstr "復旧するまで直接接続します。起動しているか確認するか、設定 → 一般でプロキシを設定してください。"
+
+msgid "Connecting to {name}"
+msgstr "{name} に接続中"
+
+msgid "Connection dropped, trying again"
+msgstr "接続が切れました。もう一度試しています"
+
+msgid "Connection refused"
+msgstr "接続が拒否されました"
+
+msgid "Connors RSI"
+msgstr "コナーズRSI"
+
+msgid "Constitution Day"
+msgstr "憲法記念日"
+
+msgid "Constitution Memorial Day"
+msgstr "憲法記念日"
+
+msgid "Context now"
+msgstr "現在のコンテキスト"
+
+msgid "Continue"
+msgstr "続ける"
+
+msgid "Contracts"
+msgstr "枚数"
+
+msgid "Contribution"
+msgstr "寄与"
+
+msgid "Conversion Line"
+msgstr "転換線"
+
+msgid "Conversion Line Length"
+msgstr "転換線の期間"
+
+msgid "Coordinates"
+msgstr "座標"
+
+msgid "Copenhagen"
+msgstr "コペンハーゲン"
+
+#, message
+msgid "Copied to {name}."
+msgstr "{name}にコピーしました。"
+
+msgid "Coppock Curve"
+msgstr "コポック曲線"
+
+msgid "Copy"
+msgstr "コピー"
+
+msgid "Copy entry"
+msgstr "エントリーをコピー"
+
+msgid "Copy image"
+msgstr "画像をコピー"
+
+msgid "Copy price {0}"
+msgstr "価格 {0} をコピー"
+
+msgid "Copy stop loss"
+msgstr "ストップロスをコピー"
+
+msgid "Copy take profit"
+msgstr "テイクプロフィットをコピー"
+
+msgid "Copy this chart"
+msgstr "このチャートをコピー"
+
+msgid "Corpus Christi"
+msgstr "聖体の祝日"
+
+msgid "Correlation"
+msgstr "相関"
+
+msgid "Correlation Coefficient"
+msgstr "相関係数"
+
+msgid "Costs"
+msgstr "コスト"
+
+msgid "Couldn't back up"
+msgstr "バックアップできませんでした"
+
+#, message
+msgid "Couldn't back up: {e}"
+msgstr "バックアップできませんでした: {e}"
+
+msgid "Couldn't check for updates right now. Try again later."
+msgstr "今は更新を確認できません。後でもう一度お試しください。"
+
+msgid "Couldn't check. Make sure you are connected to the internet."
+msgstr "確認できませんでした。インターネット接続を確認してください。"
+
+msgid "Couldn't connect"
+msgstr "接続できませんでした"
+
+#, message
+msgid "Couldn't connect to {name}. Check that both are on the same network, then try again."
+msgstr "{name} に接続できませんでした。両方が同じネットワークにあることを確認して、もう一度お試しください。"
+
+#, message
+msgid "Couldn't connect. Check your internet connection or proxy (Settings → General)."
+msgstr "接続できません。インターネット接続またはプロキシを確認してください（設定 → 一般）。"
+
+#, message
+msgid "Couldn't copy it: {e}"
+msgstr "コピーできません: {e}"
+
+#, message
+msgid "Couldn't delete it: {e}"
+msgstr "削除できません: {e}"
+
+msgid "Couldn't export."
+msgstr "エクスポートできません。"
+
+#, message
+msgid "Couldn't export: {e}"
+msgstr "エクスポートできません: {e}"
+
+#, message
+msgid "Couldn't find {file}."
+msgstr "{file}が見つかりませんでした。"
+
+msgid "Couldn't get the import ready."
+msgstr "インポートの準備ができませんでした。"
+
+msgid "Couldn't get your data ready."
+msgstr "データの準備ができませんでした。"
+
+#, message
+msgid "Couldn't get your data ready: {e}"
+msgstr "データの準備ができませんでした: {e}"
+
+msgid "Couldn't import"
+msgstr "インポートできません"
+
+msgid "Couldn't make a code on this computer."
+msgstr "このコンピューターでコードを作成できませんでした。"
+
+#, message
+msgid "Couldn't make the folder: {e}"
+msgstr "フォルダーを作成できません: {e}"
+
+#, message
+msgid "Couldn't make this device's key."
+msgstr "このデバイスのキーを作成できませんでした。"
+
+#, message
+msgid "Couldn't move it: {e}"
+msgstr "移動できません: {e}"
+
+#, message
+msgid "Couldn't open the clipboard: {e}"
+msgstr "クリップボードを開けません: {e}"
+
+msgid "Couldn't open this image"
+msgstr "この画像を開けませんでした"
+
+msgid "Couldn't open this layout"
+msgstr "このレイアウトを開けませんでした"
+
+#, message
+msgid "Couldn't paste it: {e}"
+msgstr "貼り付けできません: {e}"
+
+msgid "Couldn't play the sound"
+msgstr "サウンドを再生できませんでした"
+
+#, message
+msgid "Couldn't play the sound: {e}"
+msgstr "サウンドを再生できませんでした: {e}"
+
+#, message
+msgid "Couldn't reach Yahoo."
+msgstr "Yahooに接続できません。"
+
+#, message
+msgid "Couldn't reach the data service. If your network blocks it, use a proxy (Settings → General)."
+msgstr "データサービスに接続できません。ネットワークでブロックされている場合は、プロキシを使ってください（設定 → 一般）。"
+
+#, message
+msgid "Couldn't reach {0}: {err}"
+msgstr "{0}に接続できません: {err}"
+
+msgid "Couldn't read this script."
+msgstr "このスクリプトを読み込めませんでした。"
+
+#, message
+msgid "Couldn't read {0}: {e}"
+msgstr "{0}を読み込めません: {e}"
+
+#, message
+msgid "Couldn't read {file}: {e}"
+msgstr "{file}を読み込めません: {e}"
+
+#, message
+msgid "Couldn't rename it: {e}"
+msgstr "名前を変更できません: {e}"
+
+#, message
+msgid "Couldn't save the chat id: {e}"
+msgstr "チャットIDを保存できません: {e}"
+
+#, message
+msgid "Couldn't save the email settings: {e}"
+msgstr "メール設定を保存できません: {e}"
+
+#, message
+msgid "Couldn't save the password in your keychain: {e}"
+msgstr "パスワードをキーチェーンに保存できません: {e}"
+
+msgid "Couldn't save the snapshot"
+msgstr "スナップショットを保存できません"
+
+#, message
+msgid "Couldn't save the title bar setting: {e}"
+msgstr "タイトルバーの設定を保存できませんでした: {e}"
+
+#, message
+msgid "Couldn't save the token in your keychain: {e}"
+msgstr "トークンをキーチェーンに保存できません: {e}"
+
+#, message
+msgid "Couldn't save to your keychain: {e}"
+msgstr "キーチェーンに保存できません: {e}"
+
+msgid "Couldn't save your changes"
+msgstr "変更を保存できませんでした"
+
+#, message
+msgid "Couldn't save: {e}"
+msgstr "保存できません: {e}"
+
+msgid "Couldn't send"
+msgstr "送信できませんでした"
+
+#, message
+msgid "Couldn't set SonicView to start at login: {e}"
+msgstr "ログイン時にSonicViewを起動する設定ができません: {e}"
+
+#, message
+msgid "Couldn't start the debugger: {e}"
+msgstr "デバッガーを開始できませんでした: {e}"
+
+msgid "Couldn't start the run."
+msgstr "実行を開始できません。"
+
+#, message
+msgid "Couldn't start {0}: {e}"
+msgstr "{0}を起動できません: {e}"
+
+msgid "Couldn't update: {0}. Click to try again."
+msgstr "更新できません: {0}。クリックしてもう一度試してください。"
+
+#, message
+msgid "Couldn't update: {e}"
+msgstr "更新できません: {e}"
+
+msgid "Couldn't use the local network."
+msgstr "ローカルネットワークを使用できませんでした。"
+
+msgid "Count in the index"
+msgstr "指数に含める"
+
+msgid "Countdown to bar close"
+msgstr "足確定までのカウントダウン"
+
+msgid "Counts all of a company's shares."
+msgstr "会社の全株式を数えます。"
+
+msgid "Counts only the shares the public can trade, as NSE does."
+msgstr "NSEと同じく、一般に取引できる株式だけを数えます。"
+
+msgid "Create"
+msgstr "作成"
+
+msgid "Create alert"
+msgstr "アラートを作成"
+
+msgid "Create alert (Alt+A)"
+msgstr "アラートを作成 (Alt+A)"
+
+msgid "Create an alert"
+msgstr "アラートを作成"
+
+msgid "Create new list"
+msgstr "新しいリストを作成"
+
+#, message
+msgid "Create {0}"
+msgstr "{0}を作成"
+
+msgid "Cross"
+msgstr "十字"
+
+msgid "Cross line"
+msgstr "十字線"
+
+msgid "Crossed above and crossed below"
+msgstr "上抜けと下抜け"
+
+msgid "Crosshair"
+msgstr "クロスヘア"
+
+msgid "Crossing"
+msgstr "交差"
+
+msgid "Crossing down"
+msgstr "下に交差"
+
+msgid "Crossing up"
+msgstr "上に交差"
+
+msgid "Crypto"
+msgstr "暗号資産"
+
+msgid "Crypto (Binance, Bybit, OKX, Coinbase, Kraken) and Yahoo need nothing. Add a key to use a source that needs an account. Keys stay in your system keychain."
+msgstr "暗号資産(Binance、Bybit、OKX、Coinbase、Kraken)とYahooは設定不要です。口座が必要なデータ元を使うにはキーを追加します。キーはシステムのキーチェーンに保存されます。"
+
+msgid "Crypto majors"
+msgstr "主要な暗号資産"
+
+msgid "Ctrl+click drawings, or Ctrl+drag a box around them, to move, recolour or delete them together."
+msgstr "描画をCtrl+クリック、またはCtrl+ドラッグで囲むと、まとめて移動・色の変更・削除ができます。"
+
+msgid "Culture Day"
+msgstr "文化の日"
+
+msgid "Cum. profit"
+msgstr "累積損益"
+
+msgid "Cumulative Volume Delta"
+msgstr "累積出来高デルタ"
+
+msgid "Cumulative Volume Delta and Technical Ratings are in Indicators, worked out with TradingView's own code."
+msgstr "累積出来高デルタとテクニカルレーティングをインジケーターに追加しました。計算はTradingViewのコードです。"
+
+msgid "Cumulative Volume Delta loads faster"
+msgstr "累積出来高デルタの読み込みが速くなりました"
+
+msgid "Currency"
+msgstr "通貨"
+
+msgid "Cursors"
+msgstr "カーソル"
+
+msgid "Custom"
+msgstr "カスタム"
+
+msgid "Custom indices"
+msgstr "カスタム指数"
+
+msgid "Custom: 7m, 3h, 2D"
+msgstr "カスタム: 7m, 3h, 2D"
+
+msgid "Cyan"
+msgstr "シアン"
+
+msgid "Cyan list"
+msgstr "シアンのリスト"
+
+msgid "C|ohlc"
+msgstr ""
+
+msgid "DAYS"
+msgstr "日"
+
+msgid "DEBUG"
+msgstr "デバッグ"
+
+msgid "DI Length"
+msgstr "DI 期間"
+
+msgid "DM"
+msgstr ""
+
+msgid "DOM"
+msgstr ""
+
+msgid "Daily"
+msgstr "日次"
+
+msgid "Daily currency candles have their bodies back, and 4-hour candles start at 5pm New York every day, Mondays too."
+msgstr "通貨ペアの日足に実体が戻り、4時間足は月曜も含め毎日ニューヨーク時間17時から始まります。"
+
+msgid "Dashed"
+msgstr "破線"
+
+msgid "Dashed and dotted lines"
+msgstr "破線と点線"
+
+msgid "Data modification"
+msgstr "データの調整"
+
+msgid "Data providers"
+msgstr "データプロバイダー"
+
+msgid "Data window"
+msgstr "データウィンドウ"
+
+msgid "Date"
+msgstr "日付"
+
+msgid "Date and price range"
+msgstr "日付と価格の範囲"
+
+msgid "Date and time"
+msgstr "日付と時刻"
+
+msgid "Date range"
+msgstr "日付範囲"
+
+msgid "Date/Time"
+msgstr "日時"
+
+msgid "Days"
+msgstr "日"
+
+msgid "Debug: step through the bars and see every variable"
+msgstr "デバッグ: 足を1本ずつ進めて各変数を見る"
+
+msgid "Dec"
+msgstr "12月"
+
+msgid "December"
+msgstr "12月"
+
+msgid "Decennially"
+msgstr "10年ごと"
+
+msgid "Decline"
+msgstr "拒否"
+
+msgid "Declined"
+msgstr "拒否しました"
+
+msgid "Deeper layers, hairline borders, a fresher green, and dialogs, menus and controls redrawn to match, in dark and light."
+msgstr "奥行きのあるレイヤー、細い境界線、より鮮やかな緑。ダイアログ、メニュー、操作部もダークとライトで描き直しました。"
+
+msgid "Default"
+msgstr "既定"
+
+msgid "Default ({0})"
+msgstr "既定 ({0})"
+
+msgid "Default look"
+msgstr "既定の見た目"
+
+msgid "Defaults  {0}"
+msgstr "既定  {0}"
+
+msgid "Delayed {min} min"
+msgstr "{min}分遅延"
+
+msgid "Delete"
+msgstr "削除"
+
+msgid "Delete alert"
+msgstr "アラートを削除"
+
+msgid "Delete alerts"
+msgstr "アラートを削除"
+
+msgid "Delete all"
+msgstr "すべて削除"
+
+msgid "Delete every alert. This can't be undone."
+msgstr "すべてのアラートを削除します。元に戻せません。"
+
+msgid "Delete folder (if empty)"
+msgstr "フォルダーを削除 (空の場合)"
+
+msgid "Delete for good"
+msgstr "完全に削除"
+
+msgid "Delete list"
+msgstr "リストを削除"
+
+msgid "Delete only triggered"
+msgstr "発動済みのみ削除"
+
+#, message
+msgid "Delete the layout {0}"
+msgstr "レイアウト{0}を削除"
+
+msgid "Delete the selected drawing"
+msgstr "選択した描画を削除"
+
+#, message
+msgid "Delete the template {0}"
+msgstr "テンプレート{0}を削除"
+
+msgid "Delete this account"
+msgstr "この口座を削除"
+
+#, message
+msgid "Delete {0}"
+msgstr "{0}を削除"
+
+msgid "Delete {0} items?"
+msgstr "{0} 個の項目を削除しますか？"
+
+#, message
+msgid "Delete {f}? Choose Delete again to confirm."
+msgstr "{f}を削除しますか? もう一度「削除」を選ぶと確定します。"
+
+msgid "Delete {name}?"
+msgstr "{name}を削除しますか?"
+
+#, message
+msgid "Deleted the folder {dir}."
+msgstr "フォルダー{dir}を削除しました。"
+
+#, message
+msgid "Deleted the layout {0}"
+msgstr "レイアウト{0}を削除しました"
+
+#, message
+msgid "Deleted the template {0}"
+msgstr "テンプレート{0}を削除しました"
+
+#, message
+msgid "Deleted {0}"
+msgstr "{0}を削除しました"
+
+#, message
+msgid "Deleted {0} items."
+msgstr "{0} 個の項目を削除しました。"
+
+#, message
+msgid "Deleted {0}."
+msgstr "{0}を削除しました。"
+
+#, message
+msgid "Deleted {f}."
+msgstr "{f}を削除しました。"
+
+msgid "Delisted"
+msgstr "上場廃止"
+
+msgid "Delta"
+msgstr "デルタ"
+
+msgid "Denver"
+msgstr "デンバー"
+
+msgid "Deny"
+msgstr "拒否"
+
+msgid "Depth"
+msgstr "板"
+
+msgid "Detrended Price Oscillator"
+msgstr "トレンド除去価格オシレーター"
+
+msgid "Deviation"
+msgstr "偏差"
+
+msgid "Dhaka"
+msgstr "ダッカ"
+
+msgid "Difference"
+msgstr "差"
+
+msgid "Directional Movement Index"
+msgstr "方向性指数 (DMI)"
+
+msgid "Display cumulative volume"
+msgstr "累積出来高を表示"
+
+msgid "Display reversal price"
+msgstr "反転価格を表示"
+
+msgid "Display reversal price change"
+msgstr "反転価格の変化を表示"
+
+msgid "Display settings"
+msgstr "表示設定"
+
+msgid "Dividend"
+msgstr "配当"
+
+msgid "Dividend {0} {1}\nEx-date {2}"
+msgstr "配当 {0} {1}\n権利落ち日 {2}"
+
+msgid "Divisor"
+msgstr "除数"
+
+msgid "Diwali Balipratipada"
+msgstr ""
+
+msgid "Diwali Laxmi Pujan"
+msgstr ""
+
+msgid "Don't save"
+msgstr "保存しない"
+
+msgid "Donchian Channels"
+msgstr "ドンチャンチャネル"
+
+msgid "Done"
+msgstr "完了"
+
+msgid "Done."
+msgstr "完了。"
+
+#, message
+msgid "Done. {errors} couldn't load (hover them to see why)."
+msgstr "完了。{errors}件は読み込めませんでした(カーソルを合わせると理由を表示)。"
+
+msgid "Dotted"
+msgstr "点線"
+
+msgid "Double EMA"
+msgstr "二重EMA"
+
+msgid "Double-click"
+msgstr "ダブルクリック"
+
+msgid "Double-click to put these inputs on the chart"
+msgstr "ダブルクリックでこの入力をチャートに適用"
+
+msgid "Down"
+msgstr "下"
+
+msgid "Down Trend"
+msgstr "下降トレンド"
+
+msgid "Down volume"
+msgstr "下落出来高"
+
+msgid "Download image"
+msgstr "画像をダウンロード"
+
+msgid "Download {0}"
+msgstr "{0}をダウンロード"
+
+msgid "Downloading {0}"
+msgstr "{0} をダウンロードしています"
+
+msgid "Downloading {0} ({1}%)"
+msgstr "{0} をダウンロードしています（{1}%）"
+
+msgid "Downtrend Highlighter"
+msgstr "下降トレンドの強調"
+
+msgid "Dr. Baba Saheb Ambedkar Jayanti"
+msgstr ""
+
+msgid "Drag a list's tab to a new place, or right-click it and pick Move left or Move right."
+msgstr "リストのタブをドラッグして好きな位置へ。右クリックして左へ移動か右へ移動を選ぶこともできます。"
+
+msgid "Drag across the Strategy Report's equity chart to see a range's profit, drawdown and trades. Percent, log scale and your own colours too."
+msgstr "ストラテジーレポートの資産チャートをドラッグすると、その期間の損益・ドローダウン・取引を表示します。パーセント表示、対数スケール、好きな色にも対応。"
+
+msgid "Drag files and folders in the Editor to order them or move them into folders."
+msgstr "エディターでファイルやフォルダーをドラッグして、並べ替えたりフォルダーに移したりできます。"
+
+msgid "Drag the edge between charts to resize them, and press Alt+Enter to show one chart alone."
+msgstr "チャートの間の境目をドラッグしてサイズを変え、Alt+Enterで1つのチャートだけを表示します。"
+
+msgid "Drag to scale · double-click to fit · right-click for options"
+msgstr "ドラッグで拡大縮小 · ダブルクリックで合わせる · 右クリックでオプション"
+
+msgid "Draw again with the same tool until you pick another or press Esc."
+msgstr "別のツールを選ぶか Esc を押すまで、同じツールで続けて描けます。"
+
+msgid "Draw again without picking again"
+msgstr "選び直さずにもう一度描く"
+
+msgid "Draw horizontal line at {0}"
+msgstr "{0} に水平線を引く"
+
+msgid "Draw with replacement"
+msgstr "復元抽出"
+
+#, message
+msgid "Draw {what}"
+msgstr "{what}を描く"
+
+msgid "Drawdown"
+msgstr "ドローダウン"
+
+msgid "Drawing settings"
+msgstr "描画の設定"
+
+msgid "Drawing tools"
+msgstr "描画ツール"
+
+msgid "Drawings"
+msgstr "描画"
+
+msgid "Drawings on the intervals you pick"
+msgstr "選んだ時間足だけに描画を表示"
+
+#, message
+msgid "Drew {what}"
+msgstr "{what}を描きました"
+
+msgid "Drop files to attach"
+msgstr "ファイルをドロップして添付"
+
+msgid "Dubai"
+msgstr "ドバイ"
+
+msgid "Dublin"
+msgstr "ダブリン"
+
+msgid "Duplicate"
+msgstr "複製"
+
+msgid "Dussehra"
+msgstr "ダシェラー"
+
+msgid "E-mini S&P 500, Nasdaq-100, Dow and Russell 2000 futures are in search under Futures. Type ES, NQ, YM or RTY. Each wears its index's badge."
+msgstr "S&P 500、Nasdaq-100、ダウ、Russell 2000 の E-mini 先物を、検索の「先物」から開けます。ES、NQ、YM、RTY と入力してください。それぞれ指数のバッジが付きます。"
+
+msgid "EBIT"
+msgstr ""
+
+msgid "EBIT margin"
+msgstr "EBIT マージン"
+
+msgid "EBITDA"
+msgstr ""
+
+msgid "EBITDA margin"
+msgstr "EBITDA マージン"
+
+msgid "ECB rate decision"
+msgstr "ECB 政策金利発表"
+
+msgid "EMA"
+msgstr ""
+
+msgid "EMA Cross"
+msgstr "EMA クロス"
+
+msgid "EMA Length"
+msgstr "EMA 期間"
+
+msgid "EOM"
+msgstr ""
+
+msgid "EPS estimate {0}"
+msgstr "EPS 予想 {0}"
+
+msgid "EPS {0}"
+msgstr "EPS {0}"
+
+msgid "EV/EBITDA"
+msgstr ""
+
+msgid "EXT"
+msgstr ""
+
+msgid "Each chart has a maximize button in its corner, and clicking its interval in the top left changes it."
+msgstr "各チャートの角に最大化ボタンがあり、左上の時間足をクリックすると切り替えられます。"
+
+msgid "Each drawing is one go; pick the tool again for the next."
+msgstr "描画は1回ずつ。次はツールを選び直します。"
+
+msgid "Each level has its own switch and colour, periods go up to 10 years, and the next session's levels show once the market closes."
+msgstr "レベルごとに表示の切り替えと色があり、期間は10年まで選べ、市場が閉じると次のセッションのレベルを表示します。"
+
+msgid "Each one's change over the period, from the same start"
+msgstr "同じ起点からの、期間中のそれぞれの変化"
+
+msgid "Each symbol's own"
+msgstr "各銘柄の通貨"
+
+msgid "Early May Bank Holiday"
+msgstr "5月初旬の銀行休業日"
+
+msgid "Early close"
+msgstr "短縮取引"
+
+msgid "Earnings"
+msgstr "決算"
+
+msgid "Earnings {0}\nReported EPS {1}\nEstimate {2}"
+msgstr "決算 {0}\n実績EPS {1}\n予想 {2}"
+
+msgid "Ease of Movement"
+msgstr "イーズ・オブ・ムーブメント"
+
+msgid "Easter Monday"
+msgstr "イースターマンデー"
+
+msgid "Edit"
+msgstr "編集"
+
+msgid "Edit alert"
+msgstr "アラートを編集"
+
+msgid "Edit index"
+msgstr "指数を編集"
+
+#, message
+msgid "Edit {0}"
+msgstr "{0}を編集"
+
+#, message
+msgid "Edited {0}"
+msgstr "{0}を編集しました"
+
+msgid "Editor"
+msgstr "エディター"
+
+msgid "Editor files"
+msgstr "エディターのファイル"
+
+msgid "Efficiency"
+msgstr "効率"
+
+msgid "Efficiency: out-of-sample profit per bar as a share of in-sample profit per bar. Above 50% is usually read as robust."
+msgstr "効率: アウトオブサンプルの足あたり利益をインサンプルと比べた割合。50%超なら一般に堅牢とされます。"
+
+msgid "Effort"
+msgstr "思考レベル"
+
+msgid "Elder Force Index"
+msgstr "エルダー勢力指数"
+
+msgid "Elliott and XABCD patterns"
+msgstr "エリオットと XABCD パターン"
+
+msgid "Elliott correction wave (A-B-C)"
+msgstr "エリオット修正波 (A-B-C)"
+
+msgid "Elliott corrections and triangles, and the XABCD harmonic pattern with its leg ratios, are in the Patterns tools."
+msgstr "エリオットの修正波と三角形、比率付きの XABCD ハーモニックパターンがパターンツールに加わりました。"
+
+msgid "Elliott impulse wave (1-2-3-4-5)"
+msgstr "エリオット推進波 (1-2-3-4-5)"
+
+msgid "Elliott triangle wave (A-B-C-D-E)"
+msgstr "エリオット三角形波 (A-B-C-D-E)"
+
+msgid "Ellipse"
+msgstr "楕円"
+
+msgid "Email"
+msgstr "メール"
+
+msgid "Emoji in full colour"
+msgstr "Emojiをフルカラーで表示"
+
+msgid "Emperor Naruhito's Birthday"
+msgstr "天皇誕生日"
+
+msgid "Enable the IBKR gateway first."
+msgstr "先に IBKR ゲートウェイを有効にしてください。"
+
+msgid "End of Year Holiday"
+msgstr "年末休業日"
+
+msgid "End the replay"
+msgstr "リプレイを終了"
+
+msgid "Ended the replay"
+msgstr "リプレイを終了しました"
+
+msgid "Enter SonicView"
+msgstr "SonicViewに入る"
+
+#, message
+msgid "Enter a price."
+msgstr "価格を入力してください。"
+
+#, message
+msgid "Enter a quantity above zero."
+msgstr "0より大きい数量を入力してください。"
+
+msgid "Enter address"
+msgstr "アドレスを入力"
+
+#, message
+msgid "Enter both the stop and the limit price."
+msgstr "逆指値と指値の両方を入力してください。"
+
+#, message
+msgid "Enter how far the stop trails the price."
+msgstr "ストップが価格を追う幅を入力してください。"
+
+msgid "Enter the Alpaca key ID and secret key."
+msgstr "Alpaca のキー ID とシークレットキーを入力してください。"
+
+msgid "Enter the OANDA API token and account ID."
+msgstr "OANDA の API トークンと口座 ID を入力してください。"
+
+msgid "Enter the Telegram chat id to send alerts to."
+msgstr "アラートの送信先のTelegramチャットIDを入力してください。"
+
+msgid "Enter the Upstox access token."
+msgstr "Upstox のアクセストークンを入力してください。"
+
+msgid "Enter the change in %, more than 0."
+msgstr "変化率 (%) を 0 より大きい値で入力してください。"
+
+msgid "Enter the code from your other device"
+msgstr "もう一方のデバイスのコードを入力"
+
+msgid "Enter this code on your other device"
+msgstr "もう一方のデバイスでこのコードを入力"
+
+msgid "Enterprise value over trailing EBITDA. For the index: total EV over total EBITDA"
+msgstr "企業価値 ÷ 直近12か月のEBITDA。指数では合計EV ÷ 合計EBITDA"
+
+msgid "Entry"
+msgstr "エントリー"
+
+msgid "Entry {side}"
+msgstr "{side} 仕掛け"
+
+msgid "Envelope"
+msgstr "エンベロープ"
+
+msgid "Equal"
+msgstr "均等"
+
+msgid "Equal weight"
+msgstr "均等ウェイト"
+
+msgid "Equity"
+msgstr "資産"
+
+msgid "Eraser"
+msgstr "消しゴム"
+
+msgid "Est. {0}"
+msgstr "予想 {0}"
+
+msgid "Estimate {0}"
+msgstr "予想 {0}"
+
+msgid "Euronext Paris"
+msgstr ""
+
+msgid "Europe"
+msgstr "ヨーロッパ"
+
+msgid "Even trades"
+msgstr "損益なしトレード"
+
+msgid "Every chart at once. Click one to open it"
+msgstr "すべてのチャートを一度に表示。クリックで開きます"
+
+msgid "Every combination"
+msgstr "全組み合わせ"
+
+msgid "Every dark theme has a light partner, and the moon and sun button switches between them. Charts take the theme's colours."
+msgstr "すべてのダークテーマにライトの相方があり、月と太陽のボタンで切り替えられます。チャートはテーマの色になります。"
+
+msgid "Every emoji now shows properly on charts, in scripts, in chats and in names."
+msgstr "すべてのEmojiがチャート、スクリプト、チャット、名前で正しく表示されます。"
+
+msgid "Every in-sample window starts at the first bar"
+msgstr "各インサンプル期間は最初の足から始まります"
+
+msgid "Every index (Esc)"
+msgstr "全指数 (Esc)"
+
+msgid "Every perpetual on Binance, Bybit, OKX and Hyperliquid has an open interest ticker, as on TradingView. Search for \"BTC OI\", or add the Open Interest indicator."
+msgstr "Binance、Bybit、OKX、Hyperliquid のすべての無期限先物に、TradingView と同じオープンインタレストのティッカーがあります。「BTC OI」で検索するか、オープンインタレストのインジケーターを追加してください。"
+
+msgid "Every price alert shows as a tag on the scale: click it to edit, drag it to move, Ctrl+Z if it moved by accident. The Alerts panel lists alerts by their message."
+msgstr "価格アラートはスケール上のタグで表示されます。クリックで編集、ドラッグで移動、誤って動かしたら Ctrl+Z。アラートパネルはメッセージで一覧表示します。"
+
+msgid "Every result has its price and day change. Star one into your watchlist, and find coins by name (\"bitcoin\") even with a typo."
+msgstr "検索結果ごとに価格と当日の変化を表示。星でウォッチリストに追加でき、コインは名前(「bitcoin」)で、打ち間違いがあっても見つかります。"
+
+msgid "Every stock starts with the same weight."
+msgstr "全銘柄が同じウェイトで始まります。"
+
+msgid "Every symbol in {0}"
+msgstr "{0} の全銘柄"
+
+msgid "Every time"
+msgstr "毎回"
+
+#, message
+msgid "Everything else came in, but this computer can't save these files: {0}. Rename them on the other device and export again."
+msgstr "ほかはすべて取り込みましたが、このコンピューターでは次のファイルを保存できません: {0}。もう一方のデバイスで名前を変更して、もう一度エクスポートしてください。"
+
+msgid "Exact prices and dates for drawings"
+msgstr "描画の正確な価格と日付"
+
+msgid "Exchange"
+msgstr "取引所"
+
+msgid "Exit {side}"
+msgstr "{side} 手仕舞い"
+
+msgid "Expand toolbar"
+msgstr "ツールバーを展開"
+
+msgid "Expected payoff"
+msgstr "期待損益"
+
+msgid "Expired"
+msgstr "期限切れ"
+
+msgid "Expires"
+msgstr "有効期限"
+
+msgid "Explorer"
+msgstr "エクスプローラー"
+
+msgid "Exponential"
+msgstr "指数"
+
+msgid "Export"
+msgstr "エクスポート"
+
+msgid "Export and import"
+msgstr "エクスポートとインポート"
+
+msgid "Export: save the list of trades as a CSV file"
+msgstr "エクスポート: トレード一覧をCSVで保存"
+
+msgid "Exported {when} · SonicView {0}"
+msgstr "{when} エクスポート · SonicView {0}"
+
+msgid "Exporting"
+msgstr "エクスポート中"
+
+msgid "Extend left"
+msgstr "左に延長"
+
+msgid "Extend lines left"
+msgstr "線を左に延長"
+
+msgid "Extend lines right"
+msgstr "線を右に延長"
+
+msgid "Extend right"
+msgstr "右に延長"
+
+msgid "Extend to last bar"
+msgstr "最後の足まで延長"
+
+msgid "Extended hours"
+msgstr "時間外取引"
+
+msgid "Extended line"
+msgstr "延長線"
+
+msgid "Extended trading hours"
+msgstr "時間外取引"
+
+msgid "Extra high"
+msgstr "最高"
+
+msgid "Factor"
+msgstr "係数"
+
+msgid "Family Day"
+msgstr "ファミリー・デー"
+
+msgid "Fast Length"
+msgstr "短期期間"
+
+msgid "Fast length"
+msgstr "短期期間"
+
+msgid "Faster stock prices"
+msgstr "株価の更新が速く"
+
+msgid "Favorite drawings toolbar"
+msgstr "お気に入り描画ツールバー"
+
+msgid "Favorites"
+msgstr "お気に入り"
+
+msgid "Favourite bars styles"
+msgstr "お気に入りのバーのスタイル"
+
+msgid "Feb"
+msgstr "2月"
+
+msgid "February"
+msgstr "2月"
+
+msgid "Fed rate decision"
+msgstr "FRB 政策金利発表"
+
+msgid "Feed"
+msgstr "フィード"
+
+msgid "Fetch and measure every symbol"
+msgstr "全銘柄を取得して計測"
+
+msgid "Fewest trades"
+msgstr "最少トレード数"
+
+msgid "Fib retracement"
+msgstr "フィボリトレースメント"
+
+msgid "Fib time zone"
+msgstr "フィボナッチ・タイムゾーン"
+
+msgid "Fibonacci"
+msgstr "フィボナッチ"
+
+msgid "Fifteen official libraries work with import, older versions too, and many more published scripts run."
+msgstr "15の公式ライブラリが旧バージョンも含めてimportで使え、動く公開スクリプトも大幅に増えました。"
+
+msgid "Files"
+msgstr "ファイル"
+
+msgid "Fill"
+msgstr "塗り"
+
+msgid "Fill color"
+msgstr ""
+
+msgid "Fill in every field first."
+msgstr "先にすべての欄を入力してください。"
+
+msgid "Fill in the SMTP server, your address and where to send."
+msgstr "SMTP サーバー、あなたのアドレス、送信先を入力してください。"
+
+msgid "Fill on real prices"
+msgstr "本当の価格で約定"
+
+msgid "Fill orders on bar close"
+msgstr "足の終値で注文を約定"
+
+msgid "Fills"
+msgstr "塗り"
+
+msgid "Fills orders on past bars along the smaller bars inside them, as TradingView's bar magnifier does"
+msgstr "過去のバーの注文を、その中の小さなバーに従って約定させます（TradingView のバーマグニファイアと同じ）"
+
+msgid "Filters in symbol search"
+msgstr "銘柄検索のフィルター"
+
+msgid "Find"
+msgstr "検索"
+
+msgid "Find and replace in the Script Editor"
+msgstr "スクリプトエディターで検索と置換"
+
+#, message
+msgid "Find files: {0}"
+msgstr "ファイルを検索: {0}"
+
+msgid "Find, replace, go to a line and comment lines from the keyboard. Page Up and Page Down work too. The keys are in Settings → Keyboard shortcuts."
+msgstr "検索、置換、行への移動、行のコメントがキーボードでできます。Page UpとPage Downも使えます。キーは「設定 → キーボードショートカット」にあります。"
+
+msgid "Findable by trusted devices"
+msgstr "信頼したデバイスから見つけられるようにする"
+
+msgid "First trade"
+msgstr "最初のトレード"
+
+msgid "Fisher"
+msgstr "フィッシャー"
+
+msgid "Fisher Transform"
+msgstr "フィッシャー変換"
+
+msgid "Fixed range volume profile"
+msgstr "固定範囲出来高プロファイル"
+
+msgid "Flag"
+msgstr "フラグ"
+
+msgid "Flags in watchlists"
+msgstr "ウォッチリストのフラグ"
+
+msgid "Flat top/bottom"
+msgstr "フラットトップ/ボトム"
+
+msgid "Floor"
+msgstr "フロア"
+
+msgid "Folders"
+msgstr "フォルダー"
+
+msgid "Follow the app theme"
+msgstr "アプリのテーマに合わせる"
+
+msgid "Font"
+msgstr "フォント"
+
+msgid "Footprint"
+msgstr "フットプリント"
+
+msgid "Footprint charts"
+msgstr "フットプリントチャート"
+
+msgid "Footprints need an interval from 1 minute to 1 day"
+msgstr "フットプリントには1分から1日までの時間足が必要です"
+
+msgid "For networks that block the data sources. Every connection goes through it; one that doesn't answer stops loading rather than connecting directly. Leave it empty to use your computer's proxy, if it has one, while it answers."
+msgstr "データソースがブロックされるネットワーク向け。すべての接続がこれを通ります。応答しない場合は直接接続せず読み込みを止めます。空欄にすると、コンピューターのプロキシ（あり、応答する場合）を使います。"
+
+msgid "Forecasting and measurement tools"
+msgstr "予測と計測ツール"
+
+msgid "Forex"
+msgstr "FX"
+
+msgid "Forex Sessions"
+msgstr "FXセッション"
+
+msgid "Forex candles fixed"
+msgstr "FXのローソク足を修正"
+
+msgid "Forex sessions"
+msgstr "FXセッション"
+
+msgid "Forget"
+msgstr "削除"
+
+msgid "Forward one bar"
+msgstr "1本進める"
+
+#, message
+msgid "Found files: {0}"
+msgstr "ファイルを検索しました: {0}"
+
+msgid "Frankfurt"
+msgstr "フランクフルト"
+
+msgid "Free"
+msgstr "無料"
+
+msgid "Free float"
+msgstr "浮動株"
+
+msgid "Free real-time prices (IEX). Keys: app.alpaca.markets → API keys."
+msgstr "無料のリアルタイム価格 (IEX)。キー: app.alpaca.markets → API keys。"
+
+msgid "Free-float market cap"
+msgstr "浮動株時価総額"
+
+msgid "Fri"
+msgstr "金"
+
+msgid "Friday"
+msgstr "金曜日"
+
+msgid "From @BotFather"
+msgstr "@BotFather から"
+
+msgid "From a file"
+msgstr "ファイルから"
+
+msgid "From another device"
+msgstr "別のデバイスから"
+
+msgid "Full Moon"
+msgstr "満月"
+
+msgid "Full market cap"
+msgstr "全時価総額"
+
+msgid "Full release notes"
+msgstr "リリースノート全文"
+
+msgid "Full screen"
+msgstr "全画面"
+
+msgid "Fullscreen mode (Shift F)"
+msgstr "全画面モード (Shift F)"
+
+#, message
+msgid "Fundamentals: {e}"
+msgstr "ファンダメンタルズ: {e}"
+
+msgid "Funding"
+msgstr "資金調達"
+
+msgid "Funds"
+msgstr "ファンド"
+
+msgid "Futures"
+msgstr "先物"
+
+msgid "Futures prices from free sources are about 10 minutes behind the exchange. Daily closes are the official settlements."
+msgstr "無料データ元の先物価格は取引所より約10分遅れます。日足の終値は公式の清算値です。"
+
+msgid "GDP"
+msgstr "GDP"
+
+msgid "Gainers"
+msgstr "値上がり"
+
+msgid "Ganesh Chaturthi"
+msgstr ""
+
+msgid "Gann and Fibonacci tools"
+msgstr "ギャンとフィボナッチツール"
+
+msgid "Gateway URL"
+msgstr "ゲートウェイURL"
+
+#, message
+msgid "Gemini has no {0} bars"
+msgstr "Geminiに{0}足はありません"
+
+msgid "General"
+msgstr "一般"
+
+msgid "Geometric shapes"
+msgstr "図形"
+
+msgid "Get an alert when a price moves by a percentage within a few bars, or set one alert on every symbol in a watchlist. Pick Change in % or Every symbol in."
+msgstr "数本のバーで価格が一定の割合だけ動いたら通知したり、ウォッチリストの全銘柄に一つのアラートを設定したりできます。「変化率 (%)」を選ぶか、銘柄にウォッチリストを選んでください。"
+
+msgid "Getting your data ready"
+msgstr "データを準備中"
+
+msgid "GitHub couldn't be reached. Check your connection and try again."
+msgstr "GitHub に接続できませんでした。接続を確認して、もう一度お試しください。"
+
+msgid "GitHub is limiting downloads from your network. Try again in an hour."
+msgstr "GitHub がお使いのネットワークからのダウンロードを制限しています。1 時間後にもう一度お試しください。"
+
+msgid "GitHub is limiting update checks from your network. Try again in an hour."
+msgstr "GitHub がお使いのネットワークからの更新確認を制限しています。1 時間後にもう一度お試しください。"
+
+msgid "Give a trend line, a line or a rectangle text from the T on its bar. Drag a text's handles to size or turn it."
+msgstr "トレンドライン、ライン、四角形にバーのTからテキストを付けられます。テキストのハンドルをドラッグして大きさや向きを変えます。"
+
+msgid "Give each indicator line its own style, next to its colour and width in the Style tab."
+msgstr "インジケーターのラインごとに、スタイルタブの色と太さの横で線の種類を選べます。"
+
+msgid "Gmail, Outlook and most providers need an app password: make one in your account's security settings."
+msgstr "Gmail、Outlookなど多くのサービスではアプリパスワードが必要です。アカウントのセキュリティ設定で作成してください。"
+
+msgid "Go to line"
+msgstr "行へ移動"
+
+msgid "Good Friday"
+msgstr "聖金曜日"
+
+msgid "Got it"
+msgstr "了解"
+
+msgid "Gradient"
+msgstr "グラデーション"
+
+msgid "Gradient fills, stacked backgrounds and bar colours, and plots that follow their own format and display."
+msgstr "グラデーションの塗り、重なる背景とバーの色、そして自分の形式と表示に従うプロット。"
+
+msgid "Greater than"
+msgstr "より大きい"
+
+msgid "Green"
+msgstr "緑"
+
+msgid "Green list"
+msgstr "緑のリスト"
+
+msgid "Green up, red down"
+msgstr "上昇は緑、下落は赤"
+
+msgid "Greenery Day"
+msgstr "みどりの日"
+
+msgid "Grid (every combination)"
+msgstr "グリッド (全組み合わせ)"
+
+msgid "Gross"
+msgstr "売上総利益"
+
+msgid "Gross loss"
+msgstr "総損失"
+
+msgid "Gross margin"
+msgstr "売上総利益率"
+
+msgid "Gross profit"
+msgstr "総利益"
+
+msgid "Group"
+msgstr "グループ化"
+
+msgid "Group selected drawings"
+msgstr "選択した描画をグループ化"
+
+msgid "Group {n}"
+msgstr "グループ {n}"
+
+msgid "Groups of drawings"
+msgstr "描画のグループ"
+
+msgid "Growing a grid copies your chart"
+msgstr "グリッドを広げるとチャートをコピー"
+
+msgid "Growth and margins"
+msgstr "成長と利益率"
+
+msgid "HOURS"
+msgstr "時間"
+
+msgid "HV"
+msgstr ""
+
+msgid "Halifax"
+msgstr "ハリファックス"
+
+msgid "Handier Editor"
+msgstr "便利になったエディター"
+
+msgid "Hangul Proclamation Day"
+msgstr "ハングルの日"
+
+msgid "Harp"
+msgstr "ハープ"
+
+msgid "Head"
+msgstr "ヘッド"
+
+msgid "Head and shoulders"
+msgstr "ヘッドアンドショルダー"
+
+msgid "Heatmap"
+msgstr "ヒートマップ"
+
+msgid "Heavy scripts don't freeze the app"
+msgstr "重いスクリプトでアプリが止まらない"
+
+msgid "Heikin Ashi"
+msgstr "平均足"
+
+msgid "Helsinki"
+msgstr "ヘルシンキ"
+
+msgid "Hidden"
+msgstr "非表示"
+
+msgid "Hidden indicators fold away"
+msgstr "非表示のインジケーターは折りたたまれます"
+
+msgid "Hide"
+msgstr "隠す"
+
+msgid "Hide VWAP on 1D or Above"
+msgstr "1D以上でVWAPを隠す"
+
+msgid "Hide a strategy's lines"
+msgstr "ストラテジーの線を非表示に"
+
+msgid "Hide all drawings"
+msgstr "すべての描画を隠す"
+
+msgid "Hide every indicator in a pane and it shrinks to its legend, so the chart gets the room."
+msgstr "ペインのインジケーターをすべて非表示にすると凡例だけに縮み、チャートが広くなります。"
+
+msgid "Hide favorite drawings toolbar"
+msgstr "お気に入り描画ツールバーを隠す"
+
+msgid "Hide indicator legend"
+msgstr "インジケーターのレジェンドを隠す"
+
+msgid "Hide the drawing toolbar"
+msgstr "描画ツールバーを隠す"
+
+msgid "Hide the sidebar"
+msgstr "サイドバーを隠す"
+
+msgid "Hide toolbar"
+msgstr "ツールバーを隠す"
+
+msgid "High"
+msgstr "高"
+
+msgid "High-low"
+msgstr "高値-安値"
+
+msgid "Highlight big orders"
+msgstr "大口注文を強調"
+
+msgid "Highlighter"
+msgstr "蛍光ペン"
+
+msgid "High|price"
+msgstr "高値"
+
+msgid "Histogram"
+msgstr "ヒストグラム"
+
+msgid "Historical Volatility"
+msgstr "ヒストリカルボラティリティ"
+
+msgid "History"
+msgstr "期間"
+
+msgid "History {0}"
+msgstr "履歴 {0}"
+
+msgid "History|alerts"
+msgstr "履歴"
+
+msgid "Ho Chi Minh City"
+msgstr "ホーチミン"
+
+msgid "Hold Shift for straight lines, and Ctrl (Cmd on a Mac) to flip the magnet for a moment. Change both in Settings → Keyboard shortcuts."
+msgstr "Shift を押したままで直線に、Ctrl（Mac では Cmd）でマグネットを一時的に切り替えます。どちらも 設定 → キーボードショートカット で変更できます。"
+
+msgid "Hold for magnet"
+msgstr "押している間: マグネット"
+
+msgid "Hold for straight lines"
+msgstr "押している間: 直線"
+
+msgid "Holi"
+msgstr "ホーリー"
+
+msgid "Holidays"
+msgstr "休場日"
+
+msgid "Hollow candles"
+msgstr "中空ローソク足"
+
+msgid "Hong Kong"
+msgstr "香港"
+
+msgid "Hong Kong Exchanges"
+msgstr ""
+
+msgid "Hong Kong Special Region Establishment Day"
+msgstr "香港特別行政区成立記念日"
+
+msgid "Honolulu"
+msgstr "ホノルル"
+
+msgid "Horizontal line"
+msgstr "水平線"
+
+msgid "Horizontal ray"
+msgstr "水平レイ"
+
+msgid "Horizontal toolbar"
+msgstr "水平ツールバー"
+
+msgid "Horz grid lines"
+msgstr "横グリッド線"
+
+msgid "Host not found"
+msgstr "ホストが見つかりません"
+
+msgid "Hotlists"
+msgstr "ホットリスト"
+
+msgid "Hotlists from every crypto exchange"
+msgstr "すべての暗号資産取引所のホットリスト"
+
+msgid "Hours"
+msgstr "時間"
+
+msgid "How closely their daily moves went together over the period, from −1 to 1"
+msgstr "期間中の日々の動きがどれだけ連動したか（−1〜1）"
+
+msgid "How far back its prices go"
+msgstr "価格データがさかのぼれる期間"
+
+msgid "How far the price is above or below its 200-day average"
+msgstr "価格が200日平均からどれだけ離れているか"
+
+msgid "How far the price is above or below its 50-day average"
+msgstr "価格が50日平均からどれだけ離れているか"
+
+msgid "How much each one added to or took from the total move"
+msgstr "全体の動きにそれぞれがどれだけ寄与したか"
+
+msgid "How often"
+msgstr "頻度"
+
+msgid "Hull Moving Average"
+msgstr "ハル移動平均"
+
+msgid "Hyperliquid"
+msgstr "Hyperliquid"
+
+#, message
+msgid "Hyperliquid has no {0} bars"
+msgstr "Hyperliquidに{0}足はありません"
+
+msgid "Hyperliquid's perpetuals, and its gold, oil, forex, index and stock markets. Type HYPERLIQUID: in the symbol search to see them all."
+msgstr "Hyperliquid の無期限先物に加え、金・原油・為替・指数・株式の市場も。銘柄検索で HYPERLIQUID: と入力するとすべて表示されます。"
+
+msgid "H|ohlc"
+msgstr ""
+
+#, message
+msgid "IBKR doesn't know {0}."
+msgstr "IBKRに{0}はありません。"
+
+#, message
+msgid "IBKR has no {0} bars"
+msgstr "IBKRに{0}足はありません"
+
+msgid "IN {0}"
+msgstr "{0}の新機能"
+
+msgid "INCLUDE"
+msgstr "含める"
+
+msgid "INPUTS TO VARY"
+msgstr "変化させる入力"
+
+msgid "Ichimoku Cloud"
+msgstr "一目均衡表"
+
+msgid "Icons"
+msgstr "アイコン"
+
+msgid "Icons and text line up"
+msgstr "アイコンと文字がそろう"
+
+msgid "Icons sit level with the words beside them, in every language."
+msgstr "どの言語でも、アイコンが隣の文字と同じ高さにそろいます。"
+
+msgid "Id-Ul-Fitr"
+msgstr "イード・アル＝フィトル"
+
+msgid "Image"
+msgstr "画像"
+
+msgid "Images"
+msgstr "画像"
+
+msgid "Imbalance"
+msgstr "インバランス"
+
+msgid "Import"
+msgstr "インポート"
+
+msgid "Import a TradingView export, a CSV or a plain list of tickers."
+msgstr "TradingViewのエクスポート、CSV、ティッカーの一覧をインポートできます。"
+
+msgid "Import and restart"
+msgstr "インポートして再起動"
+
+msgid "Import finished"
+msgstr "インポート完了"
+
+msgid "Import from file"
+msgstr "ファイルからインポート"
+
+msgid "Import from {0}"
+msgstr "{0}からインポート"
+
+msgid "Important"
+msgstr "重要"
+
+msgid "Imported. Press Run in the Editor to start it."
+msgstr "インポートしました。エディターで「実行」を押すと開始します。"
+
+msgid "Importing"
+msgstr "インポート中"
+
+msgid "Improving"
+msgstr "改善"
+
+msgid "In a narrow window, starred buttons step out first, then the other tools, so the ticker and interval always stay in reach."
+msgstr "狭いウィンドウでは、まずお気に入りのボタンが、次にほかのツールが隠れ、ティッカーと時間足はいつも手の届く所に残ります。"
+
+msgid "In a pane of its own, below"
+msgstr "下の専用ペイン"
+
+msgid "In your agent's own colours, with usage limits a click away and a slider for how hard it thinks."
+msgstr "エージェントの色で表示され、使用量の上限はワンクリックで確認でき、どれだけ深く考えるかをスライダーで選べます。"
+
+msgid "In-sample P&L"
+msgstr "インサンプル損益"
+
+msgid "In-sample bars"
+msgstr "インサンプル足数"
+
+msgid "Increment"
+msgstr "増分"
+
+msgid "Independence Day"
+msgstr "独立記念日"
+
+msgid "Independence Movement Day"
+msgstr "独立運動記念日"
+
+msgid "Index"
+msgstr "指数"
+
+msgid "India"
+msgstr "インド"
+
+msgid "Indian Markets"
+msgstr "インド市場"
+
+msgid "Indian large caps"
+msgstr "インド大型株"
+
+msgid "Indian stocks"
+msgstr "インド株"
+
+msgid "Indicator"
+msgstr "インジケーター"
+
+msgid "Indicator inputs"
+msgstr "インジケーターの入力"
+
+msgid "Indicator templates"
+msgstr "インジケーターテンプレート"
+
+msgid "Indicator titles"
+msgstr "インジケーター名"
+
+msgid "Indicator value labels"
+msgstr "インジケーター値ラベル"
+
+msgid "Indicator values"
+msgstr "インジケーターの値"
+
+msgid "Indicators"
+msgstr "インジケーター"
+
+msgid "Indicators, metrics and strategies (/)"
+msgstr "インジケーター、指標、ストラテジー (/)"
+
+msgid "Indices"
+msgstr "指数"
+
+msgid "Initial capital"
+msgstr "初期資金"
+
+msgid "Input"
+msgstr "入力"
+
+msgid "Inputs"
+msgstr "入力"
+
+msgid "Inputs share rows, show help and grey out until another turns them on. Time inputs have a calendar, and a script's time and price points can be placed and dragged right on the chart."
+msgstr "入力は行を共有し、ヘルプを表示し、別の入力がオンにするまでグレーになります。時刻の入力にはカレンダーがあり、スクリプトの時刻と価格のポイントはチャート上で置いてドラッグできます。"
+
+msgid "Insert an image"
+msgstr "画像を挿入"
+
+msgid "Inside"
+msgstr "内側"
+
+msgid "Install {0}"
+msgstr "{0}をインストール"
+
+msgid "Installing {0}"
+msgstr "{0} をインストールしています"
+
+msgid "Interval"
+msgstr "時間足"
+
+msgid "Intervals"
+msgstr "時間足"
+
+msgid "Invalid pattern"
+msgstr "無効なパターン"
+
+msgid "Invert"
+msgstr "反転"
+
+msgid "Invert scale"
+msgstr "スケールを反転"
+
+msgid "Istanbul"
+msgstr "イスタンブール"
+
+msgid "It can look up market holidays, dividends, splits and earnings, and read the order book."
+msgstr "市場の休日、配当、株式分割、決算を調べ、板を読めます。"
+
+#, message
+msgid "It ended with code {n}."
+msgstr "コード{n}で終了しました。"
+
+msgid "It sets everything in an indicator's settings, reads bars and values of any symbol, writes them to CSV files and sets alerts for you."
+msgstr "インジケーターの設定をすべて変更し、どの銘柄のバーや値も読み取り、CSV ファイルに書き出し、アラートも設定します。"
+
+msgid "It's on the chart. Deleting it takes it off the chart too."
+msgstr "チャート上にあります。削除するとチャートからも外れます。"
+
+msgid "Italic"
+msgstr "斜体"
+
+msgid "Italic in a note"
+msgstr "メモで斜体"
+
+msgid "Its cursor draws on your chart, runs the Screener and Strategy Lab, and types scripts into the editor. Turn it off in Settings → General."
+msgstr "カーソルがチャートに描画し、スクリーナーとストラテジーラボを操作し、エディターにスクリプトを入力します。設定 → 一般でオフにできます。"
+
+msgid "Its newest candles show in about a second, and it can be drawn as a line."
+msgstr "最新のローソク足が約 1 秒で表示され、ラインとしても描けます。"
+
+msgid "JSON"
+msgstr ""
+
+msgid "Jakarta"
+msgstr "ジャカルタ"
+
+msgid "Jan"
+msgstr "1月"
+
+msgid "January"
+msgstr "1月"
+
+msgid "Japan Exchange Group"
+msgstr ""
+
+msgid "Jaw"
+msgstr "ジョー"
+
+msgid "Jaw Length"
+msgstr "ジョーの期間"
+
+msgid "Jaw Offset"
+msgstr "ジョーのオフセット"
+
+msgid "Jerusalem"
+msgstr "エルサレム"
+
+msgid "Jobs report"
+msgstr "雇用統計"
+
+msgid "Johannesburg"
+msgstr "ヨハネスブルグ"
+
+msgid "Jul"
+msgstr "7月"
+
+msgid "July"
+msgstr "7月"
+
+msgid "Jump to real time"
+msgstr "リアルタイムへ移動"
+
+msgid "Jun"
+msgstr "6月"
+
+msgid "June"
+msgstr "6月"
+
+msgid "Juneteenth"
+msgstr "ジューンティーンス"
+
+msgid "KEEP IN SYNC"
+msgstr "同期する項目"
+
+msgid "KST"
+msgstr ""
+
+msgid "Kagi"
+msgstr "カギ足"
+
+msgid "Karachi"
+msgstr "カラチ"
+
+msgid "Kathmandu"
+msgstr "カトマンズ"
+
+msgid "Keep checking alerts"
+msgstr "アラートの監視を続ける"
+
+msgid "Keep checking, even after your computer restarts"
+msgstr "コンピューターを再起動した後もチェックを続ける"
+
+msgid "Keep text"
+msgstr "テキストを保持"
+
+msgid "Keep the tool"
+msgstr "ツールを保持"
+
+msgid "Keeps what's here and updates anything with the same name. A backup is saved first."
+msgstr "既存のものを残し、同名のものを更新します。先にバックアップを保存します。"
+
+msgid "Keltner Channels"
+msgstr "ケルトナーチャネル"
+
+msgid "Key ID"
+msgstr "キーID"
+
+msgid "Keyboard shortcuts"
+msgstr "キーボードショートカット"
+
+msgid "King's Birthday"
+msgstr "国王誕生日"
+
+msgid "Klinger Oscillator"
+msgstr "クリンガーオシレーター"
+
+msgid "Know Sure Thing"
+msgstr "ノウ・シュア・シング"
+
+msgid "Kolkata"
+msgstr "コルカタ"
+
+msgid "Korea Exchange"
+msgstr ""
+
+msgid "Korean National Foundation Day"
+msgstr "開天節"
+
+#, message
+msgid "Kraken has no {0} bars"
+msgstr "Krakenに{0}足はありません"
+
+msgid "Kuala Lumpur"
+msgstr "クアラルンプール"
+
+msgid "Kuwait"
+msgstr "クウェート"
+
+msgid "Labels"
+msgstr "ラベル"
+
+msgid "Labels on price scale"
+msgstr "価格スケール上のラベル"
+
+msgid "Labels position"
+msgstr "ラベルの位置"
+
+msgid "Labor Day"
+msgstr "レイバー・デー"
+
+msgid "Labor Thanksgiving Day"
+msgstr "勤労感謝の日"
+
+msgid "Labour Day"
+msgstr "メーデー"
+
+msgid "Lagging"
+msgstr "劣後"
+
+msgid "Lagging Span"
+msgstr "遅行スパン"
+
+msgid "Lagos"
+msgstr "ラゴス"
+
+msgid "Lakhs, crores"
+msgstr "ラーク、クロール"
+
+msgid "Language"
+msgstr "言語"
+
+msgid "Large numbers"
+msgstr "大きな数"
+
+msgid "Largest losing trade"
+msgstr "最大負けトレード"
+
+msgid "Largest losing trade, % of gross loss"
+msgstr "最大負けトレード (総損失比 %)"
+
+msgid "Largest winning trade"
+msgstr "最大勝ちトレード"
+
+msgid "Largest winning trade, % of gross profit"
+msgstr "最大勝ちトレード (総利益比 %)"
+
+msgid "Last"
+msgstr "現在値"
+
+msgid "Last backup {when}"
+msgstr "前回のバックアップ {when}"
+
+msgid "Last bar"
+msgstr "最新の足"
+
+#, message
+msgid "Last rebalanced {0}."
+msgstr "前回のリバランス: {0}。"
+
+msgid "Later"
+msgstr "それ以降"
+
+msgid "Layout {n}"
+msgstr "レイアウト {n}"
+
+msgid "Layouts"
+msgstr "レイアウト"
+
+msgid "Leaders"
+msgstr "上位"
+
+msgid "Leaders and laggards"
+msgstr "上位と下位"
+
+msgid "Leading"
+msgstr "先行"
+
+msgid "Leading Span A"
+msgstr "先行スパンA"
+
+msgid "Leading Span B"
+msgstr "先行スパンB"
+
+msgid "Leading Span B Length"
+msgstr "先行スパンBの期間"
+
+msgid "Least Squares Moving Average"
+msgstr "最小二乗移動平均"
+
+#, message
+msgid "Leave members out of {0}"
+msgstr "{0}の構成銘柄を除外"
+
+msgid "Leave out of the index"
+msgstr "指数から除外"
+
+msgid "Leave out the bar that's still forming"
+msgstr "形成中の足を除く"
+
+msgid "Left"
+msgstr "左"
+
+msgid "Left Bars"
+msgstr "左の足数"
+
+#, message
+msgid "Left members out of {0}"
+msgstr "{0}の構成銘柄を除外しました"
+
+msgid "Left shoulder"
+msgstr "左肩"
+
+msgid "Length"
+msgstr "期間"
+
+msgid "Less than"
+msgstr "より小さい"
+
+msgid "Level"
+msgstr "水準"
+
+msgid "Levels"
+msgstr "水準"
+
+msgid "Levels format"
+msgstr "水準の形式"
+
+msgid "Leverage"
+msgstr "レバレッジ"
+
+msgid "Library"
+msgstr "ライブラリ"
+
+msgid "Like 15, 4h, D, W or 3M"
+msgstr "例: 15, 4h, D, W, 3M"
+
+msgid "Lima"
+msgstr "リマ"
+
+msgid "Limit"
+msgstr "指値"
+
+msgid "Limit price"
+msgstr "指値価格"
+
+msgid "Line"
+msgstr "ライン"
+
+msgid "Line break"
+msgstr "新値足"
+
+msgid "Line color"
+msgstr "線の色"
+
+msgid "Line style: {0}"
+msgstr "線の種類: {0}"
+
+msgid "Line width"
+msgstr "線の太さ"
+
+msgid "Line width: {0}px"
+msgstr "線の太さ: {0}px"
+
+msgid "Line with breaks"
+msgstr "途切れのある線"
+
+msgid "Line with markers"
+msgstr "マーカー付きライン"
+
+msgid "Linear Regression Channel"
+msgstr "線形回帰チャネル"
+
+msgid "Lips"
+msgstr "リップス"
+
+msgid "Lips Length"
+msgstr "リップスの期間"
+
+msgid "Lips Offset"
+msgstr "リップスのオフセット"
+
+msgid "Lisbon"
+msgstr "リスボン"
+
+msgid "List"
+msgstr "リスト"
+
+msgid "List menu (double-click to rename)"
+msgstr "リストメニュー (ダブルクリックで名前を変更)"
+
+msgid "List of trades"
+msgstr "トレード一覧"
+
+msgid "List the indices"
+msgstr "指数を一覧表示"
+
+msgid "List your scripts"
+msgstr "スクリプトを一覧表示"
+
+msgid "List {0}"
+msgstr "リスト {0}"
+
+msgid "Listed the indices"
+msgstr "指数を一覧表示しました"
+
+msgid "Listed your scripts"
+msgstr "スクリプトを一覧表示しました"
+
+msgid "Lists"
+msgstr "リスト"
+
+msgid "Live"
+msgstr "ライブ"
+
+msgid "Ln {line}"
+msgstr "{line} 行"
+
+msgid "Ln {line}, Col {col}      Spaces: {0}      UTF-8      {1}"
+msgstr "{line}行、{col}列      スペース: {0}      UTF-8      {1}"
+
+#, message
+msgid "Loaded {0} of {1}…"
+msgstr "{1}件中{0}件を読み込み済み…"
+
+msgid "Loading commands"
+msgstr "コマンドを読み込み中"
+
+msgid "Loading models"
+msgstr "モデルを読み込み中"
+
+#, message
+msgid "Loading {0} symbols…"
+msgstr "{0}銘柄を読み込み中…"
+
+msgid "Loading…"
+msgstr "読み込み中…"
+
+msgid "Loads {0} from this source"
+msgstr "このソースから {0} を読み込みます"
+
+msgid "Local"
+msgstr "ローカル"
+
+msgid "Lock"
+msgstr "ロック"
+
+msgid "Lock all drawings"
+msgstr "すべての描画をロック"
+
+msgid "Log"
+msgstr "対数"
+
+msgid "Log scale"
+msgstr "対数スケール"
+
+msgid "Log scale needs equity above zero"
+msgstr "対数スケールには資産がゼロより上である必要があります"
+
+msgid "London"
+msgstr "ロンドン"
+
+msgid "London Stock Exchange"
+msgstr ""
+
+msgid "Long"
+msgstr "ロング"
+
+msgid "Long Length"
+msgstr "長期期間"
+
+msgid "Long MA"
+msgstr "長期MA"
+
+msgid "Long MA length"
+msgstr "長期MAの期間"
+
+msgid "Long RCI"
+msgstr "長期RCI"
+
+msgid "Long RCI Length"
+msgstr "長期RCIの期間"
+
+msgid "Long RoC Length"
+msgstr "長期RoCの期間"
+
+msgid "Long histories, lists and chats no longer stutter, streaming prices cost less, and alerts fire on time while the window is minimized."
+msgstr "長い履歴やリスト、チャットがカクつかなくなり、ストリーミング価格の負荷が下がり、ウィンドウを最小化してもアラートが時間どおりに鳴ります。"
+
+msgid "Long position"
+msgstr "買いポジション"
+
+msgid "Long {0}"
+msgstr "ロング {0}"
+
+msgid "Look at its changes"
+msgstr "自分の変更を見る"
+
+msgid "Look at the chart"
+msgstr "チャートを見る"
+
+msgid "Look at the colours"
+msgstr "色を見る"
+
+msgid "Look at the drawings"
+msgstr "描画を見る"
+
+msgid "Look at the paper account"
+msgstr "デモ口座を見る"
+
+msgid "Look at the settings"
+msgstr "設定を見る"
+
+msgid "Look at your layouts"
+msgstr "レイアウトを見る"
+
+msgid "Look at your templates"
+msgstr "テンプレートを見る"
+
+#, message
+msgid "Look at {0}"
+msgstr "{0}を見る"
+
+msgid "Look up indicators"
+msgstr "インジケーターを調べる"
+
+msgid "Look up the symbol"
+msgstr "シンボルを調べる"
+
+msgid "Looked at its changes"
+msgstr "自分の変更を見ました"
+
+msgid "Looked at the chart"
+msgstr "チャートを見ました"
+
+msgid "Looked at the colours"
+msgstr "色を見ました"
+
+msgid "Looked at the drawings"
+msgstr "描画を見ました"
+
+msgid "Looked at the paper account"
+msgstr "デモ口座を見ました"
+
+msgid "Looked at the settings"
+msgstr "設定を見ました"
+
+msgid "Looked at your layouts"
+msgstr "レイアウトを見ました"
+
+msgid "Looked at your templates"
+msgstr "テンプレートを見ました"
+
+#, message
+msgid "Looked at {0}"
+msgstr "{0}を見ました"
+
+msgid "Looked up indicators"
+msgstr "インジケーターを調べました"
+
+msgid "Looked up the symbol"
+msgstr "シンボルを調べました"
+
+msgid "Looking for nearby devices"
+msgstr "近くのデバイスを探しています"
+
+msgid "Looking for your other device"
+msgstr "もう一方のデバイスを探しています"
+
+msgid "Looking for {0}"
+msgstr "{0}を探しています"
+
+msgid "Los Angeles"
+msgstr "ロサンゼルス"
+
+msgid "Losers"
+msgstr "値下がり"
+
+msgid "Losing streak"
+msgstr "連敗"
+
+msgid "Losing streak, worst 5%"
+msgstr "連敗 (ワースト5%)"
+
+msgid "Losing trades"
+msgstr "負けトレード"
+
+msgid "Lot size"
+msgstr "ロットサイズ"
+
+msgid "Low"
+msgstr "低"
+
+msgid "Lower"
+msgstr "下限"
+
+msgid "Lower Band"
+msgstr "下限バンド"
+
+msgid "Lower Band #1"
+msgstr "下限バンド 1"
+
+msgid "Lower Band #2"
+msgstr "下限バンド 2"
+
+msgid "Lower Band #3"
+msgstr "下限バンド 3"
+
+msgid "Lower color"
+msgstr "下側の色"
+
+msgid "Lower deviation"
+msgstr "下側の偏差"
+
+msgid "Lower length"
+msgstr "下側の期間"
+
+msgid "Lower multiplier"
+msgstr "下側の倍率"
+
+msgid "Lower offset"
+msgstr "下側のオフセット"
+
+msgid "Low|price"
+msgstr "安値"
+
+msgid "Lunar New Year"
+msgstr "旧正月"
+
+msgid "L|ohlc"
+msgstr ""
+
+msgid "MA"
+msgstr ""
+
+msgid "MA #1"
+msgstr "MA 1"
+
+msgid "MA #1 Length"
+msgstr "MA 1 の期間"
+
+msgid "MA #2"
+msgstr "MA 2"
+
+msgid "MA #2 Length"
+msgstr "MA 2 の期間"
+
+msgid "MA #3"
+msgstr "MA 3"
+
+msgid "MA #3 Length"
+msgstr "MA 3 の期間"
+
+msgid "MA #4"
+msgstr "MA 4"
+
+msgid "MA #4 Length"
+msgstr "MA 4 の期間"
+
+msgid "MA Cross"
+msgstr "MA クロス"
+
+msgid "MA Length"
+msgstr "MA 期間"
+
+msgid "MA Type"
+msgstr "MA タイプ"
+
+msgid "MACD"
+msgstr ""
+
+msgid "MF"
+msgstr ""
+
+msgid "MINUTES"
+msgstr "分"
+
+msgid "MR"
+msgstr ""
+
+#, message
+msgid "Made the index {0}"
+msgstr "指数{0}を作成しました"
+
+#, message
+msgid "Made {name}."
+msgstr "{name}を作成しました。"
+
+msgid "Madrid"
+msgstr "マドリード"
+
+msgid "Magnet mode"
+msgstr "マグネット"
+
+msgid "Magnet mode: snap to open, high, low, close"
+msgstr "マグネット: 始値、高値、安値、終値に吸着"
+
+msgid "Maharashtra Day"
+msgstr "マハラシュトラの日"
+
+msgid "Mahashivratri"
+msgstr "マハー・シヴァラートリー"
+
+msgid "Mahatma Gandhi Jayanti"
+msgstr ""
+
+msgid "Main"
+msgstr "メイン"
+
+msgid "Main chart"
+msgstr "メインチャート"
+
+msgid "Maintenance"
+msgstr "維持証拠金"
+
+msgid "Majority Rule"
+msgstr "多数決ルール"
+
+msgid "Make a copy"
+msgstr "コピーを作成"
+
+msgid "Make a copy to edit"
+msgstr "編集用のコピーを作成"
+
+msgid "Make another account first"
+msgstr "先に別の口座を作成してください"
+
+#, message
+msgid "Make the index {0}"
+msgstr "指数{0}を作成"
+
+msgid "Make the panel taller to see the equity curve."
+msgstr "パネルを高くすると資産曲線が表示されます。"
+
+msgid "Manila"
+msgstr "マニラ"
+
+msgid "Map"
+msgstr "マップ"
+
+msgid "Map of every index"
+msgstr "全指数のマップ"
+
+msgid "Mar"
+msgstr "3月"
+
+msgid "March"
+msgstr "3月"
+
+msgid "Margin"
+msgstr "証拠金"
+
+msgid "Margin calls"
+msgstr "マージンコール"
+
+msgid "Margin calls|rule"
+msgstr ""
+
+msgid "Margin efficiency"
+msgstr "証拠金効率"
+
+msgid "Margin for long positions"
+msgstr "買いポジションの証拠金"
+
+msgid "Margin for short positions"
+msgstr "売りポジションの証拠金"
+
+msgid "Margin in use {0}{unit} · Buying power {1}{unit}"
+msgstr "使用証拠金 {0}{unit} · 買付余力 {1}{unit}"
+
+msgid "Margins"
+msgstr "マージン"
+
+msgid "Marimba"
+msgstr "マリンバ"
+
+msgid "Marine Day"
+msgstr "海の日"
+
+msgid "Markdown notes look finished as you type, with tables, task lists and images you can paste and resize. Text and CSV files open there too."
+msgstr "Markdown のノートは入力しながら仕上がった見た目になります。表やタスクリスト、貼り付けてサイズを変えられる画像も使えます。テキストや CSV ファイルもここで開けます。"
+
+msgid "Market"
+msgstr "成行"
+
+msgid "Market cap"
+msgstr "時価総額"
+
+msgid "Market caps didn't load, so every tile is the same size"
+msgstr "時価総額を読み込めなかったため、すべて同じ大きさです"
+
+msgid "Market closed{when}"
+msgstr "市場は閉場{when}"
+
+msgid "Market holiday"
+msgstr "市場休業日"
+
+msgid "Market open"
+msgstr "市場は開場中"
+
+msgid "Market overview"
+msgstr "マーケット概要"
+
+msgid "Markets"
+msgstr "市場"
+
+msgid "Martin Luther King Jr. Day"
+msgstr "キング牧師記念日"
+
+msgid "Mass Index"
+msgstr "マスインデックス"
+
+msgid "Match case"
+msgstr "大文字と小文字を区別"
+
+msgid "Max"
+msgstr "最大"
+
+msgid "Max DD"
+msgstr "最大DD"
+
+msgid "Max contracts held"
+msgstr "最大保有枚数"
+
+msgid "Max drawdown"
+msgstr "最大ドローダウン"
+
+msgid "Max drawdown %"
+msgstr "最大ドローダウン %"
+
+msgid "Max drawdown, worst 5%"
+msgstr "最大ドローダウン (ワースト5%)"
+
+msgid "Max equity drawdown"
+msgstr "最大資産ドローダウン"
+
+msgid "Max equity run-up"
+msgstr "最大資産ランアップ"
+
+msgid "Max margin used"
+msgstr "最大使用証拠金"
+
+msgid "Max value"
+msgstr "最大値"
+
+msgid "Maximize"
+msgstr "最大化する指標"
+
+msgid "Maximize chart, or show all"
+msgstr "チャートを最大化、またはすべて表示"
+
+msgid "Maximize panel"
+msgstr "パネルを最大化"
+
+msgid "Maximize this chart"
+msgstr "このチャートを最大化"
+
+msgid "Maximize|window"
+msgstr "最大化"
+
+msgid "May"
+msgstr "5月"
+
+msgid "McGinley Dynamic"
+msgstr "マクギンリーダイナミック"
+
+msgid "Measure"
+msgstr "計測"
+
+msgid "Measure (or Shift+drag)"
+msgstr "計測 (または Shift+ドラッグ)"
+
+msgid "Median"
+msgstr "中央値"
+
+msgid "Median EMA"
+msgstr "中央値EMA"
+
+msgid "Median Length"
+msgstr "中央値の期間"
+
+msgid "Median P&L"
+msgstr "損益の中央値"
+
+msgid "Median max drawdown"
+msgstr "最大ドローダウンの中央値"
+
+msgid "Medium"
+msgstr "中"
+
+msgid "Memorial Day"
+msgstr "戦没将兵追悼記念日"
+
+msgid "Menus, dialogs and hovers ease in and out."
+msgstr "メニュー、ダイアログ、ホバーが滑らかに表示され、消えます。"
+
+msgid "Merge"
+msgstr "統合"
+
+msgid "Method"
+msgstr "方法"
+
+msgid "Mexico City"
+msgstr "メキシコシティ"
+
+msgid "Middle"
+msgstr "中央"
+
+msgid "Middle Band"
+msgstr "中央バンド"
+
+msgid "Middle Length"
+msgstr "中央の期間"
+
+msgid "Middle RCI"
+msgstr "中期RCI"
+
+msgid "Middle RCI Length"
+msgstr "中期RCIの期間"
+
+msgid "Middle-click"
+msgstr "中クリック"
+
+msgid "Middle|text"
+msgstr "中央"
+
+msgid "Millions, billions"
+msgstr "百万、十億"
+
+msgid "Minimal"
+msgstr "最小"
+
+msgid "Minimize|window"
+msgstr "最小化"
+
+msgid "Minutes"
+msgstr "分"
+
+msgid "Model"
+msgstr "モデル"
+
+msgid "Modified Schiff"
+msgstr "修正シフ"
+
+msgid "Momentum"
+msgstr "モメンタム"
+
+msgid "Momentum ↑"
+msgstr "モメンタム ↑"
+
+msgid "Mon"
+msgstr "月"
+
+msgid "Monday"
+msgstr "月曜日"
+
+msgid "Money Flow Index"
+msgstr "マネーフローインデックス"
+
+msgid "Monte Carlo"
+msgstr "モンテカルロ"
+
+#, message
+msgid "Monte Carlo needs at least two closed trades."
+msgstr "モンテカルロには決済済みトレードが2件以上必要です。"
+
+msgid "Month"
+msgstr "月"
+
+msgid "Monthly"
+msgstr "月次"
+
+msgid "Monthly charts everywhere"
+msgstr "どこでも月足チャート"
+
+msgid "Monthly limit"
+msgstr "月間の上限"
+
+msgid "Months"
+msgstr "月"
+
+msgid "Moon Phases"
+msgstr "月の満ち欠け"
+
+msgid "More"
+msgstr "その他"
+
+msgid "More Pine libraries"
+msgstr "Pineライブラリが増えました"
+
+msgid "More Pine scripts run"
+msgstr "より多くのPineスクリプトが動作"
+
+msgid "More libraries load, and styled letters show in tables and labels."
+msgstr "より多くのライブラリが読み込めるようになり、スタイル付きの文字がテーブルやラベルに表示されます。"
+
+msgid "More logos"
+msgstr "ロゴを追加"
+
+msgid "More scripts run"
+msgstr "より多くのスクリプトが動作"
+
+msgid "Moscow"
+msgstr "モスクワ"
+
+msgid "Mountain Day"
+msgstr "山の日"
+
+msgid "Move an indicator to another pane"
+msgstr "インジケーターを別のペインへ移動"
+
+msgid "Move down"
+msgstr "下へ移動"
+
+msgid "Move left"
+msgstr "左へ移動"
+
+msgid "Move right"
+msgstr "右へ移動"
+
+msgid "Move the pointer over the chart."
+msgstr "チャート上にカーソルを移動してください。"
+
+msgid "Move to"
+msgstr "移動先"
+
+msgid "Move to section"
+msgstr "セクションへ移動"
+
+msgid "Move to top"
+msgstr "一番上へ移動"
+
+msgid "Move up"
+msgstr "上へ移動"
+
+#, message
+msgid "Moved to {0}."
+msgstr "{0}に移動しました。"
+
+msgid "Moving Average Adaptive"
+msgstr "適応移動平均"
+
+msgid "Moving Average Channel"
+msgstr "移動平均チャネル"
+
+msgid "Moving Average Exponential"
+msgstr "指数平滑移動平均"
+
+msgid "Moving Average Hamming"
+msgstr "ハミング移動平均"
+
+msgid "Moving Average Ribbon"
+msgstr "移動平均リボン"
+
+msgid "Moving Average Simple"
+msgstr "単純移動平均"
+
+msgid "Moving Average Weighted"
+msgstr "加重移動平均"
+
+msgid "Moving averages"
+msgstr "移動平均"
+
+msgid "Moving down"
+msgstr "下落"
+
+#, message
+msgid "Moving down {0}% in 1 bar"
+msgstr "1本の足で {0}% 下落"
+
+#, message
+msgid "Moving down {0}% in {bars} bars"
+msgstr "{bars} 本の足で {0}% 下落"
+
+msgid "Moving up"
+msgstr "上昇"
+
+msgid "Moving up or down"
+msgstr "上昇または下落"
+
+#, message
+msgid "Moving up or down {0}% in 1 bar"
+msgstr "1本の足で {0}% 上昇または下落"
+
+#, message
+msgid "Moving up or down {0}% in {bars} bars"
+msgstr "{bars} 本の足で {0}% 上昇または下落"
+
+#, message
+msgid "Moving up {0}% in 1 bar"
+msgstr "1本の足で {0}% 上昇"
+
+#, message
+msgid "Moving up {0}% in {bars} bars"
+msgstr "{bars} 本の足で {0}% 上昇"
+
+msgid "Muharram"
+msgstr "ムハッラム"
+
+msgid "Muhurat trading"
+msgstr "ムフーラト取引"
+
+msgid "Multi-chart"
+msgstr "マルチチャート"
+
+msgid "Multi-chart view"
+msgstr "マルチチャート表示"
+
+msgid "Multiplier"
+msgstr "倍率"
+
+msgid "Multiplier #1"
+msgstr "倍率 1"
+
+msgid "Multiplier #2"
+msgstr "倍率 2"
+
+msgid "Multiplier #3"
+msgstr "倍率 3"
+
+msgid "Municipal Corporation Elections (Maharashtra)"
+msgstr "自治体選挙 (マハラシュトラ)"
+
+msgid "Muscat"
+msgstr "マスカット"
+
+msgid "Mute"
+msgstr "ミュート"
+
+msgid "My plan includes SIP"
+msgstr "プランにSIPが含まれる"
+
+msgid "My scripts"
+msgstr "マイスクリプト"
+
+msgid "NEW CHARTS"
+msgstr "新しいチャート"
+
+msgid "NEW SCRIPT HERE"
+msgstr "ここに新規スクリプト"
+
+msgid "NIFTY 500"
+msgstr ""
+
+msgid "Nairobi"
+msgstr "ナイロビ"
+
+msgid "Name"
+msgstr "名前"
+
+#, message
+msgid "Nasdaq sent no earnings."
+msgstr "Nasdaqから決算が届きませんでした。"
+
+msgid "National Day"
+msgstr "建国記念日"
+
+msgid "National Day of the Republic of China"
+msgstr "中華民国国慶日"
+
+msgid "National Foundation Day"
+msgstr "建国記念の日"
+
+msgid "National Liberation Day"
+msgstr "光復節"
+
+msgid "Net P&L"
+msgstr "純損益"
+
+msgid "Net P&L %"
+msgstr "純損益 %"
+
+msgid "Net P&L (every run)"
+msgstr "純損益 (全実行)"
+
+msgid "Net Volume"
+msgstr "純出来高"
+
+msgid "Net profit"
+msgstr "純利益"
+
+msgid "Net profit as % of largest loss"
+msgstr "純利益 (最大損失比 %)"
+
+msgid "Net profit ÷ max drawdown"
+msgstr "純利益 ÷ 最大ドローダウン"
+
+msgid "Never"
+msgstr "なし"
+
+msgid "New"
+msgstr "新規"
+
+msgid "New Moon"
+msgstr "新月"
+
+msgid "New Year's Day"
+msgstr "元日"
+
+msgid "New Year's Eve"
+msgstr "大晦日"
+
+msgid "New Year's Holiday"
+msgstr "年始休業日"
+
+msgid "New York"
+msgstr "ニューヨーク"
+
+msgid "New Zealand"
+msgstr "ニュージーランド"
+
+msgid "New account"
+msgstr "新しい口座"
+
+msgid "New chat"
+msgstr "新しいチャット"
+
+msgid "New device? On it, open Export and import → Import → Receive."
+msgstr "新しいデバイスの場合は、そのデバイスで エクスポートとインポート → インポート → 受信 を開いてください。"
+
+msgid "New file"
+msgstr "新しいファイル"
+
+msgid "New folder"
+msgstr "新しいフォルダー"
+
+msgid "New index"
+msgstr "新しい指数"
+
+msgid "New layout"
+msgstr "新しいレイアウト"
+
+msgid "New line"
+msgstr "改行"
+
+msgid "New list"
+msgstr "新しいリスト"
+
+msgid "New pane"
+msgstr "新しいペイン"
+
+msgid "New pane above"
+msgstr "上に新しいペイン"
+
+msgid "New pane below"
+msgstr "下に新しいペイン"
+
+msgid "New paper account"
+msgstr "新しいデモ口座"
+
+msgid "New price scale"
+msgstr "新しい価格スケール"
+
+msgid "New script, by kind"
+msgstr "種類を選んで新しいスクリプト"
+
+msgid "New section"
+msgstr "新しいセクション"
+
+msgid "New workspace"
+msgstr "新しいワークスペース"
+
+msgid "News"
+msgstr "ニュース"
+
+msgid "Next bar"
+msgstr "次の足"
+
+msgid "Next earnings {0}\nEstimate {1}"
+msgstr "次の決算 {0}\n予想 {1}"
+
+msgid "Next layout"
+msgstr "次のレイアウト"
+
+msgid "Next match"
+msgstr "次の一致"
+
+msgid "Next match ({0})"
+msgstr "次の一致 ({0})"
+
+#, message
+msgid "Next rebalance {0} (1 April and 1 October)."
+msgstr "次回のリバランス: {0}(4月1日と10月1日)。"
+
+msgid "Next workspace"
+msgstr "次のワークスペース"
+
+msgid "Nine languages besides English. It follows your system's; pick another in Settings → General → Language."
+msgstr "英語のほかに9言語に対応しました。システムの言語に従い、設定 → 一般 → 言語で変更できます。"
+
+msgid "Nine more drawing tools"
+msgstr "描画ツールが9つ追加"
+
+msgid "No agents yet"
+msgstr "エージェントはまだありません"
+
+msgid "No alerts yet"
+msgstr "アラートはまだありません"
+
+#, message
+msgid "No bars came back."
+msgstr "足が届きませんでした。"
+
+msgid "No bars yet"
+msgstr "バーはまだありません"
+
+msgid "No chat mentions that."
+msgstr "該当するチャットはありません。"
+
+msgid "No chats yet"
+msgstr "チャットはまだありません"
+
+msgid "No closed trades yet."
+msgstr "決済済みトレードはまだありません。"
+
+#, message
+msgid "No coin prices came this time. Try again in a minute."
+msgstr "今回はコインの価格が届きませんでした。1分後にお試しください。"
+
+#, message
+msgid "No company fundamentals for this market."
+msgstr "この市場の企業ファンダメンタルズはありません。"
+
+msgid "No daily history for this symbol."
+msgstr "この銘柄の日足履歴はありません。"
+
+msgid "No dividends, splits or earnings"
+msgstr "配当・分割・決算はありません"
+
+msgid "No false gaps after splits"
+msgstr "分割後の誤ったギャップを解消"
+
+msgid "No favorites yet"
+msgstr "お気に入りはまだありません"
+
+msgid "No file open"
+msgstr "ファイルが開かれていません"
+
+msgid "No footprints for this symbol"
+msgstr "この銘柄のフットプリントはありません"
+
+#, message
+msgid "No funding rate for this symbol."
+msgstr "この銘柄の資金調達率はありません。"
+
+msgid "No headlines right now."
+msgstr "今は見出しがありません。"
+
+msgid "No holidays in the next four months."
+msgstr "今後4か月に休場日はありません。"
+
+msgid "No indices yet"
+msgstr "指数はまだありません"
+
+msgid "No lists match"
+msgstr "一致するリストはありません"
+
+msgid "No longer visible"
+msgstr "表示されなくなりました"
+
+msgid "No match for {list}"
+msgstr "{list} は見つかりませんでした"
+
+msgid "No matches"
+msgstr "一致なし"
+
+msgid "No monthly history"
+msgstr "月次履歴なし"
+
+msgid "No monthly history for this symbol."
+msgstr "この銘柄の月次履歴はありません。"
+
+msgid "No new prices for {0}"
+msgstr "{0}間、新しい価格がありません"
+
+#, message
+msgid "No open interest for this symbol."
+msgstr "この銘柄のオープンインタレストはありません。"
+
+msgid "No open positions."
+msgstr "保有ポジションはありません。"
+
+#, message
+msgid "No price yet for this symbol."
+msgstr "この銘柄の価格はまだありません。"
+
+msgid "No prices came back."
+msgstr "価格が届きませんでした。"
+
+#, message
+msgid "No prices came this time."
+msgstr "今回は価格が届きませんでした。"
+
+msgid "No prices: the ticker may have been renamed or delisted. Left out of the index."
+msgstr "価格なし: ティッカーの変更または上場廃止の可能性があります。指数から除外しました。"
+
+msgid "No problems found."
+msgstr "問題は見つかりませんでした。"
+
+msgid "No problems. Running on the chart."
+msgstr "問題はありません。チャートで実行中です。"
+
+msgid "No run met the conditions (too few trades, or the script failed)."
+msgstr "条件を満たす実行はありませんでした(トレードが少なすぎるか、スクリプトが失敗)。"
+
+msgid "No script"
+msgstr "スクリプトなし"
+
+msgid "No scripts yet"
+msgstr "スクリプトはまだありません"
+
+msgid "No scripts yet. Press + to start one."
+msgstr "スクリプトはまだありません。+を押して始めましょう。"
+
+msgid "No section"
+msgstr "セクションなし"
+
+msgid "No sound player found"
+msgstr "サウンドプレーヤーが見つかりません"
+
+msgid "No strategy on the chart"
+msgstr "チャートにストラテジーがありません"
+
+msgid "No symbol could be tested."
+msgstr "テストできた銘柄はありません。"
+
+msgid "No symbols in that file."
+msgstr "このファイルに銘柄がありません。"
+
+msgid "No symbols match."
+msgstr "一致する銘柄はありません。"
+
+msgid "No symbols yet"
+msgstr "銘柄はまだありません"
+
+msgid "No templates yet"
+msgstr "テンプレートはまだありません"
+
+msgid "No valuation numbers yet"
+msgstr "バリュエーションの数値はまだありません"
+
+msgid "No working orders."
+msgstr "有効な注文はありません。"
+
+#, message
+msgid "No {0}/{1} exchange rate yet."
+msgstr "{0}/{1}の為替レートはまだありません。"
+
+#, message
+msgid "No {0}/{1} exchange rate yet; try again in a moment."
+msgstr "{0}/{1}の為替レートはまだありません。少し待ってお試しください。"
+
+msgid "None"
+msgstr "なし"
+
+msgid "Norfolk Island"
+msgstr "ノーフォーク島"
+
+msgid "Not answered"
+msgstr "未回答"
+
+msgid "Not connecting? Your other device has to reach this one. Windows will ask for permission."
+msgstr "つながりませんか? もう一方のデバイスからこのデバイスに届く必要があります。Windowsが許可を求めます。"
+
+#, message
+msgid "Not enough bars: each step needs {0} in-sample bars and some after them, and there are {1}."
+msgstr "足が足りません。各ステップにはインサンプル{0}本とその後の数本が必要ですが、{1}本しかありません。"
+
+#, message
+msgid "Not enough buying power for this order."
+msgstr "この注文には買付余力が足りません。"
+
+msgid "Not enough weeks of history yet"
+msgstr "まだ十分な週数の履歴がありません"
+
+msgid "Not installed"
+msgstr "未インストール"
+
+msgid "Not saved"
+msgstr "未保存"
+
+msgid "Not set up"
+msgstr "未設定"
+
+msgid "Note"
+msgstr "メモ"
+
+msgid "Notes in the Editor"
+msgstr "エディターでノート"
+
+msgid "Nothing coming up"
+msgstr "予定はありません"
+
+msgid "Nothing defined yet."
+msgstr "まだ定義がありません。"
+
+msgid "Nothing found"
+msgstr "見つかりません"
+
+msgid "Nothing has fired yet"
+msgstr "まだ発動していません"
+
+msgid "Nothing loads until it's back. Check that it's running, or change or clear it in Settings → General."
+msgstr "復旧するまで何も読み込まれません。起動しているか確認するか、設定 → 一般で変更または削除してください。"
+
+msgid "Nothing matches"
+msgstr "一致なし"
+
+msgid "Nothing on the chart yet"
+msgstr "チャートにはまだ何もありません"
+
+msgid "Nothing to chart yet"
+msgstr "まだ表示するものがありません"
+
+msgid "Nothing traded yet."
+msgstr "まだ取引がありません。"
+
+msgid "Nothing was added"
+msgstr "何も追加されませんでした"
+
+msgid "Notification"
+msgstr "通知"
+
+msgid "Notifications"
+msgstr "通知"
+
+msgid "Notify me"
+msgstr "通知方法"
+
+msgid "Nov"
+msgstr "11月"
+
+msgid "November"
+msgstr "11月"
+
+msgid "Number of lines"
+msgstr "線の数"
+
+msgid "Number of pivots back"
+msgstr "さかのぼるピボット数"
+
+msgid "Number of rows"
+msgstr "行数"
+
+msgid "Number of years"
+msgstr "年数"
+
+msgid "Numbered tabs above the top bar, each its own set of charts. Only the one you're on loads, so you can keep many. Alt+1 to 9 switches between them."
+msgstr "上のバーの上に番号付きのタブ。それぞれが自分のチャートを持ちます。開いているタブだけを読み込むので、たくさん置けます。Alt+1〜9で切り替え。"
+
+#, message
+msgid "OANDA has no {0} bars"
+msgstr "OANDAに{0}足はありません"
+
+#, message
+msgid "OANDA refused the token. Check it in Settings → Data providers."
+msgstr "OANDAがトークンを拒否しました。設定 → データプロバイダーで確認してください。"
+
+#, message
+msgid "OKX has no {0} bars"
+msgstr "OKXに{0}足はありません"
+
+msgid "OPEN LAYOUT"
+msgstr "レイアウトを開く"
+
+msgid "OUTPUT"
+msgstr "出力"
+
+msgid "Object tree"
+msgstr "オブジェクトツリー"
+
+msgid "Object tree and data window"
+msgstr "オブジェクトツリーとデータウィンドウ"
+
+msgid "Oct"
+msgstr "10月"
+
+msgid "October"
+msgstr "10月"
+
+msgid "Of each fill's value"
+msgstr "各約定金額に対して"
+
+msgid "Off"
+msgstr "オフ"
+
+msgid "Off: changes are kept only when you save the layout"
+msgstr "オフ：レイアウトを保存したときだけ変更が残ります"
+
+msgid "Offset"
+msgstr "オフセット"
+
+msgid "Ok"
+msgstr "OK"
+
+msgid "Older"
+msgstr "それ以前"
+
+msgid "On"
+msgstr "オン"
+
+msgid "On Balance Volume"
+msgstr "オンバランスボリューム"
+
+msgid "On Windows and Linux, the workspace tabs sit where the system's title bar was, with minimize, maximize and close at their right."
+msgstr "Windows と Linux では、ワークスペースのタブがシステムのタイトルバーの位置に並び、右端に最小化・最大化・閉じるがあります。"
+
+msgid "On a Heikin Ashi chart, fills orders at the real prices, not the chart's"
+msgstr "平均足チャートでは、チャートの価格ではなく本当の価格で注文を約定させます"
+
+msgid "On a network that blocks market data, add a proxy in Settings → Data providers, or SonicView uses your computer's. A red notice shows if it stops answering."
+msgstr "マーケットデータを遮断するネットワークでは、設定 → データプロバイダーでプロキシを追加するか、コンピューターのプロキシが使われます。応答しなくなると赤い通知が出ます。"
+
+msgid "On the chart"
+msgstr "チャート上"
+
+msgid "On the line"
+msgstr "線上"
+
+msgid "On this computer"
+msgstr "このコンピューター上"
+
+msgid "On your other device, open Export and import → Send to another device."
+msgstr "もう一方のデバイスで エクスポートとインポート → 別のデバイスに送信 を開いてください。"
+
+msgid "OnBalanceVolume"
+msgstr "オンバランスボリューム"
+
+msgid "Once"
+msgstr "1 回"
+
+msgid "Once per bar"
+msgstr "足ごとに1回"
+
+msgid "Once per bar close"
+msgstr "足の確定時に1回"
+
+msgid "Only once"
+msgstr "1回のみ"
+
+msgid "Only {here}"
+msgstr "{here} のみ"
+
+msgid "Opacity"
+msgstr "不透明度"
+
+msgid "Open Interest"
+msgstr "オープンインタレスト"
+
+msgid "Open Local Network settings"
+msgstr "ローカルネットワーク設定を開く"
+
+msgid "Open SonicView automatically when your computer starts"
+msgstr "コンピューターの起動時に SonicView を自動で開く"
+
+msgid "Open Order flow"
+msgstr "オーダーフローを開く"
+
+msgid "Open P&L"
+msgstr "評価損益"
+
+msgid "Open a symbol in a new workspace"
+msgstr "銘柄を新しいワークスペースで開く"
+
+msgid "Open at startup"
+msgstr "起動時に開く"
+
+msgid "Open chart"
+msgstr "チャートを開く"
+
+msgid "Open chart in new window"
+msgstr "チャートを新しいウィンドウで開く"
+
+msgid "Open folder"
+msgstr "フォルダーを開く"
+
+msgid "Open in new window"
+msgstr "新しいウィンドウで開く"
+
+msgid "Open in new workspace"
+msgstr "新しいワークスペースで開く"
+
+msgid "Open in your editor"
+msgstr "外部エディターで開く"
+
+msgid "Open in your file manager"
+msgstr "ファイルマネージャーで開く"
+
+msgid "Open interest"
+msgstr "オープンインタレスト"
+
+msgid "Open on the chart"
+msgstr "チャートで開く"
+
+msgid "Open panel"
+msgstr "パネルを開く"
+
+msgid "Open snapshots folder"
+msgstr "スナップショットフォルダーを開く"
+
+msgid "Open the files folder"
+msgstr "ファイルのフォルダーを開く"
+
+#, message
+msgid "Open the layout {0}"
+msgstr "レイアウト{0}を開く"
+
+msgid "Open the market overview"
+msgstr "マーケット概要を開く"
+
+msgid "Open this formula"
+msgstr "この式を開く"
+
+#, message
+msgid "Open {0}"
+msgstr "{0}を開く"
+
+#, message
+msgid "Open {0} in the editor"
+msgstr "{0}をエディターで開く"
+
+msgid "Open, high, low and close values"
+msgstr "始値、高値、安値、終値"
+
+msgid "OpenCode asks before it edits files, runs commands or fetches pages."
+msgstr "OpenCodeはファイルの編集、コマンドの実行、ページの取得の前に確認します。"
+
+msgid "OpenCode follows its own permission settings: by default it works without asking."
+msgstr "OpenCodeは自身の権限設定に従います。初期設定では確認せずに作業します。"
+
+msgid "OpenCode plans and reads, and changes nothing."
+msgstr "OpenCode は計画と読み取りだけを行い、何も変更しません。"
+
+msgid "OpenCode, and a page for your agents"
+msgstr "OpenCodeとエージェントのページ"
+
+msgid "Opened Order flow"
+msgstr "オーダーフローを開いた"
+
+#, message
+msgid "Opened the layout {0}"
+msgstr "レイアウト{0}を開きました"
+
+msgid "Opened the market overview"
+msgstr "マーケット概要を開きました"
+
+#, message
+msgid "Opened {0}"
+msgstr "{0}を開きました"
+
+#, message
+msgid "Opened {0} in the editor"
+msgstr "{0}をエディターで開きました"
+
+msgid "SonicView can open when your computer starts: Settings → General → Startup."
+msgstr "コンピューターの起動時に SonicView を開けます: 設定 → 一般 → 起動。"
+
+msgid "SonicView couldn't start"
+msgstr "SonicViewを起動できませんでした"
+
+msgid "SonicView export"
+msgstr "SonicViewエクスポート"
+
+msgid "SonicView hit an internal error running this script."
+msgstr "このスクリプトの実行中に SonicView で内部エラーが発生しました。"
+
+msgid "SonicView in your language"
+msgstr "あなたの言語で使える SonicView"
+
+msgid "SonicView is already open."
+msgstr "SonicView はすでに開いています。"
+
+msgid "SonicView is open in another window. Close it, then import."
+msgstr "SonicViewが別のウィンドウで開いています。閉じてからインポートしてください。"
+
+msgid "SonicView is up to date"
+msgstr "SonicViewは最新です"
+
+msgid "SonicView isn't allowed to replace itself where it's installed."
+msgstr "SonicView はインストール先で自分自身を置き換える権限がありません。"
+
+msgid "SonicView now looks for a new release every 6 hours, not only when it starts."
+msgstr "SonicView は起動時だけでなく、6 時間ごとに新しいリリースを確認するようになりました。"
+
+msgid "SonicView {0}"
+msgstr ""
+
+msgid "SonicView {0} is available. Click to update."
+msgstr "SonicView {0}が利用できます。クリックで更新します。"
+
+msgid "SonicView {0} is available. {why}."
+msgstr "SonicView {0}が利用できます。{why}。"
+
+msgid "SonicView {0} is installed. Click to restart."
+msgstr "SonicView {0}をインストールしました。クリックで再起動します。"
+
+#, message
+msgid "SonicView {0} is installed. Restart to use it."
+msgstr "SonicView {0}をインストールしました。再起動すると使えます。"
+
+#, message
+msgid "SonicView {0} is ready to install from the rail."
+msgstr "SonicView {0}はサイドのバーからインストールできます。"
+
+msgid "SonicView {version}"
+msgstr ""
+
+msgid "Open|price"
+msgstr "始値"
+
+msgid "Optimize"
+msgstr "最適化"
+
+msgid "Or shows all bars: pick with the switch beside Regular and Percent in the Strategy Report."
+msgstr "またはすべてのバーを表示：ストラテジーレポートの通常とパーセントの横のスイッチで選べます。"
+
+msgid "Orange"
+msgstr "オレンジ"
+
+msgid "Orange list"
+msgstr "オレンジのリスト"
+
+msgid "Order cancelled."
+msgstr "注文を取り消しました。"
+
+msgid "Order flow"
+msgstr "オーダーフロー"
+
+msgid "Order flow settings"
+msgstr "オーダーフローの設定"
+
+#, message
+msgid "Order moved to {0}."
+msgstr "注文を{0}に移動しました。"
+
+msgid "Order placed."
+msgstr "注文を出しました。"
+
+msgid "Order size"
+msgstr "注文サイズ"
+
+msgid "Orders {0}"
+msgstr "注文 {0}"
+
+msgid "Original"
+msgstr "オリジナル"
+
+msgid "Oscillator MA Type"
+msgstr "オシレーターのMAタイプ"
+
+msgid "Oscillators"
+msgstr "オシレーター"
+
+msgid "Oslo"
+msgstr "オスロ"
+
+msgid "Other device"
+msgstr "もう一方のデバイス"
+
+msgid "Our Lady of Aparecida"
+msgstr "聖母アパレシーダの日"
+
+msgid "Our own title bar"
+msgstr "独自のタイトルバー"
+
+msgid "Out of sample"
+msgstr "アウトオブサンプル"
+
+msgid "Out-of-sample P&L"
+msgstr "アウトオブサンプル損益"
+
+msgid "Out-of-sample bars"
+msgstr "アウトオブサンプル足数"
+
+msgid "Outline"
+msgstr "アウトライン"
+
+msgid "Output"
+msgstr "出力"
+
+msgid "Outputs"
+msgstr "出力"
+
+msgid "Over the chart, with its own scale"
+msgstr "チャートに重ね、独自スケール"
+
+msgid "Overbought"
+msgstr "買われすぎ"
+
+msgid "Oversold"
+msgstr "売られすぎ"
+
+msgid "Overview"
+msgstr "概要"
+
+msgid "O|ohlc"
+msgstr ""
+
+msgid "P&L, worst 5%"
+msgstr "損益 (ワースト5%)"
+
+msgid "PAPER"
+msgstr "ペーパー"
+
+msgid "PAT"
+msgstr "純利益"
+
+msgid "PAT margin"
+msgstr "純利益率"
+
+msgid "PCE inflation"
+msgstr "PCE インフレ"
+
+msgid "POC"
+msgstr ""
+
+msgid "PROBLEMS"
+msgstr "問題"
+
+msgid "PVT"
+msgstr ""
+
+msgid "Paid"
+msgstr "有料"
+
+msgid "Paid between longs and shorts at the countdown's end. Positive: longs pay shorts."
+msgstr "カウントダウン終了時にロングとショートの間で支払われます。プラスならロングがショートに支払います。"
+
+msgid "Pair"
+msgstr "ペアリング"
+
+msgid "Pair with {name}?"
+msgstr "{name} とペアリングしますか？"
+
+msgid "Pane above"
+msgstr "上のペイン"
+
+msgid "Pane below"
+msgstr "下のペイン"
+
+msgid "Paper Trading"
+msgstr "デモ取引"
+
+msgid "Paper account"
+msgstr "デモ口座"
+
+msgid "Paper account {k}"
+msgstr "デモ口座 {k}"
+
+msgid "Paper accounts"
+msgstr "デモ口座"
+
+msgid "Paper trading"
+msgstr "デモ取引"
+
+#, message
+msgid "Paper trading: {a}"
+msgstr "デモ取引: {a}"
+
+#, message
+msgid "Paper {0} {1} {2}"
+msgstr "デモ {0} {1} {2}"
+
+msgid "Parabolic SAR"
+msgstr "パラボリックSAR"
+
+msgid "ParabolicSAR"
+msgstr "パラボリックSAR"
+
+msgid "Parallel channel"
+msgstr "平行チャネル"
+
+msgid "Paris"
+msgstr "パリ"
+
+msgid "Password"
+msgstr "パスワード"
+
+msgid "Password saved in your keychain"
+msgstr "パスワードはキーチェーンに保存済み"
+
+msgid "Paste an image"
+msgstr "画像を貼り付け"
+
+msgid "Paste it anywhere."
+msgstr "どこにでも貼り付けられます。"
+
+msgid "Paste the code of {path} here."
+msgstr "{path} のコードをここに貼り付けてください。"
+
+msgid "Paste the email password (an app password)."
+msgstr "メールのパスワード（アプリパスワード）を貼り付けてください。"
+
+msgid "Paste your Telegram bot token."
+msgstr "Telegram ボットのトークンを貼り付けてください。"
+
+#, message
+msgid "Pasted {dest}."
+msgstr "{dest}を貼り付けました。"
+
+msgid "Path"
+msgstr "パス"
+
+msgid "Patterns"
+msgstr "パターン"
+
+msgid "Pause"
+msgstr "一時停止"
+
+msgid "Pause alerts"
+msgstr "アラートを停止"
+
+msgid "Paused until the chart is back on {0}"
+msgstr "チャートが {0} に戻るまで一時停止"
+
+msgid "Peace Memorial Day"
+msgstr "平和記念日"
+
+msgid "Pearson's R"
+msgstr "ピアソンのR"
+
+msgid "Per contract"
+msgstr "1枚あたり"
+
+msgid "Per order"
+msgstr "注文あたり"
+
+msgid "Percent"
+msgstr "パーセント"
+
+msgid "Percent change, on the chart's scale"
+msgstr "変化率、チャートのスケール上"
+
+msgid "Percent profitable"
+msgstr "勝率"
+
+msgid "Percent scale"
+msgstr "パーセントスケール"
+
+msgid "Percentage"
+msgstr "割合"
+
+msgid "Perf 1M %"
+msgstr "騰落1M %"
+
+msgid "Perf 1W %"
+msgstr "騰落1W %"
+
+msgid "Perf 1Y %"
+msgstr "騰落1Y %"
+
+msgid "Perf 6M %"
+msgstr "騰落6M %"
+
+msgid "Performance"
+msgstr "パフォーマンス"
+
+msgid "Periods"
+msgstr "期間数"
+
+msgid "Perpetual"
+msgstr "無期限"
+
+msgid "Perth"
+msgstr "パース"
+
+msgid "Phoenix"
+msgstr "フェニックス"
+
+msgid "Pick Indicator, Strategy or Library, then the language."
+msgstr "インジケーター、ストラテジー、ライブラリを選び、次に言語を選びます。"
+
+msgid "Pick a date"
+msgstr "日付を選択"
+
+msgid "Pick a symbol"
+msgstr "シンボルを選択"
+
+msgid "Pick a tone, how many times it plays and how loud in Settings → Notifications. It works even with notifications off, and closing the alert's card stops it."
+msgstr "設定 → 通知で、音色、鳴らす回数、音量を選べます。通知がオフでも鳴り、アラートのカードを閉じると止まります。"
+
+#, message
+msgid "Pick at least one input to optimize."
+msgstr "最適化する入力を1つ以上選んでください。"
+
+msgid "Pick exchanges, and Spot or Perpetual for coins, beside the tabs. Search remembers them for next time."
+msgstr "タブの横で取引所を選び、暗号資産なら現物か無期限も選べます。検索は次回のために覚えておきます。"
+
+msgid "Pick the markets to follow"
+msgstr "フォローする市場を選択"
+
+msgid "Pick two different inputs."
+msgstr "異なる入力を2つ選んでください。"
+
+msgid "Pick where prices come from"
+msgstr "価格の取得元を選ぶ"
+
+msgid "Pick your agent"
+msgstr "エージェントを選択"
+
+msgid "Pick your first chart"
+msgstr "最初のチャートを選択"
+
+msgid "Pin"
+msgstr "ピン留め"
+
+msgid "Pin files to the top, drag tabs into order, and open the file you closed last again."
+msgstr "ファイルを上にピン留めし、タブをドラッグで並べ替え、最後に閉じたファイルを開き直せます。"
+
+msgid "Pine functions in loops, one-cancels-the-other orders and Heikin Ashi fills match TradingView, and alerts no longer fire on a late price."
+msgstr "ループ内の Pine 関数、OCO 注文、平均足での約定が TradingView と一致し、遅れて届いた価格でアラートが発火することもなくなりました。"
+
+msgid "Pine inputs as on TradingView"
+msgstr "TradingView と同じ Pine の入力"
+
+msgid "Pine plots as on TradingView"
+msgstr "TradingView と同じ Pine のプロット"
+
+msgid "Pine, Luau and JavaScript scripts stay sealed inside SonicView. They are safer alternatives."
+msgstr "Pine、Luau、JavaScriptのスクリプトはSonicView内に隔離されます。より安全な選択肢です。"
+
+msgid "Ping"
+msgstr "ピン"
+
+msgid "Pink"
+msgstr "ピンク"
+
+msgid "Pink list"
+msgstr "ピンクのリスト"
+
+msgid "Pinned"
+msgstr "ピン留め済み"
+
+msgid "Pitchfork"
+msgstr "ピッチフォーク"
+
+msgid "Pitchforks and line stats"
+msgstr "ピッチフォークとラインの統計"
+
+msgid "Pitchforks come in Schiff and Modified Schiff with shaded levels, and lines can show their change, bars and angle."
+msgstr "ピッチフォークに Schiff と Modified Schiff が加わり、レベルの塗りも付きました。ラインには変化、バー数、角度を表示できます。"
+
+msgid "Pivot High"
+msgstr "ピボット高値"
+
+msgid "Pivot Low"
+msgstr "ピボット安値"
+
+msgid "Pivot Points High Low"
+msgstr "ピボットポイント 高値/安値"
+
+msgid "Pivot Points Standard"
+msgstr "ピボットポイント 標準"
+
+msgid "Pivot legs"
+msgstr "ピボットの足数"
+
+msgid "Pivot points your way"
+msgstr "ピボットポイントを自分好みに"
+
+msgid "Pivots timeframe"
+msgstr "ピボットの時間枠"
+
+msgid "Placed"
+msgstr "発注時刻"
+
+msgid "Placement"
+msgstr "配置"
+
+msgid "Plan"
+msgstr "計画"
+
+msgid "Play"
+msgstr "再生"
+
+msgid "Plot"
+msgstr "プロット"
+
+msgid "Plots Background"
+msgstr "プロットの背景"
+
+msgid "Point & figure"
+msgstr "ポイント&フィギュア"
+
+msgid "Port"
+msgstr "ポート"
+
+msgid "Portfolio"
+msgstr "ポートフォリオ"
+
+msgid "Position average price"
+msgstr "ポジションの平均価格"
+
+msgid "Position size"
+msgstr "ポジションサイズ"
+
+msgid "Positions {0}"
+msgstr "ポジション {0}"
+
+msgid "Practice"
+msgstr "デモ"
+
+msgid "Prakash Gurpurb Sri Guru Nanak Dev"
+msgstr ""
+
+msgid "Pre-market"
+msgstr "プレマーケット"
+
+msgid "Pre-market and after hours for US stocks, on intraday charts"
+msgstr "米国株のプレマーケットと時間外取引（日中足チャート）"
+
+msgid "Pre/post market price label"
+msgstr "時間外価格ラベル"
+
+msgid "Pre/post market price line"
+msgstr "時間外価格ライン"
+
+msgid "Precision"
+msgstr "精度"
+
+msgid "Press Enter for {0}"
+msgstr "Enterで{0}に変更"
+
+msgid "Press keys"
+msgstr "キーを押してください"
+
+msgid "Preview"
+msgstr "プレビュー"
+
+msgid "Previous 7 days"
+msgstr "過去7日間"
+
+msgid "Previous bar"
+msgstr "前の足"
+
+msgid "Previous layout"
+msgstr "前のレイアウト"
+
+msgid "Previous match"
+msgstr "前の一致"
+
+msgid "Previous match ({0})"
+msgstr "前の一致 ({0})"
+
+msgid "Previous workspace"
+msgstr "前のワークスペース"
+
+msgid "Price"
+msgstr "価格"
+
+msgid "Price Oscillator"
+msgstr "価格オシレーター"
+
+msgid "Price Volume Trend"
+msgstr "価格出来高トレンド"
+
+msgid "Price alerts on the price scale"
+msgstr "価格スケールに価格アラート"
+
+msgid "Price cache"
+msgstr "価格キャッシュ"
+
+msgid "Price deviation for reversals (%)"
+msgstr "反転の価格偏差 (%)"
+
+msgid "Price grouping"
+msgstr "価格のまとめ"
+
+msgid "Price label"
+msgstr "価格ラベル"
+
+msgid "Price labels"
+msgstr "価格ラベル"
+
+msgid "Price over trailing earnings. For the index: total market cap over total earnings"
+msgstr "株価 ÷ 直近12か月の利益。指数では合計時価総額 ÷ 合計利益"
+
+msgid "Price range"
+msgstr "価格範囲"
+
+msgid "Price scale"
+msgstr "価格スケール"
+
+#, message
+msgid "Price {0} the line"
+msgstr "価格 {0} ライン"
+
+#, message
+msgid "Price {0} {1}"
+msgstr "価格 {0} {1}"
+
+msgid "Prices"
+msgstr "価格"
+
+msgid "Prices and position size"
+msgstr "価格とポジションサイズ"
+
+msgid "Prices are asked for every 5 minutes while a market is closed, and SonicView backs off when Yahoo limits requests."
+msgstr "市場が閉まっている間は 5 分ごとに価格を取得し、Yahoo がリクエストを制限したときは SonicView が間隔をあけます。"
+
+msgid "Prices received."
+msgstr "価格を受信しました。"
+
+msgid "Prices since {0}"
+msgstr "{0}からの価格"
+
+msgid "Profit"
+msgstr "損益"
+
+msgid "Profit and loss in other currencies is converted at live rates"
+msgstr "他通貨の損益は最新レートで換算されます"
+
+msgid "Profit and loss made so far is kept"
+msgstr "これまでの損益は保持されます"
+
+msgid "Profit factor"
+msgstr "プロフィットファクター"
+
+msgid "Profitable"
+msgstr "利益あり"
+
+msgid "Profitable trades"
+msgstr "勝ちトレード"
+
+msgid "Profitable windows"
+msgstr "利益が出た期間"
+
+msgid "Properties"
+msgstr "プロパティ"
+
+msgid "Proxy"
+msgstr "プロキシ"
+
+msgid "Proxy support"
+msgstr "プロキシ対応"
+
+msgid "Published by the New York Fed around 9:00 a.m. New York time, for the previous business day."
+msgstr "ニューヨーク連銀がニューヨーク時間の午前9時ごろ、前営業日分を公表します。"
+
+msgid "Purple"
+msgstr "紫"
+
+msgid "Purple list"
+msgstr "紫のリスト"
+
+msgid "Put the best inputs on the chart's strategy"
+msgstr "最良の入力をチャートのストラテジーに適用"
+
+msgid "Pyramiding"
+msgstr "ピラミッディング"
+
+msgid "Python script not started"
+msgstr "Pythonスクリプトは開始されていません"
+
+msgid "Python scripts run on your computer"
+msgstr "Pythonスクリプトはこのコンピューターで動きます"
+
+msgid "Python scripts' alerts need SonicView open."
+msgstr "Pythonスクリプトのアラートには、SonicViewを開いておく必要があります。"
+
+msgid "Python strategies run in their own process, so the lab can't rerun them yet. Pine, Luau and JavaScript strategies work."
+msgstr "Pythonのストラテジーは別プロセスで動くため、ラボではまだ再実行できません。Pine、Luau、JavaScriptは使えます。"
+
+msgid "Qatar"
+msgstr "カタール"
+
+msgid "Qty"
+msgstr "数量"
+
+msgid "Qty: {0}"
+msgstr "数量: {0}"
+
+msgid "Quantity"
+msgstr "数量"
+
+msgid "Quarter"
+msgstr "四半期"
+
+msgid "Quarterly"
+msgstr "四半期"
+
+msgid "Quicker chart controls"
+msgstr "チャート操作がもっと手軽に"
+
+msgid "Quieter when markets are shut"
+msgstr "市場が閉まっているときは控えめに"
+
+msgid "Quinquennially"
+msgstr "5年ごと"
+
+msgid "RBI rate decision"
+msgstr "RBI 政策金利発表"
+
+msgid "RCI"
+msgstr ""
+
+msgid "RCI Ribbon"
+msgstr "RCI リボン"
+
+msgid "RMA"
+msgstr ""
+
+msgid "ROC"
+msgstr ""
+
+msgid "ROC Length"
+msgstr "ROC 期間"
+
+msgid "ROC Length #1"
+msgstr "ROC 期間 1"
+
+msgid "ROC Length #2"
+msgstr "ROC 期間 2"
+
+msgid "ROC Length #3"
+msgstr "ROC 期間 3"
+
+msgid "ROC Length #4"
+msgstr "ROC 期間 4"
+
+msgid "RSI"
+msgstr ""
+
+msgid "RSI (14)"
+msgstr ""
+
+msgid "RSI Length"
+msgstr "RSI 期間"
+
+msgid "RSI Settings"
+msgstr "RSI 設定"
+
+msgid "RSI-based MA"
+msgstr "RSI ベースのMA"
+
+msgid "RVGI"
+msgstr ""
+
+msgid "RVI"
+msgstr ""
+
+msgid "Ran the Strategy Lab"
+msgstr "ストラテジーラボを実行しました"
+
+msgid "Ran the debugger"
+msgstr "デバッガーを実行しました"
+
+msgid "Ran the screener"
+msgstr "スクリーナーを実行しました"
+
+#, message
+msgid "Ran {0}"
+msgstr "{0}を実行しました"
+
+msgid "Random"
+msgstr "ランダム"
+
+msgid "Range"
+msgstr "範囲"
+
+msgid "Rank Correlation Index"
+msgstr "順位相関指数"
+
+msgid "Ranked by their change over the period"
+msgstr "期間中の変化で順位付け"
+
+msgid "Rate Of Change"
+msgstr "変化率 (ROC)"
+
+msgid "Ratio avg win / avg loss"
+msgstr "平均利益 / 平均損失"
+
+msgid "Ratios"
+msgstr "比率"
+
+msgid "Ray"
+msgstr "レイ"
+
+msgid "Read from cache"
+msgstr "キャッシュから読み込み"
+
+#, message
+msgid "Read how to use {0}"
+msgstr "{0} の使い方を読みました"
+
+msgid "Read the Strategy Report"
+msgstr "ストラテジーレポートを読む"
+
+msgid "Read the calendar"
+msgstr "カレンダーを読む"
+
+msgid "Read the chart's bars"
+msgstr "チャートの足を読む"
+
+msgid "Read the market overview"
+msgstr "マーケット概要を読む"
+
+msgid "Read the news"
+msgstr "ニュースを読む"
+
+#, message
+msgid "Read the news on {0}"
+msgstr "{0}のニュースを読む"
+
+msgid "Read the order book"
+msgstr "板を読む"
+
+msgid "Read the order book's changes"
+msgstr "板の変化を読む"
+
+msgid "Read the scripting guide"
+msgstr "スクリプトガイドを読む"
+
+msgid "Read the seasonality"
+msgstr "季節性を読む"
+
+msgid "Read the tools' list"
+msgstr "ツールの一覧を読みました"
+
+msgid "Read the trades"
+msgstr "約定を読む"
+
+#, message
+msgid "Read {0}"
+msgstr "{0}を読む"
+
+#, message
+msgid "Read {0}'s bars"
+msgstr "{0} のバーを読みました"
+
+msgid "Real-time Indian prices with an Upstox account. Make an app at upstox.com/developer and paste its access token (it lasts until the next morning)."
+msgstr "Upstox口座によるインドのリアルタイム価格。upstox.com/developer でアプリを作り、アクセストークンを貼り付けます(翌朝まで有効)。"
+
+msgid "Realized"
+msgstr "実現"
+
+msgid "Rebalance now: fetch today's share counts and set the weights from them, keeping the level"
+msgstr "今すぐリバランス: 本日の株式数を取得してウェイトを設定し、指数値は維持します"
+
+#, message
+msgid "Rebalance {0}"
+msgstr "{0}をリバランス"
+
+#, message
+msgid "Rebalanced {0}"
+msgstr "{0}をリバランスしました"
+
+msgid "Rebalances"
+msgstr "リバランス"
+
+msgid "Rebalancing…"
+msgstr "リバランス中…"
+
+msgid "Receive"
+msgstr "受信"
+
+msgid "Receiving from {peer}"
+msgstr "{peer}から受信中"
+
+msgid "Recolour the charts"
+msgstr "チャートの色を変更"
+
+msgid "Recoloured the charts"
+msgstr "チャートの色を変更しました"
+
+msgid "Reconnecting"
+msgstr "再接続中"
+
+msgid "Rectangle"
+msgstr "長方形"
+
+msgid "Red"
+msgstr "赤"
+
+msgid "Red list"
+msgstr "赤のリスト"
+
+msgid "Red up, green down"
+msgstr "上昇は赤、下落は緑"
+
+msgid "Redo"
+msgstr "やり直す"
+
+msgid "Refresh"
+msgstr "更新"
+
+msgid "Regression trend"
+msgstr "回帰トレンド"
+
+msgid "Regression trend, Head and shoulders, ABCD, Elliott wave, Fib time zone, Flat top/bottom, Highlighter, Callout and Price label."
+msgstr "回帰トレンド、ヘッドアンドショルダー、ABCD、エリオット波動、フィボナッチタイムゾーン、フラットトップ/ボトム、ハイライター、吹き出し、価格ラベル。"
+
+msgid "Regular"
+msgstr "標準"
+
+msgid "Regular expression"
+msgstr "正規表現"
+
+msgid "Rel volume"
+msgstr "相対出来高"
+
+msgid "Relative Strength Index"
+msgstr "相対力指数 (RSI)"
+
+msgid "Relative Strength Index, 14 days"
+msgstr "相対力指数、14日"
+
+msgid "Relative Vigor Index"
+msgstr "相対活力指数"
+
+msgid "Relative Volatility Index"
+msgstr "相対ボラティリティ指数"
+
+msgid "Relative rotation, from weekly closes: strength against the benchmark across, and whether that strength is rising up the side. Tails show the last six weeks"
+msgstr "週足終値による相対ローテーション：横軸はベンチマークに対する強さ、縦軸はその強さが高まっているか。軌跡は直近6週間"
+
+msgid "Relative strength"
+msgstr "相対的な強さ"
+
+msgid "Relative strength →"
+msgstr "相対的な強さ →"
+
+msgid "Release notes"
+msgstr "リリースノート"
+
+#, message
+msgid "Reloaded {file}: it changed on disk."
+msgstr "{file}を再読み込みしました: ディスク上で変更されました。"
+
+msgid "Remove"
+msgstr "削除"
+
+msgid "Remove (Delete)"
+msgstr "削除 (Delete)"
+
+msgid "Remove 1 drawing"
+msgstr "描画を1件削除"
+
+msgid "Remove 1 indicator"
+msgstr "インジケーターを1件削除"
+
+msgid "Remove drawings"
+msgstr "描画を削除"
+
+msgid "Remove drawings or indicators"
+msgstr "描画またはインジケーターを削除"
+
+msgid "Remove flag"
+msgstr "フラグを外す"
+
+msgid "Remove from favorites"
+msgstr "お気に入りから削除"
+
+msgid "Remove from the top bar"
+msgstr "上部バーから削除"
+
+msgid "Remove from watchlist"
+msgstr "ウォッチリストから削除"
+
+msgid "Remove from watchlist (Shift+Enter)"
+msgstr "ウォッチリストから削除 (Shift+Enter)"
+
+msgid "Remove indicators"
+msgstr "インジケーターを削除"
+
+msgid "Remove saved keys"
+msgstr "保存したキーを削除"
+
+msgid "Remove section"
+msgstr "セクションを削除"
+
+#, message
+msgid "Remove {0}"
+msgstr "{0}を削除"
+
+msgid "Remove {0} indicators"
+msgstr "{0} 個のインジケーターを削除"
+
+msgid "Remove {k} indicators"
+msgstr "インジケーターを{k}件削除"
+
+msgid "Remove {n} drawings"
+msgstr "描画を{n}件削除"
+
+msgid "Removed drawings"
+msgstr "描画を削除しました"
+
+#, message
+msgid "Removed {0}"
+msgstr "{0}を削除しました"
+
+msgid "Removes what's here for the items ticked above. A backup is saved first."
+msgstr "上でチェックした項目の既存データを削除します。先にバックアップを保存します。"
+
+msgid "Rename"
+msgstr "名前を変更"
+
+msgid "Renko"
+msgstr "練行足"
+
+msgid "Reopen closed workspace"
+msgstr "閉じたワークスペースを再度開く"
+
+msgid "Reopen the closed file"
+msgstr "閉じたファイルを開き直す"
+
+msgid "Reorder your watchlists"
+msgstr "ウォッチリストの並べ替え"
+
+msgid "Repeat"
+msgstr "リピート"
+
+msgid "Replace"
+msgstr "置き換え"
+
+msgid "Replace all"
+msgstr "すべて置き換え"
+
+msgid "Replace and restart"
+msgstr "置き換えて再起動"
+
+msgid "Replace with"
+msgstr "置き換え後"
+
+msgid "Replay"
+msgstr "リプレイ"
+
+#, message
+msgid "Replay: {a}"
+msgstr "リプレイ: {a}"
+
+msgid "Republic Day"
+msgstr "共和国記念日"
+
+msgid "Republic Proclamation Day"
+msgstr "共和制宣言記念日"
+
+msgid "Reset"
+msgstr "リセット"
+
+msgid "Reset account"
+msgstr "口座をリセット"
+
+msgid "Reset all"
+msgstr "すべてリセット"
+
+msgid "Reset chart sizes"
+msgstr "チャートのサイズをリセット"
+
+msgid "Reset chart view"
+msgstr "チャート表示をリセット"
+
+msgid "Reset levels"
+msgstr "水準をリセット"
+
+msgid "Reset points"
+msgstr "ポイントをリセット"
+
+msgid "Reset settings"
+msgstr "設定をリセット"
+
+msgid "Reset the account to change its currency"
+msgstr "通貨を変えるには口座をリセットしてください"
+
+msgid "Reset the chart colours"
+msgstr "チャートの色をリセット"
+
+msgid "Reset the chart view"
+msgstr "チャート表示をリセット"
+
+msgid "Reset to default"
+msgstr "デフォルトに戻す"
+
+msgid "Reset traded"
+msgstr "約定をリセット"
+
+msgid "Resize and maximize charts"
+msgstr "チャートのサイズ変更と最大化"
+
+msgid "Resize the panels"
+msgstr "パネルのサイズを変更"
+
+msgid "Resized the panels"
+msgstr "パネルのサイズを変更しました"
+
+msgid "Respect for the Aged Day"
+msgstr "敬老の日"
+
+msgid "Restart SonicView"
+msgstr "SonicViewを再起動"
+
+msgid "Restarting"
+msgstr "再起動中"
+
+msgid "Restore factory defaults"
+msgstr "初期設定に戻す"
+
+msgid "Restore panel"
+msgstr "パネルを元に戻す"
+
+msgid "Restore|window"
+msgstr "元のサイズに戻す"
+
+msgid "Resyncing"
+msgstr "再同期中"
+
+msgid "Return"
+msgstr "リターン"
+
+msgid "Return of max drawdown"
+msgstr "最大ドローダウン比リターン"
+
+msgid "Return on account size required"
+msgstr "必要口座資金比リターン"
+
+msgid "Return on initial capital"
+msgstr "初期資金比リターン"
+
+msgid "Returns"
+msgstr "リターン"
+
+msgid "Returns by period"
+msgstr "期間別リターン"
+
+msgid "Rev growth"
+msgstr "増収率"
+
+msgid "Revenue growth"
+msgstr "増収率"
+
+msgid "Revenue, year on year. For the index: the members' revenue together"
+msgstr "売上高の前年比。指数では構成銘柄の売上合計"
+
+msgid "Reversal"
+msgstr "反転"
+
+msgid "Reversal amount"
+msgstr "反転幅"
+
+msgid "Reverse"
+msgstr "反転"
+
+msgid "Reverse split 1:{0}"
+msgstr "株式併合 1:{0}"
+
+msgid "Reykjavík"
+msgstr "レイキャビク"
+
+msgid "Riga"
+msgstr "リガ"
+
+msgid "Right"
+msgstr "右"
+
+msgid "Right Bars"
+msgstr "右の足数"
+
+msgid "Right shoulder"
+msgstr "右肩"
+
+msgid "Right-click a chart and pick Open in new window to put it on another monitor. It's saved with the layout."
+msgstr "チャートを右クリックして「新しいウィンドウで開く」を選ぶと、別のモニターに置けます。レイアウトと一緒に保存されます。"
+
+msgid "Right-click a watchlist row and pick Open in new workspace, or drag the row onto the workspace tabs."
+msgstr "ウォッチリストの行を右クリックして「新しいワークスペースで開く」を選ぶか、行をワークスペースのタブにドラッグします。"
+
+msgid "Right-click the price scale to fit it to the candles, so an indicator drawn far from the price no longer squashes them."
+msgstr "価格スケールを右クリックしてローソク足に合わせると、価格から外れたインジケーターでローソク足がつぶれなくなります。"
+
+msgid "Rises and falls"
+msgstr "上昇と下落"
+
+msgid "Risk"
+msgstr "リスク"
+
+msgid "Risk/performance ratios"
+msgstr "リスク/パフォーマンス比率"
+
+msgid "Risk/reward ratio: {rr}"
+msgstr "リスクリワード比: {rr}"
+
+msgid "Risk: {0} · Reward: {1}"
+msgstr "リスク: {0} · リワード: {1}"
+
+msgid "Riyadh"
+msgstr "リヤド"
+
+msgid "Rome"
+msgstr "ローマ"
+
+msgid "Rotation"
+msgstr "ローテーション"
+
+msgid "Routine backups"
+msgstr "定期バックアップ"
+
+msgid "Row size"
+msgstr "行の幅"
+
+msgid "Ruin at drawdown"
+msgstr "破産とみなすドローダウン"
+
+msgid "Run"
+msgstr "実行"
+
+msgid "Run IBKR's Client Portal gateway and log in; then use symbols like IBKR:AAPL. Needs IBKR market-data subscriptions."
+msgstr "IBKRのClient Portalゲートウェイを起動してログインし、IBKR:AAPL のような銘柄を使います。IBKRの市場データ契約が必要です。"
+
+msgid "Run a command"
+msgstr "コマンドを実行"
+
+msgid "Run the Strategy Lab"
+msgstr "ストラテジーラボを実行"
+
+msgid "Run the debugger"
+msgstr "デバッガーを実行"
+
+msgid "Run the screener"
+msgstr "スクリーナーを実行"
+
+msgid "Run the script"
+msgstr "スクリプトを実行"
+
+msgid "Run this in a terminal"
+msgstr "ターミナルで実行してください"
+
+msgid "Run-up"
+msgstr "ランアップ"
+
+msgid "Running total from the best price"
+msgstr "最良気配からの累計"
+
+msgid "Running…"
+msgstr "実行中…"
+
+msgid "Runs"
+msgstr "実行回数"
+
+msgid "S&P 500"
+msgstr ""
+
+msgid "SCALE"
+msgstr "スケール"
+
+msgid "SIP: prices from all US exchanges, not just IEX"
+msgstr "SIP: IEXだけでなく全米取引所の価格"
+
+msgid "SIX Swiss Exchange"
+msgstr ""
+
+msgid "SMA"
+msgstr ""
+
+msgid "SMA Length #1"
+msgstr "SMA 期間 1"
+
+msgid "SMA Length #2"
+msgstr "SMA 期間 2"
+
+msgid "SMA Length #3"
+msgstr "SMA 期間 3"
+
+msgid "SMA Length #4"
+msgstr "SMA 期間 4"
+
+msgid "SMI"
+msgstr ""
+
+msgid "SMI Ergodic Indicator"
+msgstr "SMIエルゴディック指標"
+
+msgid "SMI Ergodic Oscillator"
+msgstr "SMIエルゴディックオシレーター"
+
+msgid "SMI-based EMA"
+msgstr "SMIベースのEMA"
+
+msgid "SMMA (RMA)"
+msgstr ""
+
+msgid "SMTP server"
+msgstr "SMTPサーバー"
+
+msgid "Same % scale"
+msgstr "同じ%スケール"
+
+msgid "Santiago"
+msgstr "サンティアゴ"
+
+msgid "Sat"
+msgstr "土"
+
+msgid "Saturday"
+msgstr "土曜日"
+
+msgid "Save"
+msgstr "保存"
+
+msgid "Save a screen and run it again in one click, or turn its matches into a watchlist."
+msgstr "条件を保存してワンクリックで再実行したり、結果をウォッチリストにしたりできます。"
+
+msgid "Save a snapshot"
+msgstr "スナップショットを保存"
+
+msgid "Save all"
+msgstr "すべて保存"
+
+msgid "Save and add to the chart"
+msgstr "保存してチャートに追加"
+
+msgid "Save and update the chart"
+msgstr "保存してチャートを更新"
+
+msgid "Save as"
+msgstr "名前を付けて保存"
+
+msgid "Save as default"
+msgstr "既定として保存"
+
+msgid "Save changes to {0} files?"
+msgstr "{0}個のファイルの変更を保存しますか?"
+
+msgid "Save changes to {name}?"
+msgstr "{name}の変更を保存しますか?"
+
+msgid "Save changes to “{name}”?"
+msgstr "「{name}」の変更を保存しますか？"
+
+msgid "Save chart template"
+msgstr "チャートテンプレートを保存"
+
+msgid "Save drawing template"
+msgstr "描画テンプレートを保存"
+
+msgid "Save indicator template"
+msgstr "インジケーターテンプレートを保存"
+
+msgid "Save layout"
+msgstr "レイアウトを保存"
+
+msgid "Save removes the {0} keys from this computer."
+msgstr "保存すると、このコンピュータから {0} のキーが削除されます。"
+
+msgid "Save screener template"
+msgstr "スクリーナーテンプレートを保存"
+
+msgid "Save template"
+msgstr "テンプレートを保存"
+
+msgid "Save template as"
+msgstr "テンプレートとして保存"
+
+msgid "Save the layout"
+msgstr "レイアウトを保存"
+
+msgid "Save the results as CSV"
+msgstr "結果をCSVで保存"
+
+msgid "Save the results as JSON"
+msgstr "結果をJSONで保存"
+
+#, message
+msgid "Save the template {0}"
+msgstr "テンプレート{0}を保存"
+
+msgid "Saved in your keychain."
+msgstr "キーチェーンに保存しました。"
+
+msgid "Saved the layout"
+msgstr "レイアウトを保存しました"
+
+#, message
+msgid "Saved the template {0}"
+msgstr "テンプレート{0}を保存しました"
+
+#, message
+msgid "Saved to {0}"
+msgstr "{0}に保存しました"
+
+#, message
+msgid "Saved {file}."
+msgstr "{file}を保存しました。"
+
+msgid "Saved."
+msgstr "保存しました。"
+
+msgid "Saves everything to a folder you choose. Pick one OneDrive, Google Drive or Dropbox syncs to keep a copy online."
+msgstr "選んだフォルダーにすべてを保存します。OneDrive、Google Drive、Dropbox が同期するフォルダーを選ぶと、オンラインにもコピーが残ります。"
+
+msgid "Saving a backup"
+msgstr "バックアップを保存中"
+
+msgid "Say \"put that back\" and it takes back its last change. If you've changed the same thing since, it asks first."
+msgstr "「元に戻して」と言えば、直前の変更を取り消します。その後あなたが同じものを変えていれば、先に確認します。"
+
+msgid "Scale and more"
+msgstr "スケールなど"
+
+msgid "Scale price chart only"
+msgstr "価格チャートのみをスケール"
+
+msgid "Scale settings"
+msgstr "スケール設定"
+
+msgid "Scale the price chart only"
+msgstr "価格チャートのみをスケール"
+
+msgid "Scales"
+msgstr "スケール"
+
+msgid "Scales and lines"
+msgstr "スケールと線"
+
+msgid "Scales text"
+msgstr "スケールの文字"
+
+msgid "Schiff"
+msgstr "シフ"
+
+msgid "Screen for tickers whose RSI just crossed 60, not ones already above it. Works on any column, against a number or another column, within the last few bars."
+msgstr "RSI がちょうど 60 を上抜けた銘柄を探せます(すでに上にある銘柄は除外)。どの列でも、数値や別の列を基準に、直近数本の足で使えます。"
+
+msgid "Screener"
+msgstr "スクリーナー"
+
+msgid "Screener settings"
+msgstr "スクリーナー設定"
+
+msgid "Screener templates"
+msgstr "スクリーナーのテンプレート"
+
+msgid "Script"
+msgstr "スクリプト"
+
+msgid "Script failed"
+msgstr "スクリプト失敗"
+
+msgid "Scripts work through their history in the background, so prices and the rest of the app keep moving."
+msgstr "スクリプトは履歴をバックグラウンドで計算するので、価格もアプリの他の部分も動き続けます。"
+
+msgid "Scroll a page"
+msgstr "1ページ移動"
+
+msgid "Scroll over the price or time scale to zoom it, as on TradingView."
+msgstr "価格軸や時間軸の上でスクロールするとズームします。TradingViewと同じです。"
+
+msgid "Scroll past the latest candle to draw in about two years of empty space, with its dates on the time axis."
+msgstr "最新のローソク足より先へスクロールすると、約2年分の空白に描画でき、時間軸に日付も表示されます。"
+
+msgid "Scroll to the most recent bar"
+msgstr "最新の足へスクロール"
+
+msgid "Search"
+msgstr "検索"
+
+msgid "Search chats"
+msgstr "チャットを検索"
+
+#, message
+msgid "Search for {0}"
+msgstr "{0}を検索"
+
+msgid "Search lists"
+msgstr "リストを検索"
+
+msgid "Search options"
+msgstr "検索オプション"
+
+msgid "Search shows prices"
+msgstr "検索に価格を表示"
+
+#, message
+msgid "Search symbols: {0}"
+msgstr "銘柄を検索: {0}"
+
+#, message
+msgid "Search the web: {0}"
+msgstr "ウェブを検索: {0}"
+
+#, message
+msgid "Searched for {0}"
+msgstr "{0}を検索しました"
+
+#, message
+msgid "Searched symbols: {0}"
+msgstr "銘柄を検索しました: {0}"
+
+#, message
+msgid "Searched the web: {0}"
+msgstr "ウェブを検索しました: {0}"
+
+msgid "Seasonality"
+msgstr "季節性"
+
+msgid "Seasonality by Year"
+msgstr "年別の季節性"
+
+msgid "Seasonality on the chart"
+msgstr "チャートに季節性"
+
+msgid "Seconds"
+msgstr "秒"
+
+msgid "Secret key"
+msgstr "シークレットキー"
+
+msgid "Secure connection failed"
+msgstr "安全な接続に失敗しました"
+
+msgid "See what was bought and sold at each price inside every crypto candle. Pick Footprint in the bars style menu."
+msgstr "暗号資産の各ローソク足の中で、価格ごとに何が買われ、売られたかを表示します。バーのスタイルのメニューでフットプリントを選んでください。"
+
+msgid "See your price alerts as lines on the chart and drag one to move its alert. Turn them on in Chart settings → Scales and lines."
+msgstr "価格アラートをチャート上のラインで表示し、ドラッグでアラートを動かせます。チャート設定 → スケールとラインでオンにします。"
+
+msgid "Select all"
+msgstr "すべて選択"
+
+msgid "Select bar"
+msgstr "足を選択"
+
+msgid "Select none"
+msgstr "選択を解除"
+
+msgid "Select several drawings and group them from their bar or the Object tree, then show, hide, lock or remove them at once. The eye button also brings a drawing to the front or sends it back."
+msgstr "複数の描画を選び、そのツールバーかオブジェクトツリーでグループ化すると、まとめて表示・非表示・ロック・削除できます。目のボタンでは描画を最前面や最背面にも移動できます。"
+
+msgid "Select {0} on the chart"
+msgstr "チャートで{0}を選択"
+
+msgid "Sell"
+msgstr "売り"
+
+msgid "Sell order filled."
+msgstr "売り注文が約定しました。"
+
+msgid "Send"
+msgstr "送信"
+
+msgid "Send a test email"
+msgstr "テストメールを送信"
+
+msgid "Send a test message"
+msgstr "テストメッセージを送信"
+
+msgid "Send backward"
+msgstr "背面へ移動"
+
+msgid "Send to"
+msgstr "送信先"
+
+msgid "Send to a nearby device"
+msgstr "近くのデバイスに送信"
+
+msgid "Send to another device"
+msgstr "別のデバイスに送信"
+
+msgid "Send to back"
+msgstr "最背面へ移動"
+
+msgid "Sending"
+msgstr "送信中"
+
+msgid "Sending to {name}"
+msgstr "{name} に送信中"
+
+msgid "Sending to {peer}"
+msgstr "{peer}に送信中"
+
+msgid "Sent to {name}"
+msgstr "{name} に送信しました"
+
+msgid "Sent to {peer}"
+msgstr "{peer}に送信しました"
+
+msgid "Sent. Check Telegram."
+msgstr "送信しました。Telegram を確認してください。"
+
+msgid "Sent. Check your inbox."
+msgstr "送信しました。受信トレイを確認してください。"
+
+msgid "Seoul"
+msgstr "ソウル"
+
+msgid "Sep"
+msgstr "9月"
+
+msgid "September"
+msgstr "9月"
+
+msgid "Session"
+msgstr "セッション"
+
+msgid "Session Volume Profile"
+msgstr "セッション出来高プロファイル"
+
+msgid "Sessions"
+msgstr "セッション"
+
+msgid "Set up Telegram in Settings → Notifications first."
+msgstr "先に 設定 → 通知 で Telegram を設定してください。"
+
+msgid "Set up Telegram in Settings → Notifications."
+msgstr "設定 → 通知 で Telegram を設定してください。"
+
+msgid "Set up email in Settings → Notifications first."
+msgstr "先に 設定 → 通知 でメールを設定してください。"
+
+msgid "Set up email in Settings → Notifications."
+msgstr "設定 → 通知 でメールを設定してください。"
+
+msgid "Settings"
+msgstr "設定"
+
+msgid "Settings → Chart → Up/down colours flips them across the app, as many Asian markets show them."
+msgstr "設定 → チャート → 上昇・下落の配色で、アプリ全体の色を入れ替えられます。多くのアジア市場と同じ表示です。"
+
+msgid "Settings → Drawings sets how new drawings look. Right-click the chart for a quick menu."
+msgstr "設定 → 描画で新しい描画の見た目を決めます。チャートを右クリックするとメニューが開きます。"
+
+msgid "Settings → Export and import shows the SonicView apps near you. Pair once, then click one to send your workspace, no code needed."
+msgstr "設定 → エクスポートとインポートに、近くの SonicView アプリが表示されます。一度ペアリングすれば、クリックするだけでワークスペースを送れます。コードは不要です。"
+
+msgid "Settings → Export and import → Backup saves everything to a folder daily, weekly or monthly. Pick one that syncs online."
+msgstr "設定 → エクスポートとインポート → バックアップで、毎日・毎週・毎月すべてをフォルダーに保存します。オンラインで同期されるフォルダーを選びましょう。"
+
+msgid "Settings → Export and import → Import → Receive"
+msgstr "設定 → エクスポートとインポート → インポート → 受信"
+
+msgid "Several drawings at once"
+msgstr "複数の描画をまとめて"
+
+msgid "Several indicators in the screener"
+msgstr "スクリーナーで複数のインジケーター"
+
+msgid "Shade forex sessions on the chart"
+msgstr "チャートにFXセッションを色付け"
+
+msgid "Shanghai"
+msgstr "上海"
+
+msgid "Shanghai Stock Exchange"
+msgstr ""
+
+msgid "Shapes"
+msgstr "図形"
+
+msgid "Sharpe"
+msgstr "シャープ"
+
+msgid "Sharpe ratio"
+msgstr "シャープレシオ"
+
+msgid "Shift and Ctrl while drawing"
+msgstr "描画中の Shift と Ctrl"
+
+msgid "Short"
+msgstr "ショート"
+
+msgid "Short Length"
+msgstr "短期期間"
+
+msgid "Short MA"
+msgstr "短期MA"
+
+msgid "Short MA length"
+msgstr "短期MAの期間"
+
+msgid "Short RCI"
+msgstr "短期RCI"
+
+msgid "Short RCI Length"
+msgstr "短期RCIの期間"
+
+msgid "Short RoC Length"
+msgstr "短期RoCの期間"
+
+msgid "Short position"
+msgstr "売りポジション"
+
+msgid "Short {0}"
+msgstr "ショート {0}"
+
+msgid "Shortcuts draw at the pointer"
+msgstr "ショートカットはポインターの位置に描画"
+
+msgid "Show"
+msgstr "表示"
+
+msgid "Show POC"
+msgstr "POCを表示"
+
+msgid "Show Pearson's R"
+msgstr "ピアソンのRを表示"
+
+msgid "Show all (double-click)"
+msgstr "すべて表示（ダブルクリック）"
+
+msgid "Show all charts"
+msgstr "すべてのチャートを表示"
+
+msgid "Show favorite drawings toolbar"
+msgstr "お気に入り描画ツールバーを表示"
+
+msgid "Show files"
+msgstr "ファイルを表示"
+
+msgid "Show history"
+msgstr "履歴を表示"
+
+msgid "Show in folder"
+msgstr "フォルダーで表示"
+
+msgid "Show in the status bar"
+msgstr "ステータスバーに表示"
+
+msgid "Show in the top bar"
+msgstr "上部バーに表示"
+
+msgid "Show indicator legend"
+msgstr "インジケーターのレジェンドを表示"
+
+msgid "Show labels"
+msgstr "ラベルを表示"
+
+msgid "Show on intervals"
+msgstr "表示する時間足"
+
+msgid "Show or hide"
+msgstr "表示/非表示"
+
+msgid "Show or hide the files"
+msgstr "ファイルの表示を切り替え"
+
+msgid "Show prices"
+msgstr "価格を表示"
+
+msgid "Show symbol logos"
+msgstr "銘柄ロゴを表示"
+
+msgid "Show the Editor's shortcuts"
+msgstr "エディターのショートカットを表示"
+
+msgid "Show the drawing toolbar"
+msgstr "描画ツールバーを表示"
+
+msgid "Show turnover"
+msgstr "売買代金を表示"
+
+msgid "Show value area high and low"
+msgstr "バリューエリアの高値と安値を表示"
+
+msgid "Showa Day"
+msgstr "昭和の日"
+
+#, message
+msgid "Showing {te}'s {td} instead."
+msgstr "代わりに{te}の{td}を表示しています。"
+
+msgid "Shows after your first message."
+msgstr "最初のメッセージの後に表示されます。"
+
+msgid "Shri Mahavir Jayanti"
+msgstr ""
+
+msgid "Shri Ram Navami"
+msgstr ""
+
+msgid "Shrinking the layout hides the extra charts instead of losing them, and growing it brings them back. New charts start as a copy of the active one or blank, as you choose."
+msgstr "レイアウトを小さくすると余ったチャートは消えずに隠れ、大きくすると戻ります。新しいチャートはアクティブなチャートのコピーか空から、選んで始められます。"
+
+msgid "Shuffle the order"
+msgstr "順序をシャッフル"
+
+msgid "Side"
+msgstr "売買"
+
+msgid "Sigma"
+msgstr "シグマ"
+
+msgid "Sign in to {0}"
+msgstr "{0}にサインイン"
+
+msgid "Signal"
+msgstr "シグナル"
+
+msgid "Signal Length"
+msgstr "シグナルの期間"
+
+msgid "Signal Line Length"
+msgstr "シグナル線の期間"
+
+msgid "Signal Line MA Type"
+msgstr "シグナル線のMAタイプ"
+
+msgid "Signal Smoothing"
+msgstr "シグナルの平滑化"
+
+msgid "Signal labels"
+msgstr "シグナルラベル"
+
+msgid "Signal line"
+msgstr "シグナル線"
+
+msgid "Signed in"
+msgstr "サインイン済み"
+
+msgid "Signed out"
+msgstr "サインアウト"
+
+msgid "Singapore"
+msgstr "シンガポール"
+
+msgid "Singapore Exchange"
+msgstr ""
+
+msgid "Size"
+msgstr "サイズ"
+
+msgid "Sized by 24h volume, from {0}"
+msgstr "24時間出来高による大きさ、{0}"
+
+msgid "Sized by market cap, from {0}"
+msgstr "時価総額による大きさ、{0}"
+
+msgid "Slash commands and modes"
+msgstr "スラッシュコマンドとモード"
+
+msgid "Slippage"
+msgstr "スリッページ"
+
+msgid "Slow Length"
+msgstr "長期期間"
+
+msgid "Slow length"
+msgstr "長期期間"
+
+msgid "Small numbers: added (+) or pulled (−) in the last {win}"
+msgstr "小さい数字: 直近{win}に追加 (+) または取り消し (−)"
+
+msgid "Smallest max drawdown"
+msgstr "最小の最大ドローダウン"
+
+msgid "Smoothed Moving Average"
+msgstr "平滑移動平均"
+
+msgid "Smoother and lighter"
+msgstr "より滑らかに、より軽く"
+
+msgid "Smoother motion"
+msgstr "より滑らかな動き"
+
+msgid "Smoother symbol switching"
+msgstr "銘柄の切り替えがスムーズに"
+
+msgid "Smoothing"
+msgstr "平滑化"
+
+msgid "Smoothing Length"
+msgstr "平滑化期間"
+
+msgid "Snapshot copied"
+msgstr "スナップショットをコピーしました"
+
+msgid "Snapshot saved"
+msgstr "スナップショットを保存しました"
+
+msgid "Snapshots"
+msgstr "スナップショット"
+
+msgid "Sold"
+msgstr "売られた"
+
+msgid "Sold and bought"
+msgstr "売られた・買われた"
+
+msgid "Sold here by sellers hitting bids, since {since}"
+msgstr "買い板に売り叩いた売り手の約定、{since}から"
+
+#, message
+msgid "Sold {qty} {sym} at {price}"
+msgstr "{sym}を{qty}、{price}で売りました"
+
+msgid "Solid"
+msgstr "実線"
+
+msgid "Some are on the chart. Deleting them takes them off the chart too."
+msgstr "一部はチャート上にあります。削除するとチャートからも外れます。"
+
+msgid "Some stocks showed a sudden drop or jump on 1 January where Yahoo had only partly adjusted for a split or bonus. Those charts are smooth again."
+msgstr "Yahoo が株式分割や無償交付を一部しか調整していなかった銘柄で、1月1日に急落や急騰が表示されていました。これらのチャートは正しくつながります。"
+
+msgid "Someone entered the wrong code."
+msgstr "誤ったコードが入力されました。"
+
+msgid "Something to remember"
+msgstr "メモしておきたいこと"
+
+msgid "Something went wrong in the run."
+msgstr "実行中に問題が発生しました。"
+
+msgid "Sort by name"
+msgstr "名前順"
+
+msgid "Sort by weight"
+msgstr "ウェイト順"
+
+msgid "Sortino ratio"
+msgstr "ソルティノレシオ"
+
+msgid "Sound"
+msgstr "サウンド"
+
+msgid "Source"
+msgstr "ソース"
+
+msgid "Source code"
+msgstr "ソースコード"
+
+msgid "Sources"
+msgstr "ソース"
+
+msgid "Special hours"
+msgstr "特別時間"
+
+msgid "Special session"
+msgstr "特別セッション"
+
+msgid "Speed: time per bar (click to change)"
+msgstr "速度: 足あたりの時間 (クリックで変更)"
+
+msgid "Split"
+msgstr "分割"
+
+msgid "Split or bonus"
+msgstr "分割または無償交付"
+
+msgid "Sports Day"
+msgstr "スポーツの日"
+
+msgid "Spot"
+msgstr "現物"
+
+msgid "Spread {0}"
+msgstr "スプレッド {0}"
+
+msgid "Spring Bank Holiday"
+msgstr "春の銀行休業日"
+
+msgid "StDev"
+msgstr "標準偏差"
+
+msgid "Stale"
+msgstr "停滞"
+
+msgid "Standard Deviation"
+msgstr "標準偏差"
+
+msgid "Standard Error"
+msgstr "標準誤差"
+
+msgid "Standard Error Bands"
+msgstr "標準誤差バンド"
+
+msgid "Standard deviations"
+msgstr "標準偏差"
+
+msgid "Star Candles, Line or any style in the Bars style menu and it sits in the top bar, one click away. Intervals and styles now work the same way: stars on every row, and the menu stays open while you pick."
+msgstr "バーのスタイルのメニューでローソク足やラインなどにスターを付けると、トップバーにワンクリックで並びます。時間足とスタイルは同じ使い方になりました。すべての行にスターがあり、選ぶ間メニューは開いたままです。"
+
+msgid "Star tools in the drawing toolbar's lists for a small bar over the chart. Turn it on with the star in the drawing toolbar."
+msgstr "描画ツールバーの一覧でツールに星を付けると、チャートの上の小さなバーに並びます。描画ツールバーの星でオンにします。"
+
+msgid "Start"
+msgstr "開始"
+
+msgid "Start Sold and Bought again from now"
+msgstr "売られた・買われたを今からやり直す"
+
+#, message
+msgid "Start a helper: {0}"
+msgstr "ヘルパーを起動: {0}"
+
+#, message
+msgid "Start a replay at {0}"
+msgstr "{0}からリプレイを開始"
+
+msgid "Start again"
+msgstr "最初からやり直す"
+
+#, message
+msgid "Started a helper: {0}"
+msgstr "ヘルパーを起動しました: {0}"
+
+#, message
+msgid "Started a replay at {0}"
+msgstr "{0}からリプレイを開始しました"
+
+msgid "Starting capital"
+msgstr "開始資金"
+
+msgid "Startup"
+msgstr "起動"
+
+msgid "Stats"
+msgstr "統計"
+
+msgid "Status"
+msgstr "状態"
+
+msgid "Status line"
+msgstr "ステータスライン"
+
+msgid "Stay in drawing mode"
+msgstr "描画モードを維持"
+
+msgid "Stay in drawing mode, under the magnet, keeps a drawing tool picked after each drawing."
+msgstr "マグネットの下の「描画モードを維持」で、描画のたびに描画ツールが選ばれたままになります。"
+
+msgid "StdDev"
+msgstr "標準偏差"
+
+msgid "Step line"
+msgstr "ステップライン"
+
+msgid "Step line with breaks"
+msgstr "途切れのあるステップライン"
+
+msgid "Step line with diamonds"
+msgstr "ひし形付きステップライン"
+
+msgid "Step one bar"
+msgstr "1本進める"
+
+msgid "Step the replay"
+msgstr "リプレイを進める"
+
+msgid "Stepped the replay"
+msgstr "リプレイを進めました"
+
+msgid "Stochastic"
+msgstr "ストキャスティクス"
+
+msgid "Stochastic Length"
+msgstr "ストキャスティクスの期間"
+
+msgid "Stochastic Momentum Index"
+msgstr "ストキャスティクスモメンタム指数"
+
+msgid "Stochastic RSI"
+msgstr "ストキャスティクスRSI"
+
+msgid "Stockholm"
+msgstr "ストックホルム"
+
+msgid "Stocks"
+msgstr "株式"
+
+msgid "Stocks, FIIs and ETFs from B3, 15 minutes late. Search for a ticker like PETR4."
+msgstr "B3の株式、FII、ETF（15分遅れ）。PETR4のようなティッカーで検索できます。"
+
+msgid "Stocks, indices and forex on your charts update every 10 seconds while their market is open, and 1-minute charts now move with every update."
+msgstr "チャート上の株式・指数・FX は市場が開いている間 10 秒ごとに更新され、1 分足チャートも毎回の更新で動くようになりました。"
+
+msgid "Stop"
+msgstr "停止"
+
+msgid "Stop Length"
+msgstr "ストップの期間"
+
+msgid "Stop Long"
+msgstr "ロングのストップ"
+
+msgid "Stop Short"
+msgstr "ショートのストップ"
+
+msgid "Stop limit"
+msgstr "ストップリミット"
+
+msgid "Stop loss"
+msgstr "ストップロス"
+
+msgid "Stop price"
+msgstr "逆指値価格"
+
+msgid "Stop: {0} ({1})"
+msgstr "ストップ: {0} ({1})"
+
+msgid "Stopped"
+msgstr "停止中"
+
+msgid "Stopped here: {0}"
+msgstr "ここで停止: {0}"
+
+msgid "Stopped."
+msgstr "停止しました。"
+
+msgid "Stop|order"
+msgstr "逆指値"
+
+msgid "Strategies on live bars"
+msgstr "リアルタイムの足でのストラテジー"
+
+msgid "Strategies that reverse at full size really reverse, and a margin call sells just enough to cover."
+msgstr "全額でのドテンが実際に行われ、マージンコールは必要な分だけ売ります。"
+
+msgid "Strategy"
+msgstr "ストラテジー"
+
+msgid "Strategy Lab"
+msgstr "ストラテジーラボ"
+
+msgid "Strategy Lab settings"
+msgstr "ストラテジーラボ設定"
+
+msgid "Strategy Report"
+msgstr "ストラテジーレポート"
+
+msgid "Strategy entries are blue or red and exits magenta, with the order's name and quantity under each. Choose what shows in the strategy's Properties."
+msgstr "ストラテジーのエントリーは青か赤、エグジットはマゼンタで、その下に注文名と数量が表示されます。表示内容はストラテジーのプロパティで選べます。"
+
+msgid "Strategy outperformance"
+msgstr "ストラテジーの超過収益"
+
+msgid "Strategy settings"
+msgstr "ストラテジー設定"
+
+msgid "Strategy settings → Style can turn off the trade links and the position's average price line."
+msgstr "ストラテジー設定 → スタイルで、取引の連結線とポジションの平均価格の線をオフにできます。"
+
+msgid "Strategy settings: capital, order size, commission, slippage and margin"
+msgstr "ストラテジー設定: 資金、注文サイズ、手数料、スリッページ、証拠金"
+
+msgid "Strict"
+msgstr "即時"
+
+msgid "Style"
+msgstr "スタイル"
+
+msgid "Suggestions"
+msgstr "サジェスト"
+
+msgid "Summer Bank Holiday"
+msgstr "夏の銀行休業日"
+
+msgid "Sun"
+msgstr "日"
+
+msgid "Sunday"
+msgstr "日曜日"
+
+msgid "Supertrend"
+msgstr "スーパートレンド"
+
+msgid "Swatches"
+msgstr "スウォッチ"
+
+msgid "Swiss National Day"
+msgstr "スイス建国記念日"
+
+msgid "Switch agent"
+msgstr "エージェントを切り替え"
+
+msgid "Switch to dark theme"
+msgstr "ダークテーマに切り替え"
+
+msgid "Switch to light theme"
+msgstr "ライトテーマに切り替え"
+
+#, message
+msgid "Switch to {0}"
+msgstr "{0}に切り替え"
+
+#, message
+msgid "Switched to {0}"
+msgstr "{0}に切り替えました"
+
+msgid "Switching symbols no longer reconnects your whole watchlist, so exchanges don't block you and prices keep streaming."
+msgstr "銘柄を切り替えてもウォッチリスト全体が再接続されなくなりました。取引所に制限されず、価格も途切れません。"
+
+msgid "Sydney"
+msgstr "シドニー"
+
+msgid "Symbol"
+msgstr "銘柄"
+
+msgid "Symbol last price label"
+msgstr "現在値ラベル"
+
+msgid "Symbol last price line"
+msgstr "現在値ライン"
+
+msgid "Symbol logos"
+msgstr "銘柄ロゴ"
+
+msgid "Symbol or formula, e.g. BTCUSDT, AAPL, BTCUSDT/ETHUSDT"
+msgstr "銘柄または式 (例: BTCUSDT, AAPL, BTCUSDT/ETHUSDT)"
+
+msgid "Symbol search"
+msgstr "銘柄検索"
+
+msgid "Symbol search (start typing anywhere)"
+msgstr "銘柄検索 (どこでも入力を開始)"
+
+msgid "Symbol search that keeps up"
+msgstr "待たせない銘柄検索"
+
+msgid "Symbol watermark"
+msgstr "銘柄の透かし"
+
+msgid "Symbols"
+msgstr "銘柄"
+
+msgid "System ({0})"
+msgstr "システム ({0})"
+
+msgid "São Paulo"
+msgstr "サンパウロ"
+
+msgid "THIS LAYOUT"
+msgstr "このレイアウト"
+
+msgid "TRIX"
+msgstr ""
+
+msgid "TWAP"
+msgstr ""
+
+msgid "Table"
+msgstr "表"
+
+msgid "Taipei"
+msgstr "台北"
+
+msgid "Taiwan Restoration Day"
+msgstr "台湾光復節"
+
+msgid "Taiwan Stock Exchange"
+msgstr ""
+
+msgid "Take a picture of the chart"
+msgstr "チャートの画像を撮る"
+
+msgid "Take a snapshot (Alt+S)"
+msgstr "スナップショットを撮る (Alt+S)"
+
+msgid "Take back a change"
+msgstr "変更を元に戻す"
+
+msgid "Take profit"
+msgstr "テイクプロフィット"
+
+msgid "Takes it out of SonicView. Its chats stay."
+msgstr "SonicView から外します。チャットは残ります。"
+
+msgid "Tallinn"
+msgstr "タリン"
+
+msgid "Target {0}"
+msgstr "目標 {0}"
+
+msgid "Target {lo}%"
+msgstr "誘導目標 {lo}%"
+
+msgid "Target {lo}–{hi}%"
+msgstr "誘導目標 {lo}–{hi}%"
+
+msgid "Target: {0} ({1})"
+msgstr "目標: {0} ({1})"
+
+msgid "Tashkent"
+msgstr "タシケント"
+
+msgid "Teachers' Day"
+msgstr "教師の日"
+
+msgid "Technical Ratings"
+msgstr "テクニカルレーティング"
+
+msgid "Technicals"
+msgstr "テクニカル"
+
+msgid "Teeth"
+msgstr "ティース"
+
+msgid "Teeth Length"
+msgstr "ティースの期間"
+
+msgid "Teeth Offset"
+msgstr "ティースのオフセット"
+
+msgid "Tehran"
+msgstr "テヘラン"
+
+msgid "Telegram"
+msgstr ""
+
+msgid "Template"
+msgstr "テンプレート"
+
+msgid "Template  {0}"
+msgstr "テンプレート  {0}"
+
+msgid "Templates"
+msgstr "テンプレート"
+
+msgid "Templates that keep the text"
+msgstr "テキストを保持するテンプレート"
+
+msgid "Test"
+msgstr "テスト"
+
+msgid "Testing"
+msgstr "テスト中"
+
+msgid "Text"
+msgstr "テキスト"
+
+msgid "Text file"
+msgstr "テキストファイル"
+
+msgid "Text on lines and boxes"
+msgstr "ラインと四角形にテキスト"
+
+msgid "Thanksgiving"
+msgstr "感謝祭"
+
+msgid "Thanksgiving Day"
+msgstr "感謝祭"
+
+msgid "That code doesn't match. Check the other device and try again."
+msgstr "コードが一致しません。もう一方のデバイスを確認して再度お試しください。"
+
+#, message
+msgid "That file is damaged. Export it again."
+msgstr "ファイルが破損しています。再度エクスポートしてください。"
+
+msgid "That file is too big for a list."
+msgstr "このファイルはリストには大きすぎます。"
+
+#, message
+msgid "That file is too big to import."
+msgstr "ファイルが大きすぎてインポートできません。"
+
+#, message
+msgid "That isn't an SonicView export file."
+msgstr "SonicViewのエクスポートファイルではありません。"
+
+msgid "That list has no symbols."
+msgstr "そのリストに銘柄がありません。"
+
+#, message
+msgid "That price isn't valid."
+msgstr "その価格は無効です。"
+
+msgid "That watchlist has no symbols."
+msgstr "そのウォッチリストには銘柄がありません。"
+
+#, message
+msgid "That's {0} combinations per window, more than the grid's {1}. Narrow the ranges or use Random or Bayesian."
+msgstr "期間あたり{0}通りで、グリッドの上限{1}を超えています。範囲を狭めるか、ランダムまたはベイズを使ってください。"
+
+#, message
+msgid "That's {combos} combinations, more than the grid's {MAX_GRID}. Narrow the ranges or use Random or Bayesian."
+msgstr "{combos}通りで、グリッドの上限{MAX_GRID}を超えています。範囲を狭めるか、ランダムまたはベイズを使ってください。"
+
+msgid "The + beside the indicator adds another, up to 15, each its own column with its own settings. Search the list, and hide the columns you don't need."
+msgstr "インジケーターの横の + で追加できます(最大15個)。それぞれに列と設定があります。リストを検索し、不要な列は非表示にできます。"
+
+msgid "The Calendar lists rate decisions, inflation, jobs and GDP releases beside market holidays, with a countdown to the next one. Pick your markets at its top right."
+msgstr "カレンダーに政策金利発表、インフレ、雇用、GDP の発表が市場の休場日と並んで表示され、次の発表までのカウントダウンも出ます。右上で市場を選べます。"
+
+msgid "The Calendar shows a 24-hour clock of the forex sessions and your markets, with how long each has left. Tick Show in the status bar to see the open ones beside the clock."
+msgstr "カレンダーに、FX のセッションとフォロー中の市場を示す 24 時間の時計と、それぞれの残り時間が表示されます。ステータスバーに表示をオンにすると、開いているセッションが時計の横に出ます。"
+
+#, message
+msgid "The Editor's files are too big to export (1 GB at most)."
+msgstr "エディターのファイルが大きすぎてエクスポートできません(最大1 GB)。"
+
+#, message
+msgid "The Fed funds rate is published once a day. Pick 1D or longer."
+msgstr "FF金利は1日1回公表されます。1D以上を選んでください。"
+
+msgid "The IBKR gateway isn't logged in. Log in to it in your browser."
+msgstr "IBKR ゲートウェイにログインしていません。ブラウザでログインしてください。"
+
+#, message
+msgid "The New York Fed sent no rates."
+msgstr "ニューヨーク連銀から金利が届きませんでした。"
+
+#, message
+msgid "The New York Fed's rates didn't load."
+msgstr "ニューヨーク連銀の金利を読み込めませんでした。"
+
+msgid "The OpenCode or ChatGPT desktop app is enough: SonicView uses the tool inside it. Installs from npm, Bun, Homebrew and others are found too."
+msgstr "OpenCodeまたはChatGPTのデスクトップアプリがあれば十分です。SonicViewがその中のツールを使います。npm、Bun、Homebrewなどで入れたものも見つかります。"
+
+msgid "The account was reset."
+msgstr "口座をリセットしました。"
+
+msgid "The agent does more"
+msgstr "エージェントができることが増えました"
+
+msgid "The agent does more for you"
+msgstr "エージェントにできることが増えました"
+
+msgid "The agent knows more"
+msgstr "エージェントがもっと詳しく"
+
+msgid "The agent's cursor draws on the chart, works the panels and types its code into the Editor."
+msgstr "エージェントのカーソルがチャートに描画し、パネルを操作し、エディターにコードを入力します。"
+
+msgid "The bug button beside Run steps your script through the bars and shows every variable's value on each one."
+msgstr "「実行」の隣の虫のボタンで、スクリプトをバーごとに進め、各バーでの全変数の値を表示します。"
+
+msgid "The calculator on a Long or Short position opens Entry, Take profit and Stop loss to type in."
+msgstr "ロングまたはショートのポジションの電卓から、エントリー、利確、損切りを入力できます。"
+
+msgid "The calculator on a Long or Short position's bar works out how much to trade for the risk you choose."
+msgstr "ロングやショートのポジションのバーにある計算機が、選んだリスクに合う取引量を出します。"
+
+msgid "The change over every period at once"
+msgstr "すべての期間の変化を一度に"
+
+msgid "The chart has changed: debug again to follow it."
+msgstr "チャートが変わりました。もう一度デバッグしてください。"
+
+msgid "The chart reloads when you save there"
+msgstr "そこで保存するとチャートが再読み込みされます"
+
+msgid "The colour picker has a Custom tab: a spectrum, a hue bar, and hex and RGB."
+msgstr "カラーピッカーに「カスタム」タブを追加。スペクトラム、色相バー、hexとRGB。"
+
+msgid "The connection dropped. The code still works."
+msgstr "接続が切れました。コードはまだ有効です。"
+
+msgid "The connection dropped. Try again."
+msgstr "接続が切れました。もう一度お試しください。"
+
+#, message
+msgid "The data service answered with an error ({c})."
+msgstr "データサービスがエラーを返しました ({c})。"
+
+#, message
+msgid "The data service is limiting requests. Trying again in {min} min."
+msgstr "データサービスがリクエストを制限しています。{min}分後に再試行します。"
+
+#, message
+msgid "The data service refused the key. Check it in Settings → Data providers."
+msgstr "データサービスがキーを拒否しました。設定 → データプロバイダーで確認してください。"
+
+msgid "The download came through damaged. Try again."
+msgstr "ダウンロードが壊れていました。もう一度お試しください。"
+
+msgid "The equity chart starts at the first trade"
+msgstr "エクイティチャートは最初のトレードから"
+
+msgid "The eye in a drawing's toolbar shows it only on some intervals, so a zone drawn on 4h stays off the 15-minute chart."
+msgstr "描画のツールバーの目のボタンで、一部の時間足だけに表示できます。4h で引いたゾーンが 15 分足に出なくなります。"
+
+msgid "The gateway URL should look like https://localhost:5000"
+msgstr "ゲートウェイURLは https://localhost:5000 の形式です"
+
+msgid "The install command tries again when a connection drops, and downloads somewhere else when the temporary folder is full."
+msgstr "インストールコマンドは接続が切れると再試行し、一時フォルダーがいっぱいのときは別の場所にダウンロードします。"
+
+msgid "The market overview and the Indices tab get charts: performance, leaders and laggards, rotation, correlation, valuation and more. Pick one beside the heatmap."
+msgstr "マーケット概要と指数タブにチャートが加わりました: パフォーマンス、上昇・下落ランキング、ローテーション、相関、バリュエーションなど。ヒートマップの横から選べます。"
+
+msgid "The movers come from Binance, Bybit, OKX, Coinbase and Bitfinex, without coins that stopped trading."
+msgstr "値動きの大きい銘柄を Binance、Bybit、OKX、Coinbase、Bitfinex から表示し、取引が終了したコインは除きます。"
+
+msgid "The other device runs a different version of SonicView. Update both, then try again."
+msgstr "もう一方のデバイスのSonicViewはバージョンが異なります。両方を更新して再度お試しください。"
+
+msgid "The pencil is back"
+msgstr "鉛筆が戻りました"
+
+msgid "The port should be a number, usually 587 or 465."
+msgstr "ポートは数字です。通常は587か465です。"
+
+msgid "The proxy isn't answering"
+msgstr "プロキシが応答しません"
+
+msgid "The quantity rounds down to it; 0 for any."
+msgstr "数量はこの単位に切り下げます。0 で制限なし。"
+
+msgid "The same, and it also starts when you log in to your computer, so alerts keep working after a restart."
+msgstr "同じ動作に加え、コンピューターへのログイン時にも起動するため、再起動後もアラートが続きます。"
+
+msgid "The script crashed."
+msgstr "スクリプトがクラッシュしました。"
+
+msgid "The script failed on this symbol."
+msgstr "この銘柄でスクリプトが失敗しました。"
+
+msgid "The script reads other symbols or shorter intervals, which a portfolio run doesn't load."
+msgstr "スクリプトが他の銘柄や短い時間足を読み込みますが、ポートフォリオの実行では読み込まれません。"
+
+msgid "The small button under the chart's legend hides the indicator rows, so you can see the chart."
+msgstr "レジェンドの下の小さなボタンでインジケーターの行を隠し、チャートを見やすくします。"
+
+#, message
+msgid "The stop-loss has to be {0} the entry price."
+msgstr "ストップロスは建値より{0}にしてください。"
+
+msgid "The strategy isn't on the chart any more."
+msgstr "ストラテジーはもうチャートにありません。"
+
+#, message
+msgid "The take-profit has to be {0} the entry price."
+msgstr "テイクプロフィットは建値より{0}にしてください。"
+
+msgid "The webhook URL should start with https://"
+msgstr "Webhook URLは https:// で始めてください"
+
+msgid "The {n} largest"
+msgstr "上位{n}件（規模順）"
+
+msgid "Theme"
+msgstr "テーマ"
+
+msgid "Themes in pairs"
+msgstr "ペアのテーマ"
+
+#, message
+msgid "There are no bars to test on yet."
+msgstr "テストする足がまだありません。"
+
+msgid "There isn't room on this computer to download it."
+msgstr "このコンピューターにはダウンロードする空き容量がありません。"
+
+msgid "There's already an account with this name."
+msgstr "この名前の口座はすでにあります。"
+
+#, message
+msgid "There's already something called {name} there."
+msgstr "{name}という名前のものがすでにあります。"
+
+msgid "There's no free order book for this market. Crypto exchanges have one."
+msgstr "この市場には無料の板情報がありません。暗号資産の取引所にはあります。"
+
+msgid "There's no image or file on the clipboard."
+msgstr "クリップボードに画像もファイルもありません。"
+
+msgid "They can change settings, sync your charts, lock drawings and save pictures, and a glowing dot shows where they're working."
+msgstr "設定の変更、チャートの同期、描画のロック、画像の保存ができ、光る点がどこで作業しているかを示します。"
+
+msgid "They're built from the smaller bars inside each candle, so the volume sits at the prices where it traded."
+msgstr "各ローソク足の中の小さい足から作るので、出来高は実際に取引された価格に表示されます。"
+
+msgid "Thinking"
+msgstr "考え中"
+
+#, message
+msgid "This data service doesn't serve your region. Another proxy or VPN server may work."
+msgstr "このデータサービスはお使いの地域では提供されていません。別のプロキシまたは VPN サーバーなら利用できる場合があります。"
+
+msgid "This device"
+msgstr "このデバイス"
+
+msgid "This drawing and new ones go back to the standard style"
+msgstr "この描画と新しい描画が標準のスタイルに戻ります"
+
+msgid "This file has a Python script"
+msgstr "このファイルにはPythonスクリプトが1個あります"
+
+msgid "This file has nothing in it to import."
+msgstr "このファイルにはインポートするものがありません。"
+
+msgid "This file has {0} Python scripts"
+msgstr "このファイルにはPythonスクリプトが{0}個あります"
+
+#, message
+msgid "This file was made by a newer version of SonicView. Update SonicView to import it."
+msgstr "このファイルは新しいバージョンのSonicViewで作られています。SonicViewを更新するとインポートできます。"
+
+#, message
+msgid "This is a development copy: it doesn't update itself."
+msgstr "これは開発用のコピーです。自動では更新されません。"
+
+msgid "This is a library: import it from another script."
+msgstr "これはライブラリです。別のスクリプトからインポートしてください。"
+
+msgid "This strategy can't be compiled for other symbols."
+msgstr "このストラテジーは他の銘柄向けにコンパイルできません。"
+
+msgid "This strategy has no inputs to vary."
+msgstr "このストラテジーには変化させる入力がありません。"
+
+msgid "This strategy reads another indicator, so it can't run on other symbols."
+msgstr "このストラテジーは別のインジケーターを読み込むため、他の銘柄では実行できません。"
+
+msgid "This week"
+msgstr "今週"
+
+msgid "Thu"
+msgstr "木"
+
+msgid "Thursday"
+msgstr "木曜日"
+
+#, message
+msgid "Tick members of {0}"
+msgstr "{0}の構成銘柄を選択"
+
+msgid "Tick the inputs to vary."
+msgstr "変化させる入力にチェックを入れてください。"
+
+#, message
+msgid "Ticked members of {0}"
+msgstr "{0}の構成銘柄を選択しました"
+
+msgid "Ticks"
+msgstr "ティック"
+
+msgid "Tidier positions"
+msgstr "すっきりしたポジション"
+
+msgid "Tiles show the regular session. Hover one for its extended-hours price."
+msgstr "タイルは通常取引の値です。カーソルを合わせると時間外価格を表示します。"
+
+msgid "Time"
+msgstr "時刻"
+
+msgid "Time Weighted Average Price"
+msgstr "時間加重平均価格"
+
+msgid "Timed out"
+msgstr "タイムアウトしました"
+
+msgid "Timeframe"
+msgstr "時間枠"
+
+msgid "Timezone"
+msgstr "タイムゾーン"
+
+msgid "Tip"
+msgstr "ヒント"
+
+msgid "Tiradentes"
+msgstr "チラデンテス"
+
+msgid "Title"
+msgstr "名称"
+
+msgid "Today"
+msgstr "今日"
+
+msgid "Today's weight in the index"
+msgstr "指数における本日のウェイト"
+
+msgid "Tokelau"
+msgstr "トケラウ"
+
+msgid "Token: OANDA → My Services → Manage API Access. Use symbols like OANDA:EURUSD."
+msgstr "トークン: OANDA → My Services → Manage API Access。OANDA:EURUSD のような銘柄を使います。"
+
+msgid "Tokyo"
+msgstr "東京"
+
+msgid "Tomorrow"
+msgstr "明日"
+
+msgid "Tone"
+msgstr "トーン"
+
+msgid "Too many wrong codes. Start again."
+msgstr "誤ったコードが多すぎます。最初からやり直してください。"
+
+msgid "Took a picture of the chart"
+msgstr "チャートの画像を撮りました"
+
+msgid "Took back a change"
+msgstr "変更を元に戻しました"
+
+msgid "Top"
+msgstr "上"
+
+msgid "Top 150"
+msgstr "上位150"
+
+msgid "Toronto"
+msgstr "トロント"
+
+msgid "Toronto Stock Exchange"
+msgstr ""
+
+msgid "Total"
+msgstr "合計"
+
+msgid "Total P&L"
+msgstr "総損益"
+
+msgid "Total open trades"
+msgstr "未決済トレード数"
+
+msgid "Total trades"
+msgstr "総トレード数"
+
+msgid "Trade"
+msgstr "取引"
+
+msgid "Trade #"
+msgstr "トレード番号"
+
+msgid "Trade is on: click a bid to buy there, an ask to sell there. Paper trading only."
+msgstr "取引オン: 買い板をクリックでその価格で買い、売り板をクリックでその価格で売り。ペーパートレードのみ。"
+
+msgid "Trade links"
+msgstr "取引の連結線"
+
+msgid "Trade marks as on TradingView"
+msgstr "TradingView と同じ売買マーク"
+
+msgid "Trade {0} · {1}"
+msgstr "トレード {0} · {1}"
+
+msgid "Traded"
+msgstr "約定"
+
+msgid "Trades"
+msgstr "トレード"
+
+msgid "Trades analysis"
+msgstr "トレード分析"
+
+msgid "Trades on chart"
+msgstr "チャート上の取引"
+
+msgid "Trading Sessions"
+msgstr "取引セッション"
+
+msgid "Trading pauses until the book is live"
+msgstr "板がライブになるまで取引は止まります"
+
+msgid "Trading range"
+msgstr "取引期間"
+
+msgid "Trading sessions"
+msgstr "取引セッション"
+
+msgid "TradingView's Pine libraries"
+msgstr "TradingViewのPineライブラリ"
+
+msgid "Traditional"
+msgstr "従来型"
+
+msgid "Trail by"
+msgstr "追従幅"
+
+msgid "Trailing stop"
+msgstr "トレーリングストップ"
+
+msgid "Trailing twelve months. For the index: weighted by revenue"
+msgstr "直近12か月。指数では売上高で加重"
+
+msgid "Trend"
+msgstr "トレンド"
+
+msgid "Trend Strength Index"
+msgstr "トレンド強度指数"
+
+msgid "Trend line"
+msgstr "トレンドライン"
+
+msgid "Trend line tools"
+msgstr "トレンドラインツール"
+
+msgid "Trend-based fib extension"
+msgstr "トレンドベースのフィボエクステンション"
+
+msgid "Triangle"
+msgstr "三角形"
+
+msgid "Tries all {0} choices"
+msgstr "{0}個の選択肢をすべて試します"
+
+msgid "Tries on and off"
+msgstr "オンとオフを試します"
+
+msgid "Trigger"
+msgstr "発動頻度"
+
+msgid "Triggered"
+msgstr "発動済み"
+
+msgid "Triple EMA"
+msgstr "三重EMA"
+
+msgid "Triyearly"
+msgstr "3年ごと"
+
+msgid "True Range"
+msgstr "トゥルーレンジ"
+
+msgid "True Strength Index"
+msgstr "真の強度指数"
+
+msgid "Truer volume profiles"
+msgstr "より正確な出来高プロファイル"
+
+msgid "Trust"
+msgstr "信頼する"
+
+msgid "Trust {peer}?"
+msgstr "{peer} を信頼しますか？"
+
+msgid "Trusted devices on this network can send to this one while SonicView is open. Nothing else can see it."
+msgstr "SonicView が開いている間、このネットワーク上の信頼したデバイスはここに送信できます。それ以外からは見えません。"
+
+msgid "Trusted {when}"
+msgstr "{when} に信頼"
+
+msgid "Try again"
+msgstr "再試行"
+
+msgid "Tue"
+msgstr "火"
+
+msgid "Tuesday"
+msgstr "火曜日"
+
+msgid "Turn on Bar magnifier in a strategy's Properties and its stops and limits fill along the smaller bars inside each bar, as on TradingView."
+msgstr "ストラテジーのプロパティでバーマグニファイアをオンにすると、ストップや指値が各バーの中の小さいバーに沿って約定します。TradingView と同じです。"
+
+msgid "Turn on Show turnover in its settings to see how much money traded, not just how many shares or coins."
+msgstr "設定で「売買代金を表示」をオンにすると、株数や枚数だけでなく、取引された金額がわかります。"
+
+msgid "Turn on to trade from the ladder (paper only)"
+msgstr "オンにすると板から取引できます (ペーパーのみ)"
+
+msgid "Turn pre-market and after hours on in Chart settings. They now also come from Interactive Brokers and Alpaca."
+msgstr "チャート設定でプレマーケットとアフターアワーをオンにできます。Interactive BrokersとAlpacaからも取得します。"
+
+msgid "Turn the price scale upside down from its right-click menu, or with Alt I."
+msgstr "価格スケールを右クリックメニューか Alt I で上下反転できます。"
+
+msgid "Turnover"
+msgstr "売買代金"
+
+msgid "Turnover (est.)"
+msgstr "売買代金（推定）"
+
+msgid "Turnover on the Volume indicator"
+msgstr "出来高インジケーターに売買代金"
+
+msgid "Two more crypto exchanges, free and live: charts, watchlist prices, alerts and order flow."
+msgstr "暗号資産の取引所が 2 つ増えました。無料でリアルタイム：チャート、ウォッチリストの価格、アラート、オーダーフロー。"
+
+msgid "Two years of empty chart ahead"
+msgstr "2年先までの空白のチャート"
+
+msgid "Type"
+msgstr "種類"
+
+msgid "Type / in the agent panel for the agent's own commands, and pick how much each agent may do without asking."
+msgstr "エージェントパネルで / を入力するとエージェント独自のコマンドが表示されます。確認なしでどこまで任せるかもエージェントごとに選べます。"
+
+msgid "Type a horizontal line's price in its toolbar, or any drawing's points under Coordinates, with a calendar for the date."
+msgstr "水平線の価格はツールバーで、どの描画のポイントも座標で入力できます。日付にはカレンダーがあります。"
+
+msgid "Type a number"
+msgstr "数字を入力"
+
+msgid "Type a position's prices"
+msgstr "ポジションの価格を入力"
+
+msgid "Type a ticker and press Enter to open exactly that one, at once. Delisted Binance pairs can be found too."
+msgstr "ティッカーを入力して Enter を押すと、その銘柄がすぐに開きます。上場廃止になった Binance のペアも見つかります。"
+
+msgid "Type anywhere"
+msgstr "どこでも入力"
+
+msgid "UO"
+msgstr ""
+
+msgid "US Markets"
+msgstr "米国市場"
+
+msgid "US and Indian stocks"
+msgstr "米国株とインド株"
+
+msgid "US index futures"
+msgstr "米国株価指数先物"
+
+msgid "US large caps"
+msgstr "米国大型株"
+
+msgid "US stocks"
+msgstr "米国株"
+
+msgid "USA"
+msgstr "米国"
+
+msgid "Ultimate Oscillator"
+msgstr "アルティメットオシレーター"
+
+msgid "Ultra"
+msgstr "ウルトラ"
+
+msgid "Uncomment lines"
+msgstr "行のコメントを解除"
+
+msgid "Undo"
+msgstr "元に戻す"
+
+msgid "Undo what the agent did"
+msgstr "エージェントの変更を元に戻す"
+
+msgid "Undo, redo and save buttons, files that can save themselves, and a question before a file or SonicView closes with unsaved changes."
+msgstr "元に戻す・やり直す・保存ボタン、自動で保存できるファイル、そして未保存の変更があるままファイルや SonicView を閉じる前の確認。"
+
+#, message
+msgid "Unexpected reply from the data service."
+msgstr "データサービスから予期しない応答がありました。"
+
+msgid "Ungroup"
+msgstr "グループ解除"
+
+msgid "Union Budget session"
+msgstr "連邦予算セッション"
+
+msgid "Unpin"
+msgstr "ピン留めを外す"
+
+msgid "Unrealized"
+msgstr "未実現"
+
+msgid "Until I stop it"
+msgstr "止めるまで"
+
+msgid "Untitled"
+msgstr "無題"
+
+msgid "Up"
+msgstr "上"
+
+msgid "Up / down"
+msgstr "上 / 下"
+
+msgid "Up Trend"
+msgstr "上昇トレンド"
+
+msgid "Up volume"
+msgstr "上昇出来高"
+
+msgid "Up/Down"
+msgstr "上/下"
+
+msgid "Up/Down Volume"
+msgstr "上昇/下落出来高"
+
+msgid "Up/down colours"
+msgstr "上昇・下落の配色"
+
+msgid "UpDown Length"
+msgstr "UpDown 期間"
+
+msgid "Upcoming"
+msgstr "今後の予定"
+
+msgid "Update Antigravity to see your usage here."
+msgstr "ここで使用量を見るには Antigravity を更新してください。"
+
+msgid "Update available"
+msgstr "更新があります"
+
+msgid "Update checks while it's open"
+msgstr "起動中も更新を確認"
+
+msgid "Update failed"
+msgstr "更新に失敗しました"
+
+msgid "Update installed"
+msgstr "更新をインストールしました"
+
+msgid "Update on chart"
+msgstr "チャート上で更新"
+
+msgid "Update to {0}"
+msgstr "{0}に更新"
+
+#, message
+msgid "Updated {file} on the chart."
+msgstr "チャート上の{file}を更新しました。"
+
+msgid "Updates"
+msgstr "更新"
+
+msgid "Updates that don't get stuck"
+msgstr "止まらないアップデート"
+
+msgid "Upper"
+msgstr "上限"
+
+msgid "Upper Band"
+msgstr "上限バンド"
+
+msgid "Upper Band #1"
+msgstr "上限バンド 1"
+
+msgid "Upper Band #2"
+msgstr "上限バンド 2"
+
+msgid "Upper Band #3"
+msgstr "上限バンド 3"
+
+msgid "Upper color"
+msgstr "上側の色"
+
+msgid "Upper deviation"
+msgstr "上側の偏差"
+
+msgid "Upper length"
+msgstr "上側の期間"
+
+msgid "Upper multiplier"
+msgstr "上側の倍率"
+
+msgid "Upper offset"
+msgstr "上側のオフセット"
+
+#, message
+msgid "Upstox doesn't list {0}."
+msgstr "Upstoxに{0}はありません。"
+
+#, message
+msgid "Upstox has no {0} bars"
+msgstr "Upstoxに{0}足はありません"
+
+msgid "Upstox refused the token. It lasts until the next morning: paste a new one."
+msgstr "Upstox がトークンを拒否しました。有効期限は翌朝までです。新しいトークンを貼り付けてください。"
+
+#, message
+msgid "Upstox: couldn't read the instrument list."
+msgstr "Upstox: 銘柄一覧を読み込めませんでした。"
+
+#, message
+msgid "Upstox: no quote for this symbol."
+msgstr "Upstox: この銘柄の気配がありません。"
+
+msgid "Uptrend Highlighter"
+msgstr "上昇トレンドの強調"
+
+msgid "Use Exponential MA"
+msgstr "指数MAを使う"
+
+msgid "Use Google's Antigravity CLI beside Claude and Codex. It runs your own agy with your own sign-in, sees the chart and uses the same tools."
+msgstr "Claude や Codex と並べて Google の Antigravity CLI を使えます。あなた自身のサインインで自分の agy を動かし、チャートを見て同じツールを使います。"
+
+msgid "Use an OTP instead"
+msgstr "代わりにワンタイムコードを使う"
+
+msgid "Use an address like socks5://127.0.0.1:7890 or http://127.0.0.1:7890"
+msgstr "socks5://127.0.0.1:7890 や http://127.0.0.1:7890 のようなアドレスを入力してください"
+
+msgid "Use daily-based values"
+msgstr "日足の値を使用"
+
+msgid "Use the Strategy Lab"
+msgstr "ストラテジーラボを使う"
+
+msgid "Use the default folder"
+msgstr "既定のフォルダーを使う"
+
+msgid "Use the gateway"
+msgstr "ゲートウェイを使う"
+
+msgid "Use the indices"
+msgstr "指数を使う"
+
+msgid "Use the screener"
+msgstr "スクリーナーを使う"
+
+msgid "Use the system's title bar"
+msgstr "システムのタイトルバーを使う"
+
+msgid "Use this style for new drawings of this kind"
+msgstr "この種類の新しい描画にこのスタイルを使う"
+
+msgid "Used the Strategy Lab"
+msgstr "ストラテジーラボを使いました"
+
+msgid "Used the indices"
+msgstr "指数を使いました"
+
+msgid "Used the screener"
+msgstr "スクリーナーを使いました"
+
+msgid "Using your computer's proxy: {u}"
+msgstr "コンピューターのプロキシを使用中: {u}"
+
+#, message
+msgid "Using {0}."
+msgstr "{0}を使用中。"
+
+msgid "Usually moves markets a lot"
+msgstr "市場への影響: 大"
+
+msgid "Usually moves markets little"
+msgstr "市場への影響: 小"
+
+msgid "Usually moves markets some"
+msgstr "市場への影響: 中"
+
+msgid "Usually the busiest hours of the day"
+msgstr "通常、1日で最も活発な時間帯"
+
+msgid "VI +"
+msgstr ""
+
+msgid "VI -"
+msgstr ""
+
+msgid "VWAP"
+msgstr ""
+
+msgid "VWAP Settings"
+msgstr "VWAP 設定"
+
+msgid "VWMA"
+msgstr ""
+
+msgid "Valuation"
+msgstr "バリュエーション"
+
+msgid "Value"
+msgstr "値"
+
+msgid "Value area down"
+msgstr "バリューエリア下落"
+
+msgid "Value area up"
+msgstr "バリューエリア上昇"
+
+msgid "Value area volume %"
+msgstr "バリューエリア出来高 %"
+
+msgid "Values"
+msgstr "値"
+
+msgid "Vancouver"
+msgstr "バンクーバー"
+
+msgid "Vert grid lines"
+msgstr "縦グリッド線"
+
+msgid "Vertical line"
+msgstr "垂直線"
+
+msgid "Vertical toolbar"
+msgstr "垂直ツールバー"
+
+msgid "Victoria Day"
+msgstr "ビクトリア・デー"
+
+msgid "Vienna"
+msgstr "ウィーン"
+
+msgid "Vilnius"
+msgstr "ビリニュス"
+
+msgid "Visibility"
+msgstr "表示"
+
+msgid "Visible Average Price"
+msgstr "可視平均価格"
+
+msgid "Visible as {0}"
+msgstr "{0} として表示中"
+
+msgid "Visual order and visibility on intervals"
+msgstr "表示順と時間足ごとの表示"
+
+msgid "Vol {0}"
+msgstr "出来高 {0}"
+
+msgid "Volatility"
+msgstr "ボラティリティ"
+
+msgid "Volatility Stop"
+msgstr "ボラティリティストップ"
+
+msgid "Volume"
+msgstr "出来高"
+
+msgid "Volume MA"
+msgstr "出来高MA"
+
+msgid "Volume Osc"
+msgstr "出来高OSC"
+
+msgid "Volume Oscillator"
+msgstr "出来高オシレーター"
+
+msgid "Volume Profile Visible Range"
+msgstr "表示範囲の出来高プロファイル"
+
+msgid "Volume Weighted Moving Average"
+msgstr "出来高加重移動平均"
+
+msgid "Volume delta and ratings"
+msgstr "出来高デルタとレーティング"
+
+msgid "Volume leaders"
+msgstr "出来高上位"
+
+msgid "Vortex Indicator"
+msgstr "ボルテックス指標"
+
+msgid "WMA"
+msgstr ""
+
+msgid "WMA Length"
+msgstr "WMA 期間"
+
+msgid "Waiting at this price"
+msgstr "この価格で待機中"
+
+msgid "Waiting for Windows"
+msgstr "Windowsを待っています"
+
+msgid "Waiting for the other device"
+msgstr "もう一方のデバイスを待っています"
+
+msgid "Waiting for you to sign in"
+msgstr "サインインを待っています"
+
+msgid "Waiting for your answer"
+msgstr "回答を待っています"
+
+msgid "Waiting for {name}"
+msgstr "{name} を待っています"
+
+msgid "Waiting for {name} to accept"
+msgstr "{name} の受け入れを待っています"
+
+msgid "Waiting for {peer}"
+msgstr "{peer} を待っています"
+
+msgid "Waiting to buy"
+msgstr "買い待ち"
+
+msgid "Waiting to buy. Click a row here to buy at that price."
+msgstr "買い待ち。ここの行をクリックするとその価格で買います。"
+
+msgid "Waiting to sell"
+msgstr "売り待ち"
+
+msgid "Waiting to sell. Click a row here to sell at that price."
+msgstr "売り待ち。ここの行をクリックするとその価格で売ります。"
+
+msgid "Walk the watchlist, the screener and every menu with ↑ ↓, open a symbol with Enter, and take one off the watchlist with Delete."
+msgstr "ウォッチリスト、スクリーナー、すべてのメニューを ↑ ↓ で移動し、Enter で銘柄を開き、Delete でウォッチリストから外せます。"
+
+msgid "Walk-forward"
+msgstr "ウォークフォワード"
+
+msgid "Warning"
+msgstr "注意"
+
+msgid "Warsaw"
+msgstr "ワルシャワ"
+
+msgid "Washington's Birthday"
+msgstr "ワシントン誕生日"
+
+msgid "Watch"
+msgstr "監視対象"
+
+msgid "Watch the agent work"
+msgstr "エージェントの作業を見る"
+
+msgid "Watches the first {MAX_LIST} symbols."
+msgstr "最初の {MAX_LIST} 銘柄を監視します。"
+
+msgid "Watchlist"
+msgstr "ウォッチリスト"
+
+#, message
+msgid "Watchlist: {0}"
+msgstr "ウォッチリスト: {0}"
+
+msgid "Watchlists"
+msgstr "ウォッチリスト"
+
+msgid "Watchlists from a file"
+msgstr "ファイルからウォッチリスト"
+
+msgid "Weakening"
+msgstr "減速"
+
+msgid "Webhook"
+msgstr "Webhook"
+
+msgid "Webhook URL"
+msgstr "Webhook URL"
+
+msgid "Wed"
+msgstr "水"
+
+msgid "Wednesday"
+msgstr "水曜日"
+
+msgid "Week"
+msgstr "週"
+
+msgid "Weekly"
+msgstr "週次"
+
+msgid "Weekly (Opus)"
+msgstr "週 (Opus)"
+
+msgid "Weekly (Sonnet)"
+msgstr "週 (Sonnet)"
+
+msgid "Weekly limit"
+msgstr "週間の上限"
+
+msgid "Weeks"
+msgstr "週"
+
+msgid "Weight"
+msgstr "ウェイト"
+
+msgid "Weighted equally for now: a member has no share count."
+msgstr "株式数のない構成銘柄があるため、当面は均等ウェイトです。"
+
+msgid "Weighting"
+msgstr "加重方法"
+
+msgid "What do you trade?"
+msgstr "何を取引しますか?"
+
+msgid "What fired opens its chart"
+msgstr "発動したアラートからチャートへ"
+
+msgid "What was here is saved in the backups folder."
+msgstr "以前の内容はバックアップフォルダーに保存されています。"
+
+msgid "What's new"
+msgstr "新機能"
+
+msgid "When SonicView is closed"
+msgstr "SonicView終了時"
+
+msgid "When a webhook, Telegram message or email doesn't go through, the alert's row says why until it works again."
+msgstr "Webhook、Telegram メッセージ、メールが届かないと、アラートの行に理由が表示されます。再び届くまで表示されます。"
+
+msgid "When it's"
+msgstr "条件"
+
+msgid "When the price is"
+msgstr "価格が次のとき"
+
+msgid "When you save a drawing template, tick Keep text and applying it puts the text back too."
+msgstr "描画テンプレートを保存するときに「テキストを保持」をオンにすると、適用時にテキストも戻ります。"
+
+msgid "While the agent works, Up takes your queued message back to edit. Ctrl Enter sends it at once."
+msgstr "エージェントの作業中、↑ キーで待機中のメッセージを戻して編集できます。Ctrl Enter ですぐに送信します。"
+
+msgid "Whit Monday"
+msgstr "聖霊降臨祭の月曜日"
+
+msgid "Whole word"
+msgstr "単語単位"
+
+msgid "Why an alert didn't arrive"
+msgstr "アラートが届かなかった理由"
+
+msgid "Wick"
+msgstr "ヒゲ"
+
+msgid "Wicks stop at the edge of the candle's body instead of running through it."
+msgstr "ヒゲが実体を貫かず、実体の端で止まるようになりました。"
+
+msgid "Width %"
+msgstr "幅 %"
+
+msgid "Williams %R"
+msgstr "ウィリアムズ %R"
+
+msgid "Williams Alligator"
+msgstr "ウィリアムズ・アリゲーター"
+
+msgid "Williams Fractals"
+msgstr "ウィリアムズ・フラクタル"
+
+msgid "Win %"
+msgstr "勝率 %"
+
+msgid "Window"
+msgstr "期間"
+
+msgid "Windows didn't allow it. Try again"
+msgstr "Windowsが許可しませんでした。再試行"
+
+#, message
+msgid "Windows refused the rule."
+msgstr "Windowsがルールを拒否しました。"
+
+msgid "Winning trades"
+msgstr "勝ちトレード"
+
+msgid "With an OANDA key, every instrument your account trades is in search. IBKR finds stocks outside the US too, and Settings → Data providers says when a key doesn't work."
+msgstr "OANDA のキーがあれば、口座で取引できる全銘柄が検索に出ます。IBKR では米国外の株も見つかり、設定 → データプロバイダーでキーが使えないときに知らせます。"
+
+msgid "With new charts set to copy, a bigger layout copies the active chart instead of bringing back old empty cells."
+msgstr "新しいチャートをコピーにしている場合、レイアウトを広げると古い空のセルではなくアクティブなチャートがコピーされます。"
+
+msgid "Women and Children's Day"
+msgstr "女性と子供の日"
+
+msgid "Woodie"
+msgstr "ウッディー"
+
+msgid "Woodies CCI"
+msgstr "ウッディーズCCI"
+
+msgid "Working"
+msgstr "作業中"
+
+msgid "Workspace 1"
+msgstr "ワークスペース 1"
+
+msgid "Workspace 2"
+msgstr "ワークスペース 2"
+
+msgid "Workspace 3"
+msgstr "ワークスペース 3"
+
+msgid "Workspace 4"
+msgstr "ワークスペース 4"
+
+msgid "Workspace 5"
+msgstr "ワークスペース 5"
+
+msgid "Workspace 6"
+msgstr "ワークスペース 6"
+
+msgid "Workspace 7"
+msgstr "ワークスペース 7"
+
+msgid "Workspace 8"
+msgstr "ワークスペース 8"
+
+msgid "Workspace 9"
+msgstr "ワークスペース 9"
+
+msgid "Workspaces"
+msgstr "ワークスペース"
+
+msgid "Workspaces work like a browser's tabs: each has its own layout, with its own drawings. A new one starts blank, and autosave can be turned off in the layout menu."
+msgstr "ワークスペースはブラウザのタブのように使えます。それぞれに専用のレイアウトと描画があり、新しいワークスペースは空の状態から始まります。自動保存はレイアウトメニューでオフにできます。"
+
+msgid "Write your indicator here"
+msgstr "ここにインジケーターを書いてください"
+
+msgid "Write your library here"
+msgstr "ここにライブラリを書いてください"
+
+msgid "Write your strategy here"
+msgstr "ここにストラテジーを書いてください"
+
+#, message
+msgid "Write {0}"
+msgstr "{0} を書き込む"
+
+#, message
+msgid "Wrote {0}"
+msgstr "{0}を書き込みました"
+
+msgid "XABCD pattern"
+msgstr "XABCDパターン"
+
+msgid "Xetra"
+msgstr ""
+
+msgid "YTD"
+msgstr "年初来"
+
+#, message
+msgid "Yahoo answered with an error ({c})."
+msgstr "Yahooがエラーを返しました ({c})。"
+
+#, message
+msgid "Yahoo answered with an error ({status})."
+msgstr "Yahooがエラーを返しました ({status})。"
+
+#, message
+msgid "Yahoo didn't send a list this time. Try again later."
+msgstr "今回はYahooから一覧が届きませんでした。後でお試しください。"
+
+#, message
+msgid "Yahoo didn't send prices this time. Try again in a minute."
+msgstr "今回はYahooから価格が届きませんでした。1分後にお試しください。"
+
+#, message
+msgid "Yahoo didn't send prices this time. Try again later."
+msgstr "今回はYahooから価格が届きませんでした。後でお試しください。"
+
+#, message
+msgid "Yahoo didn't start a session."
+msgstr "Yahooのセッションを開始できませんでした。"
+
+#, message
+msgid "Yahoo has no daily history for this BSE listing. NSE:{0} has it."
+msgstr "このBSE銘柄の日足履歴はYahooにありません。NSE:{0}にはあります。"
+
+#, message
+msgid "Yahoo has no data for this symbol"
+msgstr "この銘柄のデータはYahooにありません"
+
+#, message
+msgid "Yahoo has no {0} bars"
+msgstr "Yahooに{0}足はありません"
+
+#, message
+msgid "Yahoo is limiting requests; try again in a minute."
+msgstr "Yahooがリクエストを制限しています。1分後にお試しください。"
+
+#, message
+msgid "Yahoo is too slow to answer right now."
+msgstr "現在Yahooの応答が遅すぎます。"
+
+#, message
+msgid "Yahoo isn't answering right now (error {c})."
+msgstr "現在Yahooが応答していません (エラー {c})。"
+
+msgid "Yahoo no longer has {0} ({what} renamed or delisted?). They count at their last price. Replace them with Edit."
+msgstr "Yahooに{0}がなくなりました({what} 名称変更または上場廃止?)。最後の価格で計算しています。編集から置き換えてください。"
+
+#, message
+msgid "Yahoo sent {g} bars instead of {iv}."
+msgstr "Yahooが{iv}の代わりに{g}足を送りました。"
+
+#, message
+msgid "Yahoo's prices skip {name} on {0}: it isn't on this chart."
+msgstr "Yahooの価格には{0}の{name}がなく、このチャートにも表示されません。"
+
+msgid "Yangon"
+msgstr "ヤンゴン"
+
+msgid "Year"
+msgstr "年"
+
+msgid "Yearly"
+msgstr "年次"
+
+msgid "Yes, reset"
+msgstr "リセットする"
+
+msgid "Your Fib levels and drawing templates"
+msgstr "Fib の水準と描画テンプレート"
+
+msgid "Your address"
+msgstr "自分のアドレス"
+
+msgid "Your agent will follow what's written in {0}. Import it only from someone you trust."
+msgstr "エージェントは{0}に書かれた内容に従います。信頼できる人からのものだけをインポートしてください。"
+
+msgid "Your broker's symbols in search"
+msgstr "ブローカーの銘柄を検索に"
+
+msgid "Your changes will be lost if you don't save them."
+msgstr "保存しないと変更は失われます。"
+
+msgid "Your chat id (e.g. from @userinfobot)"
+msgstr "チャットID (例: @userinfobot で取得)"
+
+msgid "Your computer's proxy ({u}) isn't answering: connecting directly"
+msgstr "コンピューターのプロキシ ({u}) が応答しません: 直接接続します"
+
+msgid "Your computer's proxy isn't answering"
+msgstr "コンピューターのプロキシが応答しません"
+
+msgid "Your conversations with your agents show up here."
+msgstr "エージェントとの会話がここに表示されます。"
+
+msgid "Your go-to chart style. It applies to all charts across the app"
+msgstr "いつものチャートスタイル。アプリ内のすべてのチャートに適用されます"
+
+msgid "Your own shortcuts"
+msgstr "自分のショートカット"
+
+msgid "Your proxy isn't answering"
+msgstr "プロキシが応答しません"
+
+msgid "Your watchlists, layouts, drawings, alerts and scripts stay."
+msgstr "ウォッチリスト、レイアウト、描画、アラート、スクリプトは残ります。"
+
+msgid "Your work is kept"
+msgstr "作業が失われません"
+
+msgid "Zero"
+msgstr "ゼロ"
+
+msgid "Zero Line"
+msgstr "ゼロライン"
+
+msgid "Zig Zag"
+msgstr "ジグザグ"
+
+msgid "Zoom in"
+msgstr "拡大"
+
+msgid "Zoom in (drag a range)"
+msgstr "拡大 (範囲をドラッグ)"
+
+msgid "Zoom on the scales"
+msgstr "軸でズーム"
+
+msgid "Zurich"
+msgstr "チューリッヒ"
+
+msgid "[Ln {l}]"
+msgstr "[{l}行]"
+
+msgid "a drawing"
+msgstr "描画"
+
+msgid "above"
+msgstr "上"
+
+msgid "auto"
+msgstr "自動"
+
+msgid "bars"
+msgstr "本"
+
+msgid "below"
+msgstr "下"
+
+msgid "buy"
+msgstr "買い"
+
+msgid "by"
+msgstr "刻み"
+
+msgid "chart layout"
+msgstr "チャート配置"
+
+#, message
+msgid "chart type to {0}"
+msgstr "チャートタイプを{0}に"
+
+msgid "chart view"
+msgstr "チャート表示"
+
+msgid "close"
+msgstr "終値"
+
+msgid "crossed above"
+msgstr "上抜け"
+
+msgid "crossed below"
+msgstr "下抜け"
+
+msgid "crossed down {0}"
+msgstr "{0} を下抜け"
+
+msgid "crossed up {0}"
+msgstr "{0} を上抜け"
+
+msgid "crossed {0}"
+msgstr "{0} をクロス"
+
+msgid "e.g. Nifty Auto"
+msgstr "例: Nifty Auto"
+
+msgid "e.g. Swing setup"
+msgstr "例: スイング設定"
+
+msgid "exchange"
+msgstr "取引所"
+
+msgid "from"
+msgstr "開始"
+
+msgid "high"
+msgstr "高値"
+
+msgid "hl2"
+msgstr ""
+
+msgid "hlc3"
+msgstr ""
+
+msgid "hlcc4"
+msgstr ""
+
+msgid "https://…"
+msgstr ""
+
+msgid "in a minute"
+msgstr "1 分以内"
+
+msgid "in use"
+msgstr "使用中"
+
+msgid "in {0}"
+msgstr "{0}後"
+
+msgid "in {0} h {1} min"
+msgstr "{0} 時間 {1} 分後"
+
+msgid "in {0} weeks"
+msgstr "{0}週間後"
+
+msgid "in {m} min"
+msgstr "{m} 分後"
+
+msgid "in {n} days"
+msgstr "{n}日後"
+
+msgid "interval"
+msgstr "時間足"
+
+msgid "is above {0}"
+msgstr "{0} を上回っています"
+
+msgid "is below {0}"
+msgstr "{0} を下回っています"
+
+msgid "list"
+msgstr "リスト"
+
+msgid "log"
+msgstr "対数"
+
+msgid "low"
+msgstr "安値"
+
+msgid "macOS asks once. If SonicView isn't allowed, turn it on here, then try again."
+msgstr "macOSは一度だけ確認します。SonicViewが許可されていない場合は、ここでオンにして再度お試しください。"
+
+msgid "now"
+msgstr "現在"
+
+msgid "ohlc4"
+msgstr ""
+
+msgid "open"
+msgstr "始値"
+
+msgid "orders"
+msgstr "注文"
+
+msgid "sell"
+msgstr "売り"
+
+msgid "the line"
+msgstr "ライン"
+
+msgid "the price"
+msgstr "価格"
+
+msgid "ticks"
+msgstr "ティック"
+
+msgid "to"
+msgstr "終了"
+
+msgid "today"
+msgstr "本日"
+
+#, message
+msgid "view to {0}"
+msgstr "表示を{0}に"
+
+msgid "vs 200 SMA"
+msgstr "対 200 SMA"
+
+msgid "vs 50 SMA"
+msgstr "対 50 SMA"
+
+msgid "vs SMA 200 %"
+msgstr "対 SMA 200 %"
+
+msgid "vs SMA 50 %"
+msgstr "対 SMA 50 %"
+
+msgid "your other device"
+msgstr "もう一方のデバイス"
+
+msgid "{0}\nNo new price for {1}"
+msgstr "{0}\n{1}間、新しい価格がありません"
+
+msgid "{0}\n{1}% of the map\n{2}: {3}"
+msgstr "{0}\nマップの{1}%\n{2}: {3}"
+
+msgid "{0}  Add a watchlist"
+msgstr "{0}  ウォッチリストを追加"
+
+msgid "{0}  Back"
+msgstr "{0}  戻る"
+
+msgid "{0}  Not on the chart"
+msgstr "{0}  チャート外"
+
+msgid "{0}  On the chart"
+msgstr "{0}  チャート上"
+
+msgid "{0}  Saving replaces the template with this name."
+msgstr "{0}  保存すると同名のテンプレートを置き換えます。"
+
+msgid "{0}  Search symbols to add"
+msgstr "{0}  追加する銘柄を検索"
+
+msgid "{0}  insert"
+msgstr "{0}  挿入"
+
+msgid "{0} ({1})\n{bars} bars, {time}"
+msgstr "{0} ({1})\n{bars}本、{time}"
+
+msgid "{0} MB of prices on this computer"
+msgstr "このコンピューターに{0} MBの価格"
+
+msgid "{0} added"
+msgstr "{0}を追加しました"
+
+#, message
+msgid "{0} bars aren't available for this symbol."
+msgstr "この銘柄では{0}足を利用できません。"
+
+#, message
+msgid "{0} bars aren't available for {1}."
+msgstr "{1}では{0}足を利用できません。"
+
+#, message
+msgid "{0} comparison"
+msgstr "{0}との比較"
+
+msgid "{0} contracts"
+msgstr "{0}枚"
+
+msgid "{0} copy"
+msgstr "{0} コピー"
+
+msgid "{0} days"
+msgstr "{0}日"
+
+msgid "{0} dividend"
+msgstr "{0} 配当"
+
+msgid "{0} earnings"
+msgstr "{0} 決算"
+
+msgid "{0} h {1} min"
+msgstr "{0}時間{1}分"
+
+#, message
+msgid "{0} has no values to try."
+msgstr "{0}に試す値がありません。"
+
+msgid "{0} is ready"
+msgstr "{0}の準備ができました"
+
+msgid "{0} isn't added"
+msgstr "{0}は追加されていません"
+
+msgid "{0} isn't installed"
+msgstr "{0}はインストールされていません"
+
+msgid "{0} left"
+msgstr "残り{0}"
+
+msgid "{0} min"
+msgstr "{0}分"
+
+msgid "{0} more"
+msgstr "他 {0} 件"
+
+msgid "{0} more trades"
+msgstr "他 {0} 件のトレード"
+
+msgid "{0} per contract"
+msgstr "1枚あたり {0}"
+
+msgid "{0} per order"
+msgstr "注文あたり {0}"
+
+#, message
+msgid "{0} runs in {took}."
+msgstr "{took}で{0}回実行。"
+
+msgid "{0} starts at {1}"
+msgstr "{0}は{1}から"
+
+msgid "{0} steps"
+msgstr "{0}ステップ"
+
+msgid "{0} symbols"
+msgstr "{0}銘柄"
+
+#, message
+msgid "{0} symbols in {took}."
+msgstr "{took}で{0}銘柄。"
+
+#, message
+msgid "{0} symbols in {took}; {1} couldn't run."
+msgstr "{took}で{0}銘柄、{1}銘柄は実行できませんでした。"
+
+#, message
+msgid "{0} windows in {took}."
+msgstr "{took}で{0}期間。"
+
+#, message
+msgid "{0} {1} {2} at {3}"
+msgstr "{0} {1} {2} @ {3}"
+
+#, message
+msgid "{0} {p}. Paste it into a folder with Ctrl+V."
+msgstr "{0} {p}。Ctrl+Vでフォルダーに貼り付けます。"
+
+msgid "{0} · {1} symbols"
+msgstr "{0} · {1}銘柄"
+
+msgid "{0} — properties"
+msgstr "{0} — プロパティ"
+
+msgid "{0}% of equity"
+msgstr "資産の{0}%"
+
+msgid "{0}% opacity"
+msgstr "不透明度 {0}%"
+
+#, message
+msgid "{0}, base {1}."
+msgstr "{0}、基準値 {1}。"
+
+msgid "{0}-day limit"
+msgstr "{0}日間の上限"
+
+msgid "{0}-hour limit"
+msgstr "{0}時間の上限"
+
+msgid "{0}: Yahoo no longer has this symbol; it may have been renamed or delisted. It counts at its last price. Replace it with Edit."
+msgstr "{0}: Yahooにこの銘柄がなくなりました。名称変更または上場廃止の可能性があります。最後の価格で計算しています。編集から置き換えてください。"
+
+msgid "{0}d ago"
+msgstr "{0}日前"
+
+msgid "{0}h ago"
+msgstr "{0}時間前"
+
+msgid "{0}m ago"
+msgstr "{0}分前"
+
+msgid "{0}px"
+msgstr ""
+
+msgid "{0}{plus} mo"
+msgstr "{0}{plus}か月"
+
+#, message
+msgid "{GONE}. It may have been renamed or delisted."
+msgstr "{GONE}。名称変更または上場廃止の可能性があります。"
+
+#, message
+msgid "{account}: Bought {qty} {sym} at {price}"
+msgstr "{account}: {sym}を{qty}、{price}で買いました"
+
+#, message
+msgid "{account}: Sold {qty} {sym} at {price}"
+msgstr "{account}: {sym}を{qty}、{price}で売りました"
+
+msgid "{a} and {b} overlap"
+msgstr "{a}と{b}が重なっています"
+
+msgid "{bars} bars, {time}"
+msgstr "{bars}本、{time}"
+
+msgid "{combos} combinations: too many for every combination. Use Random or Bayesian."
+msgstr "{combos}通りは多すぎて総当たりできません。ランダムまたはベイズを使ってください。"
+
+msgid "{count} others"
+msgstr "その他{count}件"
+
+#, message
+msgid "{ctrl} K {ctrl} {name} isn't a shortcut."
+msgstr "{ctrl} K {ctrl} {name} はショートカットではありません。"
+
+msgid "{ctrl} K: {ctrl} C comments, {ctrl} U uncomments"
+msgstr "{ctrl} K: {ctrl} C でコメント化、{ctrl} U で解除"
+
+#, message
+msgid "{dir} already has a {0}."
+msgstr "{dir}にはすでに{0}があります。"
+
+#, message
+msgid "{dir} isn't empty: move or delete what's in it first."
+msgstr "{dir}は空ではありません。先に中身を移動または削除してください。"
+
+#, message
+msgid "{done} of {0} done…"
+msgstr "{0}件中{done}件完了…"
+
+msgid "{d} d {h} h"
+msgstr "{d}日{h}時間"
+
+#, message
+msgid "{fe} no longer trades {fd}"
+msgstr "{fe}は{fd}の取引を終了しました"
+
+#, message
+msgid "{file} is a library."
+msgstr "{file}はライブラリです。"
+
+#, message
+msgid "{file} isn't a script"
+msgstr "{file}はスクリプトではありません"
+
+#, message
+msgid "{file} isn't in the scripts folder"
+msgstr "{file}はスクリプトフォルダーにありません"
+
+#, message
+msgid "{file} was changed outside SonicView. Save again to replace it with yours."
+msgstr "{file} は SonicView の外で変更されました。自分の内容で置き換えるには、もう一度保存してください。"
+
+#, message
+msgid "{file} was imported, and Python has full access to this computer. Press Run again if you trust it."
+msgstr "{file}はインポートされたもので、Pythonはこのコンピューターに完全にアクセスできます。信頼できる場合はもう一度「実行」を押してください。"
+
+#, message
+msgid "{file} was imported. To run it, open it in the Editor and press Run."
+msgstr "{file}をインポートしました。実行するにはエディターで開いて「実行」を押してください。"
+
+msgid "{here} and above"
+msgstr "{here} 以上"
+
+msgid "{h} h {mm} min"
+msgstr "{h}時間{mm}分"
+
+msgid "{left} left"
+msgstr "残り{left}"
+
+msgid "{list} and {n} more"
+msgstr "{list} ほか {n} 件"
+
+msgid "{mm} min"
+msgstr "{mm}分"
+
+msgid "{m}-minute limit"
+msgstr "{m}分間の上限"
+
+msgid "{name} declined"
+msgstr "{name} が拒否しました"
+
+#, message
+msgid "{name} didn't trust this device."
+msgstr "{name} はこのデバイスを信頼しませんでした。"
+
+#, message
+msgid "{name} is damaged, or saved by a newer SonicView."
+msgstr "{name} は破損しているか、新しいバージョンの SonicView で保存されています。"
+
+#, message
+msgid "{name} is limiting requests. Trying again in {min} min."
+msgstr "{name}がリクエストを制限しています。{min}分後に再試行します。"
+
+#, message
+msgid "{name} isn't signed in. Run {cmd} in a terminal once to sign in, then try again."
+msgstr "{name}はサインインしていません。ターミナルで{cmd}を一度実行してサインインし、再度お試しください。"
+
+msgid "{name} refused the key. Check it and save again."
+msgstr "{name} がキーを拒否しました。確認して、もう一度保存してください。"
+
+#, message
+msgid "{name} stopped unexpectedly. Send your message again to pick up where it left off."
+msgstr "{name}が予期せず停止しました。もう一度メッセージを送ると続きから再開します。"
+
+#, message
+msgid "{name} stopped: {err}"
+msgstr "{name}が停止しました: {err}"
+
+#, message
+msgid "{name} wasn't added to the chart: it has an error."
+msgstr "{name} はエラーがあるため、チャートに追加されませんでした。"
+
+#, message
+msgid "{n} alerts fired while SonicView was closed"
+msgstr "SonicView終了中に{n}件のアラートが発動しました"
+
+msgid "{n} charts"
+msgstr "{n}チャート"
+
+msgid "{n} days"
+msgstr "{n}日"
+
+#, message
+msgid "{n} drawings"
+msgstr "描画{n}件"
+
+msgid "{n} exchanges"
+msgstr "{n} 取引所"
+
+msgid "{n} hours"
+msgstr "{n}時間"
+
+msgid "{n} minutes"
+msgstr "{n}分"
+
+msgid "{n} months"
+msgstr "{n}か月"
+
+msgid "{n} of {total}"
+msgstr "{n} / {total}"
+
+msgid "{n} seconds"
+msgstr "{n}秒"
+
+msgid "{n} symbols"
+msgstr "{n}銘柄"
+
+msgid "{n} times"
+msgstr "{n} 回"
+
+msgid "{n} weeks"
+msgstr "{n}週間"
+
+msgid "{n}{plus} yr"
+msgstr "{n}{plus}年"
+
+msgid "{n}{plus} yrs"
+msgstr "{n}{plus}年"
+
+msgid "{peer} stopped sending"
+msgstr "{peer} が送信を中止しました"
+
+msgid "{p} runs of {combos} combinations on the chart's {n} bars."
+msgstr "チャートの{n}本で、{combos}通りのうち{p}回実行。"
+
+msgid "{sign}{0} ({1})\n{bars} bars, {2} · {3}°"
+msgstr "{sign}{0} ({1})\n{bars}本、{2} · {3}°"
+
+msgid "{sign}{0} ({1}) {sign}{2}\n{nb} bars, {time}"
+msgstr "{sign}{0} ({1}) {sign}{2}\n{nb}本、{time}"
+
+msgid "{sign}{n} bp"
+msgstr "{sign}{n} bp"
+
+msgid "{state} · {0} · fired {1}×"
+msgstr "{state} · {0} · {1}回発動"
+
+#, message
+msgid "{study}: any alert() call"
+msgstr "{study}: 任意のalert()呼び出し"
+
+msgid "{text}\n{0}\nEarlier prices adjusted"
+msgstr "{text}\n{0}\n過去の価格は調整済み"
+
+msgid "{ticker} price {0} the line"
+msgstr "{ticker} 価格 {0} ライン"
+
+msgid "{ticker} price {0} {1}"
+msgstr "{ticker} 価格 {0} {1}"
+
+msgid "{ticker} {study}: any alert() call"
+msgstr "{ticker} {study}: 任意のalert()呼び出し"
+
+msgid "{ticker} {title} {0} the price"
+msgstr "{ticker} {title} {0} 価格"
+
+msgid "{tip}\nClick to put the best of these on the chart"
+msgstr "{tip}\nクリックで最良の値をチャートに適用"
+
+#, message
+msgid "{title} {0} the price"
+msgstr "{title} {0} 価格"
+
+msgid "{unsaved} files have unsaved changes. Save them to include them."
+msgstr "{unsaved}個のファイルに未保存の変更があります。含めるには保存してください。"
+
+msgid "{venue} no longer trades this pair. Its chart ends where trading stopped."
+msgstr "{venue}はこのペアの取引を終了しました。チャートは取引が止まった時点で終わります。"
+
+#, message
+msgid "{what} placed."
+msgstr "{what}を発注しました。"
+
+msgid "{what}, and Python has full access to this computer. Nothing will run until you press Run in the Editor."
+msgstr "{what}。Pythonはこのコンピューターに完全にアクセスできます。エディターで「実行」を押すまで何も実行されません。"
+
+msgid "{word} · made-up book (demo)"
+msgstr "{word} · 架空の板 (デモ)"
+
+msgid "{w} windows × {p} runs on the chart's {n} bars."
+msgstr "チャートの{n}本で、{w}期間 × {p}回。"
+
+msgid "{w}px"
+msgstr ""
+
+msgid "↑ to edit, {ctrl} Enter to send now"
+msgstr "↑ で編集、{ctrl} Enter ですぐ送信"

@@ -1,0 +1,9354 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: SonicView\n"
+"Language: \n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "\nSurprise {0}{1}%"
+msgstr ""
+
+msgid "\nVol {0}"
+msgstr ""
+
+msgid " What can I help you with?"
+msgstr ""
+
+msgid " · opens {0}"
+msgstr ""
+
+#, message
+msgid "\"{0}\" isn't an email address."
+msgstr ""
+
+msgid "% of equity"
+msgstr ""
+
+msgid "%-d %b %H:%M"
+msgstr ""
+
+msgid "%-d %b %Y"
+msgstr ""
+
+msgid "%B %Y"
+msgstr ""
+
+msgid "%D"
+msgstr ""
+
+msgid "%D Length"
+msgstr ""
+
+msgid "%D Smoothing"
+msgstr ""
+
+msgid "%K"
+msgstr ""
+
+msgid "%K Length"
+msgstr ""
+
+msgid "%K Smoothing"
+msgstr ""
+
+msgid "%R"
+msgstr ""
+
+msgid "%a"
+msgstr ""
+
+msgid "%a %-d %b %Y"
+msgstr ""
+
+msgid "%a %H:%M"
+msgstr ""
+
+msgid "%a %d %b '%y"
+msgstr ""
+
+msgid "%a %d %b '%y %H:%M"
+msgstr ""
+
+msgid "%a %d %b '%y %H:%M:%S"
+msgstr ""
+
+msgid "%b %-d"
+msgstr ""
+
+msgid "%b '%y"
+msgstr ""
+
+msgid "%d %b"
+msgstr ""
+
+msgid "%d %b %H:%M:%S"
+msgstr ""
+
+msgid "%d %b %Y"
+msgstr ""
+
+msgid "+DI"
+msgstr ""
+
+msgid "-DI"
+msgstr ""
+
+msgid "1 chart"
+msgstr ""
+
+msgid "1 day"
+msgstr ""
+
+msgid "1 file has unsaved changes. Save it to include them."
+msgstr ""
+
+msgid "1 hour"
+msgstr ""
+
+msgid "1 minute"
+msgstr ""
+
+msgid "1 month"
+msgstr ""
+
+msgid "1 more trade"
+msgstr ""
+
+msgid "1 second"
+msgstr ""
+
+msgid "1 symbol"
+msgstr ""
+
+msgid "1 week"
+msgstr ""
+
+msgid "1M return"
+msgstr ""
+
+msgid "1Y return"
+msgstr ""
+
+msgid "1× is cash only. Below half the margin in use, every position is closed"
+msgstr ""
+
+msgid "200 SMA"
+msgstr ""
+
+msgid "24-hour Volume"
+msgstr ""
+
+msgid "24h Volume"
+msgstr ""
+
+msgid "24h volume"
+msgstr ""
+
+msgid "3M return"
+msgstr ""
+
+msgid "5-hour limit"
+msgstr ""
+
+msgid "50 SMA"
+msgstr ""
+
+msgid "6M return"
+msgstr ""
+
+msgid "A Long or Short position shows its size box while it's selected or under the pointer, or all the time with Always show stats."
+msgstr ""
+
+msgid "A Python script runs in your own system's Python. Based on the code, it can read and change your files and go online, and that includes code an agent writes for you. Only run the ones you trust."
+msgstr ""
+
+msgid "A cross on any of the last this many bars"
+msgstr ""
+
+msgid "A debugger for Pine"
+msgstr ""
+
+msgid "A deeper equity chart"
+msgstr ""
+
+msgid "A drawing tool stays picked after each drawing. Esc puts it down."
+msgstr ""
+
+msgid "A fast, local-first market analysis terminal."
+msgstr ""
+
+msgid "A full check of the Pine engine and the other languages fixed many errors and added over 80 missing functions."
+msgstr ""
+
+msgid "A headline says what happened, with the price and today's change below. New alerts remember how you like to be told."
+msgstr ""
+
+msgid "A layout for each workspace"
+msgstr ""
+
+msgid "A live order book in three tabs: Book, Delta and DOM. Turn on Trade to click a price and place a paper order."
+msgstr ""
+
+msgid "A margin call comes as soon as equity falls below the full margin. It sells four times the shortfall, at the bar's price then. A reversal opens at full size even when a little short of margin, and is trimmed by a margin call."
+msgstr ""
+
+msgid "A margin call comes when equity falls below half the margin in use. It sells just enough to cover the full margin again, at the price where equity crossed that line. A reversal a little short of margin opens smaller."
+msgstr ""
+
+#, message
+msgid "A market order has no price to move."
+msgstr ""
+
+msgid "A new agent panel"
+msgstr ""
+
+msgid "A sharper, calmer look"
+msgstr ""
+
+msgid "A small helper keeps checking your alerts and notifies you. It stops when you open SonicView again, or when no alert is left."
+msgstr ""
+
+msgid "A smaller grid keeps its charts"
+msgstr ""
+
+msgid "A special session"
+msgstr ""
+
+msgid "A steadier install line"
+msgstr ""
+
+msgid "A table of each month's change by year, and a box showing where an average month would end."
+msgstr ""
+
+msgid "A top bar that fits"
+msgstr ""
+
+#, message
+msgid "A trailing stop follows the price; it can't be moved."
+msgstr ""
+
+msgid "A valuation or quality measure across, the change over the period up the side"
+msgstr ""
+
+msgid "A value"
+msgstr ""
+
+msgid "AB=CD {0}"
+msgstr ""
+
+msgid "ABCD pattern"
+msgstr ""
+
+msgid "ACCOUNTS"
+msgstr ""
+
+msgid "ADJ"
+msgstr ""
+
+msgid "ADR"
+msgstr ""
+
+msgid "ADX"
+msgstr ""
+
+msgid "ADX Smoothing"
+msgstr ""
+
+msgid "AO"
+msgstr ""
+
+msgid "API keys and passwords aren't included."
+msgstr ""
+
+msgid "API price equivalent"
+msgstr ""
+
+msgid "API token"
+msgstr ""
+
+msgid "ASX"
+msgstr ""
+
+msgid "ATR"
+msgstr ""
+
+msgid "ATR %"
+msgstr ""
+
+msgid "ATR Coefficient"
+msgstr ""
+
+msgid "ATR Length"
+msgstr ""
+
+msgid "ATR Multiplier"
+msgstr ""
+
+msgid "ATR length"
+msgstr ""
+
+msgid "AVG"
+msgstr ""
+
+msgid "About"
+msgstr ""
+
+msgid "About 150 more coins and tokenized stocks show their logo instead of a letter."
+msgstr ""
+
+msgid "About {0}"
+msgstr ""
+
+msgid "Above"
+msgstr ""
+
+msgid "Absolute"
+msgstr ""
+
+msgid "Accept and restart"
+msgstr ""
+
+msgid "Accept edits"
+msgstr ""
+
+msgid "Access token"
+msgstr ""
+
+msgid "Account"
+msgstr ""
+
+msgid "Account ID"
+msgstr ""
+
+msgid "Account settings"
+msgstr ""
+
+msgid "Account size"
+msgstr ""
+
+msgid "Account size required"
+msgstr ""
+
+msgid "Accounts"
+msgstr ""
+
+msgid "Accumulation/Distribution"
+msgstr ""
+
+msgid "Across"
+msgstr ""
+
+msgid "Active"
+msgstr ""
+
+msgid "Add a strategy to the chart first. A strategy is a script that starts with strategy(…)."
+msgstr ""
+
+msgid "Add agent"
+msgstr ""
+
+msgid "Add alert at {0}"
+msgstr ""
+
+msgid "Add alert on {ticker} at {0}"
+msgstr ""
+
+msgid "Add filter"
+msgstr ""
+
+msgid "Add indicator"
+msgstr ""
+
+msgid "Add level"
+msgstr ""
+
+msgid "Add section"
+msgstr ""
+
+msgid "Add symbol"
+msgstr ""
+
+msgid "Add this library"
+msgstr ""
+
+msgid "Add to a watchlist section"
+msgstr ""
+
+msgid "Add to chart"
+msgstr ""
+
+msgid "Add to favorites"
+msgstr ""
+
+msgid "Add to watchlist"
+msgstr ""
+
+msgid "Add to watchlist (Shift+Enter)"
+msgstr ""
+
+msgid "Add your own libraries by version. jdehorty's KernelFunctions and MLExtensions come built in, so scripts like Lorentzian Classification run."
+msgstr ""
+
+#, message
+msgid "Add {0}"
+msgstr ""
+
+#, message
+msgid "Add {0} to the chart"
+msgstr ""
+
+msgid "Added 1 symbol"
+msgstr ""
+
+#, message
+msgid "Added {0}"
+msgstr ""
+
+#, message
+msgid "Added {0} to the chart"
+msgstr ""
+
+#, message
+msgid "Added {file} to the chart."
+msgstr ""
+
+msgid "Added {n} symbols"
+msgstr ""
+
+msgid "Adding {done} of {all}"
+msgstr ""
+
+msgid "Address, like 192.168.1.20"
+msgstr ""
+
+msgid "Adelaide"
+msgstr ""
+
+msgid "Adjust prices for dividends"
+msgstr ""
+
+msgid "After drawing"
+msgstr ""
+
+msgid "After hours"
+msgstr ""
+
+msgid "After trade {0}"
+msgstr ""
+
+msgid "Against market, stop and trailing fills; limits fill at their price"
+msgstr ""
+
+msgid "Against {0}"
+msgstr ""
+
+msgid "Agent"
+msgstr ""
+
+msgid "Agent animations"
+msgstr ""
+
+msgid "Agent panel"
+msgstr ""
+
+msgid "Agents"
+msgstr ""
+
+msgid "Agents are easier to find"
+msgstr ""
+
+msgid "Agents can do more"
+msgstr ""
+
+msgid "Alarm"
+msgstr ""
+
+msgid "Alert"
+msgstr ""
+
+#, message
+msgid "Alert fired at {when}: {name}. {body}"
+msgstr ""
+
+msgid "Alert lines"
+msgstr ""
+
+msgid "Alert or line from the price scale"
+msgstr ""
+
+msgid "Alert sounds of their own"
+msgstr ""
+
+msgid "Alerts"
+msgstr ""
+
+msgid "Alerts in this file send to {0}."
+msgstr ""
+
+msgid "Alerts on any interval"
+msgstr ""
+
+msgid "Alerts on moves and watchlists"
+msgstr ""
+
+msgid "Alerts on the price scale"
+msgstr ""
+
+msgid "Alerts only fire while SonicView is open."
+msgstr ""
+
+#, message
+msgid "Alerts: {0}"
+msgstr ""
+
+msgid "All"
+msgstr ""
+
+msgid "All Souls' Day"
+msgstr ""
+
+msgid "All bars"
+msgstr ""
+
+msgid "All caught up"
+msgstr ""
+
+msgid "All exchanges"
+msgstr ""
+
+msgid "All files"
+msgstr ""
+
+msgid "All sectors (Esc)"
+msgstr ""
+
+msgid "All types"
+msgstr ""
+
+msgid "Allow"
+msgstr ""
+
+msgid "Allow for this chat"
+msgstr ""
+
+msgid "Allow through Windows Firewall"
+msgstr ""
+
+msgid "Allowed"
+msgstr ""
+
+msgid "Allowed through Windows Firewall"
+msgstr ""
+
+msgid "Almaty"
+msgstr ""
+
+#, message
+msgid "Alpaca has no {0} bars"
+msgstr ""
+
+msgid "Also change the charts already open, in every workspace"
+msgstr ""
+
+msgid "Also used by {0}"
+msgstr ""
+
+msgid "Alt H, Alt V and the other one-point tools draw where the pointer is. With the magnet on, the crosshair jumps to the open, high, low or close."
+msgstr ""
+
+msgid "Always show stats"
+msgstr ""
+
+msgid "Americas"
+msgstr ""
+
+msgid "Amount"
+msgstr ""
+
+msgid "Amounts in"
+msgstr ""
+
+msgid "Amsterdam"
+msgstr ""
+
+msgid "An alert fired while SonicView was closed"
+msgstr ""
+
+msgid "An app password, not your login"
+msgstr ""
+
+msgid "An economic calendar"
+msgstr ""
+
+msgid "An empty list"
+msgstr ""
+
+msgid "An indicator's or a script's alert picks its intervals in the alert dialog, one or several, instead of taking the chart's."
+msgstr ""
+
+msgid "An indicator's ⋯ menu has Move to: the pane above or below, a new pane, or the main chart."
+msgstr ""
+
+msgid "An order a strategy places while a bar is still forming now waits and fills, as on TradingView."
+msgstr ""
+
+msgid "An update no longer sits at 100%. A slow or dropped connection picks up where it stopped, and if it can't finish you'll see why and can try again."
+msgstr ""
+
+msgid "Anchor Period"
+msgstr ""
+
+msgid "Anchorage"
+msgstr ""
+
+msgid "Anchored"
+msgstr ""
+
+msgid "Anchored VWAP"
+msgstr ""
+
+msgid "Anchored volume profile"
+msgstr ""
+
+msgid "Annotation tools"
+msgstr ""
+
+msgid "Answer a prompt"
+msgstr ""
+
+msgid "Antigravity asks before it edits files or runs commands."
+msgstr ""
+
+msgid "Antigravity couldn't be started."
+msgstr ""
+
+msgid "Antigravity didn't share your usage."
+msgstr ""
+
+msgid "Antigravity edits files in your scripts folder without asking, and asks before commands."
+msgstr ""
+
+msgid "Antigravity in the agent panel"
+msgstr ""
+
+msgid "Antigravity plans carefully before it does the task."
+msgstr ""
+
+msgid "Antigravity took too long to answer."
+msgstr ""
+
+msgid "Antigravity's answer couldn't be read."
+msgstr ""
+
+msgid "Antigravity's auto mode: it decides what's safe and asks when it isn't."
+msgstr ""
+
+msgid "Any alert() call"
+msgstr ""
+
+msgid "Any colour you like"
+msgstr ""
+
+msgid "Anzac Day"
+msgstr ""
+
+msgid "Applied a lab result"
+msgstr ""
+
+#, message
+msgid "Applied the template {0}"
+msgstr ""
+
+msgid "Applied to the chart."
+msgstr ""
+
+msgid "Apply a lab result"
+msgstr ""
+
+msgid "Apply best"
+msgstr ""
+
+msgid "Apply defaults"
+msgstr ""
+
+#, message
+msgid "Apply the template {0}"
+msgstr ""
+
+msgid "Apply to all charts"
+msgstr ""
+
+msgid "Apply to all charts in current workspace"
+msgstr ""
+
+msgid "Apr"
+msgstr ""
+
+msgid "April"
+msgstr ""
+
+msgid "Area"
+msgstr ""
+
+msgid "Area with breaks"
+msgstr ""
+
+msgid "Arnaud Legoux Moving Average"
+msgstr ""
+
+msgid "Aroon"
+msgstr ""
+
+msgid "Aroon Down"
+msgstr ""
+
+msgid "Aroon Up"
+msgstr ""
+
+msgid "Arrange your files"
+msgstr ""
+
+msgid "Arrow"
+msgstr ""
+
+msgid "Arrow keys in lists and menus"
+msgstr ""
+
+msgid "Arrow mark down"
+msgstr ""
+
+msgid "Arrow mark up"
+msgstr ""
+
+msgid "As you type, a list shows the language's built-ins and your script's own names. Enter or Tab takes one."
+msgstr ""
+
+msgid "Ascension Day"
+msgstr ""
+
+msgid "Asia-Pacific"
+msgstr ""
+
+msgid "Ask first"
+msgstr ""
+
+msgid "Ask it to compare sectors in the market overview, save templates and layouts, set any kind of alert, read the news or recolour your charts."
+msgstr ""
+
+msgid "Ask which type"
+msgstr ""
+
+msgid "Asks"
+msgstr ""
+
+msgid "Asks added (+) or pulled (−) in the last {win}"
+msgstr ""
+
+msgid "Athens"
+msgstr ""
+
+msgid "Attach files"
+msgstr ""
+
+msgid "Attachments"
+msgstr ""
+
+msgid "Aug"
+msgstr ""
+
+msgid "August"
+msgstr ""
+
+msgid "Australia Day"
+msgstr ""
+
+msgid "Auto"
+msgstr ""
+
+msgid "Auto (fits data to screen)"
+msgstr ""
+
+msgid "Auto ({0})"
+msgstr ""
+
+msgid "Auto Fib Extension"
+msgstr ""
+
+msgid "Auto Fib Retracement"
+msgstr ""
+
+msgid "Auto fits the candles; indicators far from the price go off screen"
+msgstr ""
+
+msgid "Auto-center"
+msgstr ""
+
+msgid "Autosave"
+msgstr ""
+
+msgid "Average"
+msgstr ""
+
+msgid "Average Day Range"
+msgstr ""
+
+msgid "Average Directional Index"
+msgstr ""
+
+msgid "Average True Range"
+msgstr ""
+
+msgid "Average {0}"
+msgstr ""
+
+msgid "Avg"
+msgstr ""
+
+msgid "Avg # bars in losing trades"
+msgstr ""
+
+msgid "Avg # bars in trades"
+msgstr ""
+
+msgid "Avg # bars in winning trades"
+msgstr ""
+
+msgid "Avg P&L"
+msgstr ""
+
+msgid "Avg P&L %"
+msgstr ""
+
+msgid "Avg drawdown duration (bars)"
+msgstr ""
+
+msgid "Avg equity drawdown"
+msgstr ""
+
+msgid "Avg equity run-up"
+msgstr ""
+
+msgid "Avg losing trade"
+msgstr ""
+
+msgid "Avg margin used"
+msgstr ""
+
+msgid "Avg price"
+msgstr ""
+
+msgid "Avg run-up duration (bars)"
+msgstr ""
+
+msgid "Avg winning trade"
+msgstr ""
+
+msgid "Awesome Oscillator"
+msgstr ""
+
+msgid "B3 prices from Yahoo are 15 minutes behind the exchange."
+msgstr ""
+
+msgid "BBPower"
+msgstr ""
+
+msgid "BOP"
+msgstr ""
+
+msgid "Back"
+msgstr ""
+
+msgid "Back to alerts"
+msgstr ""
+
+msgid "Back to the cursor"
+msgstr ""
+
+msgid "Back to the indicator's defaults"
+msgstr ""
+
+msgid "Back up automatically"
+msgstr ""
+
+msgid "Background"
+msgstr ""
+
+msgid "Backing up"
+msgstr ""
+
+msgid "Backtest's max drawdown"
+msgstr ""
+
+msgid "Backtests closer to a broker's"
+msgstr ""
+
+msgid "Backup"
+msgstr ""
+
+msgid "Backup folder"
+msgstr ""
+
+msgid "Bahrain"
+msgstr ""
+
+msgid "Bakri Id"
+msgstr ""
+
+msgid "Balance"
+msgstr ""
+
+msgid "Balance of Power"
+msgstr ""
+
+msgid "Bands Calculation Mode"
+msgstr ""
+
+msgid "Bands Fill #1"
+msgstr ""
+
+msgid "Bands Fill #2"
+msgstr ""
+
+msgid "Bands Fill #3"
+msgstr ""
+
+msgid "Bands Multiplier #1"
+msgstr ""
+
+msgid "Bands Multiplier #2"
+msgstr ""
+
+msgid "Bands Multiplier #3"
+msgstr ""
+
+msgid "Bands Settings"
+msgstr ""
+
+msgid "Bands Style"
+msgstr ""
+
+msgid "Bands and channels"
+msgstr ""
+
+msgid "Bangkok"
+msgstr ""
+
+msgid "Bar change values"
+msgstr ""
+
+msgid "Bar color"
+msgstr ""
+
+msgid "Bar magnifier"
+msgstr ""
+
+msgid "Bar magnifier for strategies"
+msgstr ""
+
+msgid "Bar replay"
+msgstr ""
+
+msgid "Bar {0} · {when}"
+msgstr ""
+
+msgid "Bars"
+msgstr ""
+
+msgid "Bars per symbol"
+msgstr ""
+
+msgid "Bars style"
+msgstr ""
+
+msgid "Base Line"
+msgstr ""
+
+msgid "Base Line Length"
+msgstr ""
+
+msgid "Base level"
+msgstr ""
+
+msgid "Baseline"
+msgstr ""
+
+msgid "Basis"
+msgstr ""
+
+msgid "Basis MA Type"
+msgstr ""
+
+msgid "Bayesian"
+msgstr ""
+
+msgid "Beep"
+msgstr ""
+
+msgid "Begin"
+msgstr ""
+
+msgid "Belgrade"
+msgstr ""
+
+msgid "Below"
+msgstr ""
+
+msgid "Berchtold's Day"
+msgstr ""
+
+msgid "Berlin"
+msgstr ""
+
+msgid "Best: {0}  →  {1} ({2}), {3} trades"
+msgstr ""
+
+msgid "Bids"
+msgstr ""
+
+msgid "Bids added (+) or pulled (−) in the last {win}"
+msgstr ""
+
+#, message
+msgid "Binance has no {0} bars"
+msgstr ""
+
+msgid "Bitfinex and Gemini"
+msgstr ""
+
+#, message
+msgid "Bitfinex has no {0} bars"
+msgstr ""
+
+msgid "Biyearly"
+msgstr ""
+
+msgid "Black Consciousness Day"
+msgstr ""
+
+msgid "Blank chart"
+msgstr ""
+
+msgid "Blue"
+msgstr ""
+
+msgid "Blue list"
+msgstr ""
+
+msgid "BoE rate decision"
+msgstr ""
+
+msgid "BoJ rate decision"
+msgstr ""
+
+msgid "Body"
+msgstr ""
+
+msgid "Body Middle"
+msgstr ""
+
+msgid "Bogotá"
+msgstr ""
+
+msgid "Bold"
+msgstr ""
+
+msgid "Bold in a note"
+msgstr ""
+
+msgid "Bollinger BandWidth"
+msgstr ""
+
+msgid "Bollinger Bands"
+msgstr ""
+
+msgid "Bollinger Bands %B"
+msgstr ""
+
+msgid "Bollinger Bars"
+msgstr ""
+
+msgid "Book"
+msgstr ""
+
+msgid "Borders"
+msgstr ""
+
+msgid "Bot token"
+msgstr ""
+
+msgid "Bottom"
+msgstr ""
+
+msgid "Bought"
+msgstr ""
+
+msgid "Bought here by buyers lifting asks, since {since}"
+msgstr ""
+
+msgid "Bought minus sold here in the last {win}"
+msgstr ""
+
+msgid "Bought minus sold here, since {since}"
+msgstr ""
+
+#, message
+msgid "Bought {qty} {sym} at {price}"
+msgstr ""
+
+msgid "Box size"
+msgstr ""
+
+msgid "Boxing Day"
+msgstr ""
+
+msgid "Brazilian Markets"
+msgstr ""
+
+msgid "Brazilian stocks"
+msgstr ""
+
+msgid "Bring forward"
+msgstr ""
+
+msgid "Bring to front"
+msgstr ""
+
+msgid "Brisbane"
+msgstr ""
+
+msgid "Brush"
+msgstr ""
+
+msgid "Brussels"
+msgstr ""
+
+msgid "Buddha's Birthday"
+msgstr ""
+
+msgid "Buenos Aires"
+msgstr ""
+
+msgid "Build"
+msgstr ""
+
+msgid "Built-in indicators"
+msgstr ""
+
+msgid "Built-in source, read-only. Make a copy to change and run it."
+msgstr ""
+
+msgid "Built-ins"
+msgstr ""
+
+msgid "Bull Bear Power"
+msgstr ""
+
+msgid "Buy"
+msgstr ""
+
+msgid "Buy & hold"
+msgstr ""
+
+msgid "Buy & hold return"
+msgstr ""
+
+msgid "Buy order filled."
+msgstr ""
+
+#, message
+msgid "Bybit has no {0} bars"
+msgstr ""
+
+msgid "B−S"
+msgstr ""
+
+msgid "CAGR"
+msgstr ""
+
+msgid "CCI"
+msgstr ""
+
+msgid "CCI Histogram"
+msgstr ""
+
+msgid "CCI Length"
+msgstr ""
+
+msgid "CCI Turbo"
+msgstr ""
+
+msgid "CCI Turbo Length"
+msgstr ""
+
+msgid "CHARTS IN THIS WINDOW"
+msgstr ""
+
+msgid "CHOP"
+msgstr ""
+
+msgid "CPI"
+msgstr ""
+
+msgid "CRSI"
+msgstr ""
+
+msgid "CSV"
+msgstr ""
+
+msgid "Cairo"
+msgstr ""
+
+msgid "Calculated from a broader set of trades since 1 March 2016; earlier values are as published then."
+msgstr ""
+
+msgid "Calendar"
+msgstr ""
+
+msgid "Callout"
+msgstr ""
+
+msgid "Camarilla"
+msgstr ""
+
+msgid "Can't find your other device. Keep its code showing, and check that both are on the same network and no firewall is blocking SonicView."
+msgstr ""
+
+msgid "Can't reach the IBKR gateway. Start it and log in."
+msgstr ""
+
+#, message
+msgid "Can't reach the IBKR gateway. Start the Client Portal gateway and log in, then try again."
+msgstr ""
+
+msgid "Can't reach {name}. Check your connection or proxy (Settings → General)."
+msgstr ""
+
+msgid "Canada Day"
+msgstr ""
+
+msgid "Cancel"
+msgstr ""
+
+msgid "Cancel the working orders on this symbol"
+msgstr ""
+
+msgid "Cancel this order"
+msgstr ""
+
+msgid "Cancel {orders}"
+msgstr ""
+
+msgid "Candles"
+msgstr ""
+
+msgid "Canvas"
+msgstr ""
+
+msgid "Capital and size"
+msgstr ""
+
+msgid "Caracas"
+msgstr ""
+
+msgid "Carnival"
+msgstr ""
+
+msgid "Casablanca"
+msgstr ""
+
+msgid "Cash"
+msgstr ""
+
+msgid "Categories"
+msgstr ""
+
+msgid "Caution"
+msgstr ""
+
+msgid "Center on the last price"
+msgstr ""
+
+msgid "Centered"
+msgstr ""
+
+msgid "Chaikin Money Flow"
+msgstr ""
+
+msgid "Chaikin Oscillator"
+msgstr ""
+
+msgid "Chance of a loss"
+msgstr ""
+
+msgid "Chance of ruin"
+msgstr ""
+
+msgid "Chande Kroll Stop"
+msgstr ""
+
+msgid "Chande MO"
+msgstr ""
+
+msgid "Chande Momentum Oscillator"
+msgstr ""
+
+msgid "Change"
+msgstr ""
+
+msgid "Change %"
+msgstr ""
+
+msgid "Change a queued message"
+msgstr ""
+
+msgid "Change any shortcut in Settings → Keyboard shortcuts: press the pencil, then the keys."
+msgstr ""
+
+msgid "Change in %"
+msgstr ""
+
+msgid "Change interval"
+msgstr ""
+
+msgid "Change over the last 24 hours"
+msgstr ""
+
+msgid "Change over the last month"
+msgstr ""
+
+msgid "Change over the last six months"
+msgstr ""
+
+msgid "Change over the last three months"
+msgstr ""
+
+msgid "Change over the last year"
+msgstr ""
+
+msgid "Change settings"
+msgstr ""
+
+msgid "Change since the last close"
+msgstr ""
+
+msgid "Change since the previous close"
+msgstr ""
+
+msgid "Change the interval"
+msgstr ""
+
+msgid "Change the layout"
+msgstr ""
+
+msgid "Change the strategy settings"
+msgstr ""
+
+msgid "Change the theme"
+msgstr ""
+
+#, message
+msgid "Change the {what}"
+msgstr ""
+
+msgid "Change {0}"
+msgstr ""
+
+#, message
+msgid "Change {0}'s inputs"
+msgstr ""
+
+msgid "Changed settings"
+msgstr ""
+
+msgid "Changed the layout"
+msgstr ""
+
+msgid "Changed the theme"
+msgstr ""
+
+#, message
+msgid "Changed the {what}"
+msgstr ""
+
+#, message
+msgid "Changed {0}'s inputs"
+msgstr ""
+
+msgid "Change|button"
+msgstr ""
+
+msgid "Channel settings"
+msgstr ""
+
+msgid "Chart"
+msgstr ""
+
+msgid "Chart above"
+msgstr ""
+
+msgid "Chart basic styles"
+msgstr ""
+
+msgid "Chart below"
+msgstr ""
+
+msgid "Chart margins"
+msgstr ""
+
+msgid "Chart settings"
+msgstr ""
+
+msgid "Chart settings → Canvas sets the space above and below the prices, and the empty bars after the latest candle."
+msgstr ""
+
+msgid "Chart to the left"
+msgstr ""
+
+msgid "Chart to the right"
+msgstr ""
+
+msgid "Chart type"
+msgstr ""
+
+msgid "Charts"
+msgstr ""
+
+msgid "Charts download their prices again when you open them. Older minute and hour bars may not come back: data sources only keep recent ones (Yahoo: about a week of 1-minute bars, 60 days of 15-minute). Muhurat and other special sessions recorded live won't come back either."
+msgstr ""
+
+msgid "Charts for markets and indices"
+msgstr ""
+
+msgid "Charts in their own windows"
+msgstr ""
+
+msgid "Charts, scripts and backtests. All on your own machine."
+msgstr ""
+
+msgid "Chat id"
+msgstr ""
+
+msgid "Chat with OpenCode beside the chart, local models included. Add and manage agents in Settings → Agents."
+msgstr ""
+
+msgid "Chatham Islands"
+msgstr ""
+
+msgid "Chats"
+msgstr ""
+
+msgid "Check again"
+msgstr ""
+
+msgid "Check for updates"
+msgstr ""
+
+msgid "Check for updates automatically"
+msgstr ""
+
+msgid "Check that both screens show this code."
+msgstr ""
+
+#, message
+msgid "Check {0}"
+msgstr ""
+
+#, message
+msgid "Checked {0}"
+msgstr ""
+
+msgid "Checking"
+msgstr ""
+
+msgid "Checking the download"
+msgstr ""
+
+msgid "Chg%"
+msgstr ""
+
+msgid "Chg% 24h"
+msgstr ""
+
+msgid "Chg% today"
+msgstr ""
+
+msgid "Chicago"
+msgstr ""
+
+msgid "Children's Day"
+msgstr ""
+
+msgid "Chime"
+msgstr ""
+
+msgid "Choose a Fib's levels with Levels on its bar, and save any drawing's style as a template."
+msgstr ""
+
+msgid "Choose a backup folder"
+msgstr ""
+
+msgid "Choose a device"
+msgstr ""
+
+msgid "Choose a folder for the Editor's files"
+msgstr ""
+
+msgid "Choose a snapshots folder"
+msgstr ""
+
+msgid "Choose a source for US stocks, Indian stocks and forex in Settings → Data providers."
+msgstr ""
+
+msgid "Choose an attachments folder"
+msgstr ""
+
+msgid "Choose file"
+msgstr ""
+
+msgid "Chop Zone"
+msgstr ""
+
+msgid "Choppiness Index"
+msgstr ""
+
+msgid "Christmas"
+msgstr ""
+
+msgid "Christmas Day"
+msgstr ""
+
+msgid "Christmas Eve"
+msgstr ""
+
+msgid "Chuseok"
+msgstr ""
+
+msgid "Circles"
+msgstr ""
+
+msgid "Civic Holiday"
+msgstr ""
+
+msgid "Classic"
+msgstr ""
+
+msgid "Claude Code decides what's safe and asks only when it isn't sure."
+msgstr ""
+
+msgid "Claude asks before it edits files or runs commands."
+msgstr ""
+
+msgid "Claude edits files without asking, and asks before commands."
+msgstr ""
+
+msgid "Claude plans first and changes nothing until you agree to the plan."
+msgstr ""
+
+msgid "Cleaner candles"
+msgstr ""
+
+msgid "Clear all"
+msgstr ""
+
+msgid "Clear cache"
+msgstr ""
+
+msgid "Clear everything?"
+msgstr ""
+
+msgid "Clear filters"
+msgstr ""
+
+msgid "Clear history"
+msgstr ""
+
+msgid "Clear list"
+msgstr ""
+
+msgid "Clear price cache"
+msgstr ""
+
+msgid "Clear saved logos"
+msgstr ""
+
+msgid "Clear the price cache?"
+msgstr ""
+
+msgid "Clearer Pine errors"
+msgstr ""
+
+msgid "Clearer Telegram alerts"
+msgstr ""
+
+msgid "Clearing…"
+msgstr ""
+
+msgid "Click a bar to start from it"
+msgstr ""
+
+msgid "Click a row's left edge to flag a symbol in one of seven colours. Each colour is a list of its own."
+msgstr ""
+
+msgid "Click an alert's card or its line in the history, and its chart opens in a new workspace, so the charts you're working on stay as they are."
+msgstr ""
+
+msgid "Click the + by the price scale to add an alert or a horizontal line at that price."
+msgstr ""
+
+msgid "Click the + on a section's header to add a symbol straight into it."
+msgstr ""
+
+msgid "Close"
+msgstr ""
+
+msgid "Close others"
+msgstr ""
+
+msgid "Close the file"
+msgstr ""
+
+msgid "Close the market overview"
+msgstr ""
+
+msgid "Close the panel"
+msgstr ""
+
+msgid "Close the position at market"
+msgstr ""
+
+msgid "Close workspace"
+msgstr ""
+
+msgid "Closed"
+msgstr ""
+
+msgid "Closed bars"
+msgstr ""
+
+msgid "Closed the market overview"
+msgstr ""
+
+msgid "Closed the panel"
+msgstr ""
+
+#, message
+msgid "Closed {0}."
+msgstr ""
+
+msgid "Closer to TradingView"
+msgstr ""
+
+msgid "Closes {0}"
+msgstr ""
+
+msgid "Close|position"
+msgstr ""
+
+msgid "Close|price"
+msgstr ""
+
+msgid "Codex asks before it edits files or runs anything it doesn't know is safe."
+msgstr ""
+
+msgid "Codex works freely in your scripts folder and asks before going outside it."
+msgstr ""
+
+#, message
+msgid "Coinbase has no {0} bars"
+msgstr ""
+
+msgid "Coinbase, Kraken, Bitfinex, Gemini, OANDA and custom indices now have monthly charts, built from their daily bars."
+msgstr ""
+
+msgid "Collapse panel"
+msgstr ""
+
+msgid "Collapse the legend"
+msgstr ""
+
+msgid "Collapse toolbar"
+msgstr ""
+
+msgid "Colombo"
+msgstr ""
+
+msgid "Color bars based on previous close"
+msgstr ""
+
+msgid "Color based on previous close"
+msgstr ""
+
+msgid "Colours"
+msgstr ""
+
+msgid "Colours each session's hours behind the candles, on intraday intervals"
+msgstr ""
+
+msgid "Columns"
+msgstr ""
+
+msgid "Coming of Age Day"
+msgstr ""
+
+msgid "Comment lines"
+msgstr ""
+
+msgid "Comment or uncomment"
+msgstr ""
+
+msgid "Commission"
+msgstr ""
+
+msgid "Commission paid"
+msgstr ""
+
+msgid "Commodities"
+msgstr ""
+
+msgid "Commodity Channel Index"
+msgstr ""
+
+msgid "Common slips say what's wrong and how to fix it, on the right line, and misspelt names get a suggestion."
+msgstr ""
+
+msgid "Compare"
+msgstr ""
+
+msgid "Compare indices"
+msgstr ""
+
+msgid "Compare or add symbol"
+msgstr ""
+
+msgid "Compare symbol"
+msgstr ""
+
+msgid "Compare the indices"
+msgstr ""
+
+msgid "Compared the indices"
+msgstr ""
+
+msgid "Completions in the Script Editor"
+msgstr ""
+
+msgid "Confirm inputs"
+msgstr ""
+
+msgid "Connecting"
+msgstr ""
+
+msgid "Connecting directly until it's back. Check that it's running, or set a proxy in Settings → General."
+msgstr ""
+
+msgid "Connecting to {name}"
+msgstr ""
+
+msgid "Connection dropped, trying again"
+msgstr ""
+
+msgid "Connection refused"
+msgstr ""
+
+msgid "Connors RSI"
+msgstr ""
+
+msgid "Constitution Day"
+msgstr ""
+
+msgid "Constitution Memorial Day"
+msgstr ""
+
+msgid "Context now"
+msgstr ""
+
+msgid "Continue"
+msgstr ""
+
+msgid "Contracts"
+msgstr ""
+
+msgid "Contribution"
+msgstr ""
+
+msgid "Conversion Line"
+msgstr ""
+
+msgid "Conversion Line Length"
+msgstr ""
+
+msgid "Coordinates"
+msgstr ""
+
+msgid "Copenhagen"
+msgstr ""
+
+#, message
+msgid "Copied to {name}."
+msgstr ""
+
+msgid "Coppock Curve"
+msgstr ""
+
+msgid "Copy"
+msgstr ""
+
+msgid "Copy entry"
+msgstr ""
+
+msgid "Copy image"
+msgstr ""
+
+msgid "Copy price {0}"
+msgstr ""
+
+msgid "Copy stop loss"
+msgstr ""
+
+msgid "Copy take profit"
+msgstr ""
+
+msgid "Copy this chart"
+msgstr ""
+
+msgid "Corpus Christi"
+msgstr ""
+
+msgid "Correlation"
+msgstr ""
+
+msgid "Correlation Coefficient"
+msgstr ""
+
+msgid "Costs"
+msgstr ""
+
+msgid "Couldn't back up"
+msgstr ""
+
+#, message
+msgid "Couldn't back up: {e}"
+msgstr ""
+
+msgid "Couldn't check for updates right now. Try again later."
+msgstr ""
+
+msgid "Couldn't check. Make sure you are connected to the internet."
+msgstr ""
+
+msgid "Couldn't connect"
+msgstr ""
+
+#, message
+msgid "Couldn't connect to {name}. Check that both are on the same network, then try again."
+msgstr ""
+
+#, message
+msgid "Couldn't connect. Check your internet connection or proxy (Settings → General)."
+msgstr ""
+
+#, message
+msgid "Couldn't copy it: {e}"
+msgstr ""
+
+#, message
+msgid "Couldn't delete it: {e}"
+msgstr ""
+
+msgid "Couldn't export."
+msgstr ""
+
+#, message
+msgid "Couldn't export: {e}"
+msgstr ""
+
+#, message
+msgid "Couldn't find {file}."
+msgstr ""
+
+msgid "Couldn't get the import ready."
+msgstr ""
+
+msgid "Couldn't get your data ready."
+msgstr ""
+
+#, message
+msgid "Couldn't get your data ready: {e}"
+msgstr ""
+
+msgid "Couldn't import"
+msgstr ""
+
+msgid "Couldn't make a code on this computer."
+msgstr ""
+
+#, message
+msgid "Couldn't make the folder: {e}"
+msgstr ""
+
+#, message
+msgid "Couldn't make this device's key."
+msgstr ""
+
+#, message
+msgid "Couldn't move it: {e}"
+msgstr ""
+
+#, message
+msgid "Couldn't open the clipboard: {e}"
+msgstr ""
+
+msgid "Couldn't open this image"
+msgstr ""
+
+msgid "Couldn't open this layout"
+msgstr ""
+
+#, message
+msgid "Couldn't paste it: {e}"
+msgstr ""
+
+msgid "Couldn't play the sound"
+msgstr ""
+
+#, message
+msgid "Couldn't play the sound: {e}"
+msgstr ""
+
+#, message
+msgid "Couldn't reach Yahoo."
+msgstr ""
+
+#, message
+msgid "Couldn't reach the data service. If your network blocks it, use a proxy (Settings → General)."
+msgstr ""
+
+#, message
+msgid "Couldn't reach {0}: {err}"
+msgstr ""
+
+msgid "Couldn't read this script."
+msgstr ""
+
+#, message
+msgid "Couldn't read {0}: {e}"
+msgstr ""
+
+#, message
+msgid "Couldn't read {file}: {e}"
+msgstr ""
+
+#, message
+msgid "Couldn't rename it: {e}"
+msgstr ""
+
+#, message
+msgid "Couldn't save the chat id: {e}"
+msgstr ""
+
+#, message
+msgid "Couldn't save the email settings: {e}"
+msgstr ""
+
+#, message
+msgid "Couldn't save the password in your keychain: {e}"
+msgstr ""
+
+msgid "Couldn't save the snapshot"
+msgstr ""
+
+#, message
+msgid "Couldn't save the title bar setting: {e}"
+msgstr ""
+
+#, message
+msgid "Couldn't save the token in your keychain: {e}"
+msgstr ""
+
+#, message
+msgid "Couldn't save to your keychain: {e}"
+msgstr ""
+
+msgid "Couldn't save your changes"
+msgstr ""
+
+#, message
+msgid "Couldn't save: {e}"
+msgstr ""
+
+msgid "Couldn't send"
+msgstr ""
+
+#, message
+msgid "Couldn't set SonicView to start at login: {e}"
+msgstr ""
+
+#, message
+msgid "Couldn't start the debugger: {e}"
+msgstr ""
+
+msgid "Couldn't start the run."
+msgstr ""
+
+#, message
+msgid "Couldn't start {0}: {e}"
+msgstr ""
+
+msgid "Couldn't update: {0}. Click to try again."
+msgstr ""
+
+#, message
+msgid "Couldn't update: {e}"
+msgstr ""
+
+msgid "Couldn't use the local network."
+msgstr ""
+
+msgid "Count in the index"
+msgstr ""
+
+msgid "Countdown to bar close"
+msgstr ""
+
+msgid "Counts all of a company's shares."
+msgstr ""
+
+msgid "Counts only the shares the public can trade, as NSE does."
+msgstr ""
+
+msgid "Create"
+msgstr ""
+
+msgid "Create alert"
+msgstr ""
+
+msgid "Create alert (Alt+A)"
+msgstr ""
+
+msgid "Create an alert"
+msgstr ""
+
+msgid "Create new list"
+msgstr ""
+
+#, message
+msgid "Create {0}"
+msgstr ""
+
+msgid "Cross"
+msgstr ""
+
+msgid "Cross line"
+msgstr ""
+
+msgid "Crossed above and crossed below"
+msgstr ""
+
+msgid "Crosshair"
+msgstr ""
+
+msgid "Crossing"
+msgstr ""
+
+msgid "Crossing down"
+msgstr ""
+
+msgid "Crossing up"
+msgstr ""
+
+msgid "Crypto"
+msgstr ""
+
+msgid "Crypto (Binance, Bybit, OKX, Coinbase, Kraken) and Yahoo need nothing. Add a key to use a source that needs an account. Keys stay in your system keychain."
+msgstr ""
+
+msgid "Crypto majors"
+msgstr ""
+
+msgid "Ctrl+click drawings, or Ctrl+drag a box around them, to move, recolour or delete them together."
+msgstr ""
+
+msgid "Culture Day"
+msgstr ""
+
+msgid "Cum. profit"
+msgstr ""
+
+msgid "Cumulative Volume Delta"
+msgstr ""
+
+msgid "Cumulative Volume Delta and Technical Ratings are in Indicators, worked out with TradingView's own code."
+msgstr ""
+
+msgid "Cumulative Volume Delta loads faster"
+msgstr ""
+
+msgid "Currency"
+msgstr ""
+
+msgid "Cursors"
+msgstr ""
+
+msgid "Custom"
+msgstr ""
+
+msgid "Custom indices"
+msgstr ""
+
+msgid "Custom: 7m, 3h, 2D"
+msgstr ""
+
+msgid "Cyan"
+msgstr ""
+
+msgid "Cyan list"
+msgstr ""
+
+msgid "C|ohlc"
+msgstr ""
+
+msgid "DAYS"
+msgstr ""
+
+msgid "DEBUG"
+msgstr ""
+
+msgid "DI Length"
+msgstr ""
+
+msgid "DM"
+msgstr ""
+
+msgid "DOM"
+msgstr ""
+
+msgid "Daily"
+msgstr ""
+
+msgid "Daily currency candles have their bodies back, and 4-hour candles start at 5pm New York every day, Mondays too."
+msgstr ""
+
+msgid "Dashed"
+msgstr ""
+
+msgid "Dashed and dotted lines"
+msgstr ""
+
+msgid "Data modification"
+msgstr ""
+
+msgid "Data providers"
+msgstr ""
+
+msgid "Data window"
+msgstr ""
+
+msgid "Date"
+msgstr ""
+
+msgid "Date and price range"
+msgstr ""
+
+msgid "Date and time"
+msgstr ""
+
+msgid "Date range"
+msgstr ""
+
+msgid "Date/Time"
+msgstr ""
+
+msgid "Days"
+msgstr ""
+
+msgid "Debug: step through the bars and see every variable"
+msgstr ""
+
+msgid "Dec"
+msgstr ""
+
+msgid "December"
+msgstr ""
+
+msgid "Decennially"
+msgstr ""
+
+msgid "Decline"
+msgstr ""
+
+msgid "Declined"
+msgstr ""
+
+msgid "Deeper layers, hairline borders, a fresher green, and dialogs, menus and controls redrawn to match, in dark and light."
+msgstr ""
+
+msgid "Default"
+msgstr ""
+
+msgid "Default ({0})"
+msgstr ""
+
+msgid "Default look"
+msgstr ""
+
+msgid "Defaults  {0}"
+msgstr ""
+
+msgid "Delayed {min} min"
+msgstr ""
+
+msgid "Delete"
+msgstr ""
+
+msgid "Delete alert"
+msgstr ""
+
+msgid "Delete alerts"
+msgstr ""
+
+msgid "Delete all"
+msgstr ""
+
+msgid "Delete every alert. This can't be undone."
+msgstr ""
+
+msgid "Delete folder (if empty)"
+msgstr ""
+
+msgid "Delete for good"
+msgstr ""
+
+msgid "Delete list"
+msgstr ""
+
+msgid "Delete only triggered"
+msgstr ""
+
+#, message
+msgid "Delete the layout {0}"
+msgstr ""
+
+msgid "Delete the selected drawing"
+msgstr ""
+
+#, message
+msgid "Delete the template {0}"
+msgstr ""
+
+msgid "Delete this account"
+msgstr ""
+
+#, message
+msgid "Delete {0}"
+msgstr ""
+
+msgid "Delete {0} items?"
+msgstr ""
+
+#, message
+msgid "Delete {f}? Choose Delete again to confirm."
+msgstr ""
+
+msgid "Delete {name}?"
+msgstr ""
+
+#, message
+msgid "Deleted the folder {dir}."
+msgstr ""
+
+#, message
+msgid "Deleted the layout {0}"
+msgstr ""
+
+#, message
+msgid "Deleted the template {0}"
+msgstr ""
+
+#, message
+msgid "Deleted {0}"
+msgstr ""
+
+#, message
+msgid "Deleted {0} items."
+msgstr ""
+
+#, message
+msgid "Deleted {0}."
+msgstr ""
+
+#, message
+msgid "Deleted {f}."
+msgstr ""
+
+msgid "Delisted"
+msgstr ""
+
+msgid "Delta"
+msgstr ""
+
+msgid "Denver"
+msgstr ""
+
+msgid "Deny"
+msgstr ""
+
+msgid "Depth"
+msgstr ""
+
+msgid "Detrended Price Oscillator"
+msgstr ""
+
+msgid "Deviation"
+msgstr ""
+
+msgid "Dhaka"
+msgstr ""
+
+msgid "Difference"
+msgstr ""
+
+msgid "Directional Movement Index"
+msgstr ""
+
+msgid "Display cumulative volume"
+msgstr ""
+
+msgid "Display reversal price"
+msgstr ""
+
+msgid "Display reversal price change"
+msgstr ""
+
+msgid "Display settings"
+msgstr ""
+
+msgid "Dividend"
+msgstr ""
+
+msgid "Dividend {0} {1}\nEx-date {2}"
+msgstr ""
+
+msgid "Divisor"
+msgstr ""
+
+msgid "Diwali Balipratipada"
+msgstr ""
+
+msgid "Diwali Laxmi Pujan"
+msgstr ""
+
+msgid "Don't save"
+msgstr ""
+
+msgid "Donchian Channels"
+msgstr ""
+
+msgid "Done"
+msgstr ""
+
+msgid "Done."
+msgstr ""
+
+#, message
+msgid "Done. {errors} couldn't load (hover them to see why)."
+msgstr ""
+
+msgid "Dotted"
+msgstr ""
+
+msgid "Double EMA"
+msgstr ""
+
+msgid "Double-click"
+msgstr ""
+
+msgid "Double-click to put these inputs on the chart"
+msgstr ""
+
+msgid "Down"
+msgstr ""
+
+msgid "Down Trend"
+msgstr ""
+
+msgid "Down volume"
+msgstr ""
+
+msgid "Download image"
+msgstr ""
+
+msgid "Download {0}"
+msgstr ""
+
+msgid "Downloading {0}"
+msgstr ""
+
+msgid "Downloading {0} ({1}%)"
+msgstr ""
+
+msgid "Downtrend Highlighter"
+msgstr ""
+
+msgid "Dr. Baba Saheb Ambedkar Jayanti"
+msgstr ""
+
+msgid "Drag a list's tab to a new place, or right-click it and pick Move left or Move right."
+msgstr ""
+
+msgid "Drag across the Strategy Report's equity chart to see a range's profit, drawdown and trades. Percent, log scale and your own colours too."
+msgstr ""
+
+msgid "Drag files and folders in the Editor to order them or move them into folders."
+msgstr ""
+
+msgid "Drag the edge between charts to resize them, and press Alt+Enter to show one chart alone."
+msgstr ""
+
+msgid "Drag to scale · double-click to fit · right-click for options"
+msgstr ""
+
+msgid "Draw again with the same tool until you pick another or press Esc."
+msgstr ""
+
+msgid "Draw again without picking again"
+msgstr ""
+
+msgid "Draw horizontal line at {0}"
+msgstr ""
+
+msgid "Draw with replacement"
+msgstr ""
+
+#, message
+msgid "Draw {what}"
+msgstr ""
+
+msgid "Drawdown"
+msgstr ""
+
+msgid "Drawing settings"
+msgstr ""
+
+msgid "Drawing tools"
+msgstr ""
+
+msgid "Drawings"
+msgstr ""
+
+msgid "Drawings on the intervals you pick"
+msgstr ""
+
+#, message
+msgid "Drew {what}"
+msgstr ""
+
+msgid "Drop files to attach"
+msgstr ""
+
+msgid "Dubai"
+msgstr ""
+
+msgid "Dublin"
+msgstr ""
+
+msgid "Duplicate"
+msgstr ""
+
+msgid "Dussehra"
+msgstr ""
+
+msgid "E-mini S&P 500, Nasdaq-100, Dow and Russell 2000 futures are in search under Futures. Type ES, NQ, YM or RTY. Each wears its index's badge."
+msgstr ""
+
+msgid "EBIT"
+msgstr ""
+
+msgid "EBIT margin"
+msgstr ""
+
+msgid "EBITDA"
+msgstr ""
+
+msgid "EBITDA margin"
+msgstr ""
+
+msgid "ECB rate decision"
+msgstr ""
+
+msgid "EMA"
+msgstr ""
+
+msgid "EMA Cross"
+msgstr ""
+
+msgid "EMA Length"
+msgstr ""
+
+msgid "EOM"
+msgstr ""
+
+msgid "EPS estimate {0}"
+msgstr ""
+
+msgid "EPS {0}"
+msgstr ""
+
+msgid "EV/EBITDA"
+msgstr ""
+
+msgid "EXT"
+msgstr ""
+
+msgid "Each chart has a maximize button in its corner, and clicking its interval in the top left changes it."
+msgstr ""
+
+msgid "Each drawing is one go; pick the tool again for the next."
+msgstr ""
+
+msgid "Each level has its own switch and colour, periods go up to 10 years, and the next session's levels show once the market closes."
+msgstr ""
+
+msgid "Each one's change over the period, from the same start"
+msgstr ""
+
+msgid "Each symbol's own"
+msgstr ""
+
+msgid "Early May Bank Holiday"
+msgstr ""
+
+msgid "Early close"
+msgstr ""
+
+msgid "Earnings"
+msgstr ""
+
+msgid "Earnings {0}\nReported EPS {1}\nEstimate {2}"
+msgstr ""
+
+msgid "Ease of Movement"
+msgstr ""
+
+msgid "Easter Monday"
+msgstr ""
+
+msgid "Edit"
+msgstr ""
+
+msgid "Edit alert"
+msgstr ""
+
+msgid "Edit index"
+msgstr ""
+
+#, message
+msgid "Edit {0}"
+msgstr ""
+
+#, message
+msgid "Edited {0}"
+msgstr ""
+
+msgid "Editor"
+msgstr ""
+
+msgid "Editor files"
+msgstr ""
+
+msgid "Efficiency"
+msgstr ""
+
+msgid "Efficiency: out-of-sample profit per bar as a share of in-sample profit per bar. Above 50% is usually read as robust."
+msgstr ""
+
+msgid "Effort"
+msgstr ""
+
+msgid "Elder Force Index"
+msgstr ""
+
+msgid "Elliott and XABCD patterns"
+msgstr ""
+
+msgid "Elliott correction wave (A-B-C)"
+msgstr ""
+
+msgid "Elliott corrections and triangles, and the XABCD harmonic pattern with its leg ratios, are in the Patterns tools."
+msgstr ""
+
+msgid "Elliott impulse wave (1-2-3-4-5)"
+msgstr ""
+
+msgid "Elliott triangle wave (A-B-C-D-E)"
+msgstr ""
+
+msgid "Ellipse"
+msgstr ""
+
+msgid "Email"
+msgstr ""
+
+msgid "Emoji in full colour"
+msgstr ""
+
+msgid "Emperor Naruhito's Birthday"
+msgstr ""
+
+msgid "Enable the IBKR gateway first."
+msgstr ""
+
+msgid "End of Year Holiday"
+msgstr ""
+
+msgid "End the replay"
+msgstr ""
+
+msgid "Ended the replay"
+msgstr ""
+
+msgid "Enter SonicView"
+msgstr ""
+
+#, message
+msgid "Enter a price."
+msgstr ""
+
+#, message
+msgid "Enter a quantity above zero."
+msgstr ""
+
+msgid "Enter address"
+msgstr ""
+
+#, message
+msgid "Enter both the stop and the limit price."
+msgstr ""
+
+#, message
+msgid "Enter how far the stop trails the price."
+msgstr ""
+
+msgid "Enter the Alpaca key ID and secret key."
+msgstr ""
+
+msgid "Enter the OANDA API token and account ID."
+msgstr ""
+
+msgid "Enter the Telegram chat id to send alerts to."
+msgstr ""
+
+msgid "Enter the Upstox access token."
+msgstr ""
+
+msgid "Enter the change in %, more than 0."
+msgstr ""
+
+msgid "Enter the code from your other device"
+msgstr ""
+
+msgid "Enter this code on your other device"
+msgstr ""
+
+msgid "Enterprise value over trailing EBITDA. For the index: total EV over total EBITDA"
+msgstr ""
+
+msgid "Entry"
+msgstr ""
+
+msgid "Entry {side}"
+msgstr ""
+
+msgid "Envelope"
+msgstr ""
+
+msgid "Equal"
+msgstr ""
+
+msgid "Equal weight"
+msgstr ""
+
+msgid "Equity"
+msgstr ""
+
+msgid "Eraser"
+msgstr ""
+
+msgid "Est. {0}"
+msgstr ""
+
+msgid "Estimate {0}"
+msgstr ""
+
+msgid "Euronext Paris"
+msgstr ""
+
+msgid "Europe"
+msgstr ""
+
+msgid "Even trades"
+msgstr ""
+
+msgid "Every chart at once. Click one to open it"
+msgstr ""
+
+msgid "Every combination"
+msgstr ""
+
+msgid "Every dark theme has a light partner, and the moon and sun button switches between them. Charts take the theme's colours."
+msgstr ""
+
+msgid "Every emoji now shows properly on charts, in scripts, in chats and in names."
+msgstr ""
+
+msgid "Every in-sample window starts at the first bar"
+msgstr ""
+
+msgid "Every index (Esc)"
+msgstr ""
+
+msgid "Every perpetual on Binance, Bybit, OKX and Hyperliquid has an open interest ticker, as on TradingView. Search for \"BTC OI\", or add the Open Interest indicator."
+msgstr ""
+
+msgid "Every price alert shows as a tag on the scale: click it to edit, drag it to move, Ctrl+Z if it moved by accident. The Alerts panel lists alerts by their message."
+msgstr ""
+
+msgid "Every result has its price and day change. Star one into your watchlist, and find coins by name (\"bitcoin\") even with a typo."
+msgstr ""
+
+msgid "Every stock starts with the same weight."
+msgstr ""
+
+msgid "Every symbol in {0}"
+msgstr ""
+
+msgid "Every time"
+msgstr ""
+
+#, message
+msgid "Everything else came in, but this computer can't save these files: {0}. Rename them on the other device and export again."
+msgstr ""
+
+msgid "Exact prices and dates for drawings"
+msgstr ""
+
+msgid "Exchange"
+msgstr ""
+
+msgid "Exit {side}"
+msgstr ""
+
+msgid "Expand toolbar"
+msgstr ""
+
+msgid "Expected payoff"
+msgstr ""
+
+msgid "Expired"
+msgstr ""
+
+msgid "Expires"
+msgstr ""
+
+msgid "Explorer"
+msgstr ""
+
+msgid "Exponential"
+msgstr ""
+
+msgid "Export"
+msgstr ""
+
+msgid "Export and import"
+msgstr ""
+
+msgid "Export: save the list of trades as a CSV file"
+msgstr ""
+
+msgid "Exported {when} · SonicView {0}"
+msgstr ""
+
+msgid "Exporting"
+msgstr ""
+
+msgid "Extend left"
+msgstr ""
+
+msgid "Extend lines left"
+msgstr ""
+
+msgid "Extend lines right"
+msgstr ""
+
+msgid "Extend right"
+msgstr ""
+
+msgid "Extend to last bar"
+msgstr ""
+
+msgid "Extended hours"
+msgstr ""
+
+msgid "Extended line"
+msgstr ""
+
+msgid "Extended trading hours"
+msgstr ""
+
+msgid "Extra high"
+msgstr ""
+
+msgid "Factor"
+msgstr ""
+
+msgid "Family Day"
+msgstr ""
+
+msgid "Fast Length"
+msgstr ""
+
+msgid "Fast length"
+msgstr ""
+
+msgid "Faster stock prices"
+msgstr ""
+
+msgid "Favorite drawings toolbar"
+msgstr ""
+
+msgid "Favorites"
+msgstr ""
+
+msgid "Favourite bars styles"
+msgstr ""
+
+msgid "Feb"
+msgstr ""
+
+msgid "February"
+msgstr ""
+
+msgid "Fed rate decision"
+msgstr ""
+
+msgid "Feed"
+msgstr ""
+
+msgid "Fetch and measure every symbol"
+msgstr ""
+
+msgid "Fewest trades"
+msgstr ""
+
+msgid "Fib retracement"
+msgstr ""
+
+msgid "Fib time zone"
+msgstr ""
+
+msgid "Fibonacci"
+msgstr ""
+
+msgid "Fifteen official libraries work with import, older versions too, and many more published scripts run."
+msgstr ""
+
+msgid "Files"
+msgstr ""
+
+msgid "Fill"
+msgstr ""
+
+msgid "Fill color"
+msgstr ""
+
+msgid "Fill in every field first."
+msgstr ""
+
+msgid "Fill in the SMTP server, your address and where to send."
+msgstr ""
+
+msgid "Fill on real prices"
+msgstr ""
+
+msgid "Fill orders on bar close"
+msgstr ""
+
+msgid "Fills"
+msgstr ""
+
+msgid "Fills orders on past bars along the smaller bars inside them, as TradingView's bar magnifier does"
+msgstr ""
+
+msgid "Filters in symbol search"
+msgstr ""
+
+msgid "Find"
+msgstr ""
+
+msgid "Find and replace in the Script Editor"
+msgstr ""
+
+#, message
+msgid "Find files: {0}"
+msgstr ""
+
+msgid "Find, replace, go to a line and comment lines from the keyboard. Page Up and Page Down work too. The keys are in Settings → Keyboard shortcuts."
+msgstr ""
+
+msgid "Findable by trusted devices"
+msgstr ""
+
+msgid "First trade"
+msgstr ""
+
+msgid "Fisher"
+msgstr ""
+
+msgid "Fisher Transform"
+msgstr ""
+
+msgid "Fixed range volume profile"
+msgstr ""
+
+msgid "Flag"
+msgstr ""
+
+msgid "Flags in watchlists"
+msgstr ""
+
+msgid "Flat top/bottom"
+msgstr ""
+
+msgid "Floor"
+msgstr ""
+
+msgid "Folders"
+msgstr ""
+
+msgid "Follow the app theme"
+msgstr ""
+
+msgid "Font"
+msgstr ""
+
+msgid "Footprint"
+msgstr ""
+
+msgid "Footprint charts"
+msgstr ""
+
+msgid "Footprints need an interval from 1 minute to 1 day"
+msgstr ""
+
+msgid "For networks that block the data sources. Every connection goes through it; one that doesn't answer stops loading rather than connecting directly. Leave it empty to use your computer's proxy, if it has one, while it answers."
+msgstr ""
+
+msgid "Forecasting and measurement tools"
+msgstr ""
+
+msgid "Forex"
+msgstr ""
+
+msgid "Forex Sessions"
+msgstr ""
+
+msgid "Forex candles fixed"
+msgstr ""
+
+msgid "Forex sessions"
+msgstr ""
+
+msgid "Forget"
+msgstr ""
+
+msgid "Forward one bar"
+msgstr ""
+
+#, message
+msgid "Found files: {0}"
+msgstr ""
+
+msgid "Frankfurt"
+msgstr ""
+
+msgid "Free"
+msgstr ""
+
+msgid "Free float"
+msgstr ""
+
+msgid "Free real-time prices (IEX). Keys: app.alpaca.markets → API keys."
+msgstr ""
+
+msgid "Free-float market cap"
+msgstr ""
+
+msgid "Fri"
+msgstr ""
+
+msgid "Friday"
+msgstr ""
+
+msgid "From @BotFather"
+msgstr ""
+
+msgid "From a file"
+msgstr ""
+
+msgid "From another device"
+msgstr ""
+
+msgid "Full Moon"
+msgstr ""
+
+msgid "Full market cap"
+msgstr ""
+
+msgid "Full release notes"
+msgstr ""
+
+msgid "Full screen"
+msgstr ""
+
+msgid "Fullscreen mode (Shift F)"
+msgstr ""
+
+#, message
+msgid "Fundamentals: {e}"
+msgstr ""
+
+msgid "Funding"
+msgstr ""
+
+msgid "Funds"
+msgstr ""
+
+msgid "Futures"
+msgstr ""
+
+msgid "Futures prices from free sources are about 10 minutes behind the exchange. Daily closes are the official settlements."
+msgstr ""
+
+msgid "GDP"
+msgstr ""
+
+msgid "Gainers"
+msgstr ""
+
+msgid "Ganesh Chaturthi"
+msgstr ""
+
+msgid "Gann and Fibonacci tools"
+msgstr ""
+
+msgid "Gateway URL"
+msgstr ""
+
+#, message
+msgid "Gemini has no {0} bars"
+msgstr ""
+
+msgid "General"
+msgstr ""
+
+msgid "Geometric shapes"
+msgstr ""
+
+msgid "Get an alert when a price moves by a percentage within a few bars, or set one alert on every symbol in a watchlist. Pick Change in % or Every symbol in."
+msgstr ""
+
+msgid "Getting your data ready"
+msgstr ""
+
+msgid "GitHub couldn't be reached. Check your connection and try again."
+msgstr ""
+
+msgid "GitHub is limiting downloads from your network. Try again in an hour."
+msgstr ""
+
+msgid "GitHub is limiting update checks from your network. Try again in an hour."
+msgstr ""
+
+msgid "Give a trend line, a line or a rectangle text from the T on its bar. Drag a text's handles to size or turn it."
+msgstr ""
+
+msgid "Give each indicator line its own style, next to its colour and width in the Style tab."
+msgstr ""
+
+msgid "Gmail, Outlook and most providers need an app password: make one in your account's security settings."
+msgstr ""
+
+msgid "Go to line"
+msgstr ""
+
+msgid "Good Friday"
+msgstr ""
+
+msgid "Got it"
+msgstr ""
+
+msgid "Gradient"
+msgstr ""
+
+msgid "Gradient fills, stacked backgrounds and bar colours, and plots that follow their own format and display."
+msgstr ""
+
+msgid "Greater than"
+msgstr ""
+
+msgid "Green"
+msgstr ""
+
+msgid "Green list"
+msgstr ""
+
+msgid "Green up, red down"
+msgstr ""
+
+msgid "Greenery Day"
+msgstr ""
+
+msgid "Grid (every combination)"
+msgstr ""
+
+msgid "Gross"
+msgstr ""
+
+msgid "Gross loss"
+msgstr ""
+
+msgid "Gross margin"
+msgstr ""
+
+msgid "Gross profit"
+msgstr ""
+
+msgid "Group"
+msgstr ""
+
+msgid "Group selected drawings"
+msgstr ""
+
+msgid "Group {n}"
+msgstr ""
+
+msgid "Groups of drawings"
+msgstr ""
+
+msgid "Growing a grid copies your chart"
+msgstr ""
+
+msgid "Growth and margins"
+msgstr ""
+
+msgid "HOURS"
+msgstr ""
+
+msgid "HV"
+msgstr ""
+
+msgid "Halifax"
+msgstr ""
+
+msgid "Handier Editor"
+msgstr ""
+
+msgid "Hangul Proclamation Day"
+msgstr ""
+
+msgid "Harp"
+msgstr ""
+
+msgid "Head"
+msgstr ""
+
+msgid "Head and shoulders"
+msgstr ""
+
+msgid "Heatmap"
+msgstr ""
+
+msgid "Heavy scripts don't freeze the app"
+msgstr ""
+
+msgid "Heikin Ashi"
+msgstr ""
+
+msgid "Helsinki"
+msgstr ""
+
+msgid "Hidden"
+msgstr ""
+
+msgid "Hidden indicators fold away"
+msgstr ""
+
+msgid "Hide"
+msgstr ""
+
+msgid "Hide VWAP on 1D or Above"
+msgstr ""
+
+msgid "Hide a strategy's lines"
+msgstr ""
+
+msgid "Hide all drawings"
+msgstr ""
+
+msgid "Hide every indicator in a pane and it shrinks to its legend, so the chart gets the room."
+msgstr ""
+
+msgid "Hide favorite drawings toolbar"
+msgstr ""
+
+msgid "Hide indicator legend"
+msgstr ""
+
+msgid "Hide the drawing toolbar"
+msgstr ""
+
+msgid "Hide the sidebar"
+msgstr ""
+
+msgid "Hide toolbar"
+msgstr ""
+
+msgid "High"
+msgstr ""
+
+msgid "High-low"
+msgstr ""
+
+msgid "Highlight big orders"
+msgstr ""
+
+msgid "Highlighter"
+msgstr ""
+
+msgid "High|price"
+msgstr ""
+
+msgid "Histogram"
+msgstr ""
+
+msgid "Historical Volatility"
+msgstr ""
+
+msgid "History"
+msgstr ""
+
+msgid "History {0}"
+msgstr ""
+
+msgid "History|alerts"
+msgstr ""
+
+msgid "Ho Chi Minh City"
+msgstr ""
+
+msgid "Hold Shift for straight lines, and Ctrl (Cmd on a Mac) to flip the magnet for a moment. Change both in Settings → Keyboard shortcuts."
+msgstr ""
+
+msgid "Hold for magnet"
+msgstr ""
+
+msgid "Hold for straight lines"
+msgstr ""
+
+msgid "Holi"
+msgstr ""
+
+msgid "Holidays"
+msgstr ""
+
+msgid "Hollow candles"
+msgstr ""
+
+msgid "Hong Kong"
+msgstr ""
+
+msgid "Hong Kong Exchanges"
+msgstr ""
+
+msgid "Hong Kong Special Region Establishment Day"
+msgstr ""
+
+msgid "Honolulu"
+msgstr ""
+
+msgid "Horizontal line"
+msgstr ""
+
+msgid "Horizontal ray"
+msgstr ""
+
+msgid "Horizontal toolbar"
+msgstr ""
+
+msgid "Horz grid lines"
+msgstr ""
+
+msgid "Host not found"
+msgstr ""
+
+msgid "Hotlists"
+msgstr ""
+
+msgid "Hotlists from every crypto exchange"
+msgstr ""
+
+msgid "Hours"
+msgstr ""
+
+msgid "How closely their daily moves went together over the period, from −1 to 1"
+msgstr ""
+
+msgid "How far back its prices go"
+msgstr ""
+
+msgid "How far the price is above or below its 200-day average"
+msgstr ""
+
+msgid "How far the price is above or below its 50-day average"
+msgstr ""
+
+msgid "How much each one added to or took from the total move"
+msgstr ""
+
+msgid "How often"
+msgstr ""
+
+msgid "Hull Moving Average"
+msgstr ""
+
+msgid "Hyperliquid"
+msgstr ""
+
+#, message
+msgid "Hyperliquid has no {0} bars"
+msgstr ""
+
+msgid "Hyperliquid's perpetuals, and its gold, oil, forex, index and stock markets. Type HYPERLIQUID: in the symbol search to see them all."
+msgstr ""
+
+msgid "H|ohlc"
+msgstr ""
+
+#, message
+msgid "IBKR doesn't know {0}."
+msgstr ""
+
+#, message
+msgid "IBKR has no {0} bars"
+msgstr ""
+
+msgid "IN {0}"
+msgstr ""
+
+msgid "INCLUDE"
+msgstr ""
+
+msgid "INPUTS TO VARY"
+msgstr ""
+
+msgid "Ichimoku Cloud"
+msgstr ""
+
+msgid "Icons"
+msgstr ""
+
+msgid "Icons and text line up"
+msgstr ""
+
+msgid "Icons sit level with the words beside them, in every language."
+msgstr ""
+
+msgid "Id-Ul-Fitr"
+msgstr ""
+
+msgid "Image"
+msgstr ""
+
+msgid "Images"
+msgstr ""
+
+msgid "Imbalance"
+msgstr ""
+
+msgid "Import"
+msgstr ""
+
+msgid "Import a TradingView export, a CSV or a plain list of tickers."
+msgstr ""
+
+msgid "Import and restart"
+msgstr ""
+
+msgid "Import finished"
+msgstr ""
+
+msgid "Import from file"
+msgstr ""
+
+msgid "Import from {0}"
+msgstr ""
+
+msgid "Important"
+msgstr ""
+
+msgid "Imported. Press Run in the Editor to start it."
+msgstr ""
+
+msgid "Importing"
+msgstr ""
+
+msgid "Improving"
+msgstr ""
+
+msgid "In a narrow window, starred buttons step out first, then the other tools, so the ticker and interval always stay in reach."
+msgstr ""
+
+msgid "In a pane of its own, below"
+msgstr ""
+
+msgid "In your agent's own colours, with usage limits a click away and a slider for how hard it thinks."
+msgstr ""
+
+msgid "In-sample P&L"
+msgstr ""
+
+msgid "In-sample bars"
+msgstr ""
+
+msgid "Increment"
+msgstr ""
+
+msgid "Independence Day"
+msgstr ""
+
+msgid "Independence Movement Day"
+msgstr ""
+
+msgid "Index"
+msgstr ""
+
+msgid "India"
+msgstr ""
+
+msgid "Indian Markets"
+msgstr ""
+
+msgid "Indian large caps"
+msgstr ""
+
+msgid "Indian stocks"
+msgstr ""
+
+msgid "Indicator"
+msgstr ""
+
+msgid "Indicator inputs"
+msgstr ""
+
+msgid "Indicator templates"
+msgstr ""
+
+msgid "Indicator titles"
+msgstr ""
+
+msgid "Indicator value labels"
+msgstr ""
+
+msgid "Indicator values"
+msgstr ""
+
+msgid "Indicators"
+msgstr ""
+
+msgid "Indicators, metrics and strategies (/)"
+msgstr ""
+
+msgid "Indices"
+msgstr ""
+
+msgid "Initial capital"
+msgstr ""
+
+msgid "Input"
+msgstr ""
+
+msgid "Inputs"
+msgstr ""
+
+msgid "Inputs share rows, show help and grey out until another turns them on. Time inputs have a calendar, and a script's time and price points can be placed and dragged right on the chart."
+msgstr ""
+
+msgid "Insert an image"
+msgstr ""
+
+msgid "Inside"
+msgstr ""
+
+msgid "Install {0}"
+msgstr ""
+
+msgid "Installing {0}"
+msgstr ""
+
+msgid "Interval"
+msgstr ""
+
+msgid "Intervals"
+msgstr ""
+
+msgid "Invalid pattern"
+msgstr ""
+
+msgid "Invert"
+msgstr ""
+
+msgid "Invert scale"
+msgstr ""
+
+msgid "Istanbul"
+msgstr ""
+
+msgid "It can look up market holidays, dividends, splits and earnings, and read the order book."
+msgstr ""
+
+#, message
+msgid "It ended with code {n}."
+msgstr ""
+
+msgid "It sets everything in an indicator's settings, reads bars and values of any symbol, writes them to CSV files and sets alerts for you."
+msgstr ""
+
+msgid "It's on the chart. Deleting it takes it off the chart too."
+msgstr ""
+
+msgid "Italic"
+msgstr ""
+
+msgid "Italic in a note"
+msgstr ""
+
+msgid "Its cursor draws on your chart, runs the Screener and Strategy Lab, and types scripts into the editor. Turn it off in Settings → General."
+msgstr ""
+
+msgid "Its newest candles show in about a second, and it can be drawn as a line."
+msgstr ""
+
+msgid "JSON"
+msgstr ""
+
+msgid "Jakarta"
+msgstr ""
+
+msgid "Jan"
+msgstr ""
+
+msgid "January"
+msgstr ""
+
+msgid "Japan Exchange Group"
+msgstr ""
+
+msgid "Jaw"
+msgstr ""
+
+msgid "Jaw Length"
+msgstr ""
+
+msgid "Jaw Offset"
+msgstr ""
+
+msgid "Jerusalem"
+msgstr ""
+
+msgid "Jobs report"
+msgstr ""
+
+msgid "Johannesburg"
+msgstr ""
+
+msgid "Jul"
+msgstr ""
+
+msgid "July"
+msgstr ""
+
+msgid "Jump to real time"
+msgstr ""
+
+msgid "Jun"
+msgstr ""
+
+msgid "June"
+msgstr ""
+
+msgid "Juneteenth"
+msgstr ""
+
+msgid "KEEP IN SYNC"
+msgstr ""
+
+msgid "KST"
+msgstr ""
+
+msgid "Kagi"
+msgstr ""
+
+msgid "Karachi"
+msgstr ""
+
+msgid "Kathmandu"
+msgstr ""
+
+msgid "Keep checking alerts"
+msgstr ""
+
+msgid "Keep checking, even after your computer restarts"
+msgstr ""
+
+msgid "Keep text"
+msgstr ""
+
+msgid "Keep the tool"
+msgstr ""
+
+msgid "Keeps what's here and updates anything with the same name. A backup is saved first."
+msgstr ""
+
+msgid "Keltner Channels"
+msgstr ""
+
+msgid "Key ID"
+msgstr ""
+
+msgid "Keyboard shortcuts"
+msgstr ""
+
+msgid "King's Birthday"
+msgstr ""
+
+msgid "Klinger Oscillator"
+msgstr ""
+
+msgid "Know Sure Thing"
+msgstr ""
+
+msgid "Kolkata"
+msgstr ""
+
+msgid "Korea Exchange"
+msgstr ""
+
+msgid "Korean National Foundation Day"
+msgstr ""
+
+#, message
+msgid "Kraken has no {0} bars"
+msgstr ""
+
+msgid "Kuala Lumpur"
+msgstr ""
+
+msgid "Kuwait"
+msgstr ""
+
+msgid "Labels"
+msgstr ""
+
+msgid "Labels on price scale"
+msgstr ""
+
+msgid "Labels position"
+msgstr ""
+
+msgid "Labor Day"
+msgstr ""
+
+msgid "Labor Thanksgiving Day"
+msgstr ""
+
+msgid "Labour Day"
+msgstr ""
+
+msgid "Lagging"
+msgstr ""
+
+msgid "Lagging Span"
+msgstr ""
+
+msgid "Lagos"
+msgstr ""
+
+msgid "Lakhs, crores"
+msgstr ""
+
+msgid "Language"
+msgstr ""
+
+msgid "Large numbers"
+msgstr ""
+
+msgid "Largest losing trade"
+msgstr ""
+
+msgid "Largest losing trade, % of gross loss"
+msgstr ""
+
+msgid "Largest winning trade"
+msgstr ""
+
+msgid "Largest winning trade, % of gross profit"
+msgstr ""
+
+msgid "Last"
+msgstr ""
+
+msgid "Last backup {when}"
+msgstr ""
+
+msgid "Last bar"
+msgstr ""
+
+#, message
+msgid "Last rebalanced {0}."
+msgstr ""
+
+msgid "Later"
+msgstr ""
+
+msgid "Layout {n}"
+msgstr ""
+
+msgid "Layouts"
+msgstr ""
+
+msgid "Leaders"
+msgstr ""
+
+msgid "Leaders and laggards"
+msgstr ""
+
+msgid "Leading"
+msgstr ""
+
+msgid "Leading Span A"
+msgstr ""
+
+msgid "Leading Span B"
+msgstr ""
+
+msgid "Leading Span B Length"
+msgstr ""
+
+msgid "Least Squares Moving Average"
+msgstr ""
+
+#, message
+msgid "Leave members out of {0}"
+msgstr ""
+
+msgid "Leave out of the index"
+msgstr ""
+
+msgid "Leave out the bar that's still forming"
+msgstr ""
+
+msgid "Left"
+msgstr ""
+
+msgid "Left Bars"
+msgstr ""
+
+#, message
+msgid "Left members out of {0}"
+msgstr ""
+
+msgid "Left shoulder"
+msgstr ""
+
+msgid "Length"
+msgstr ""
+
+msgid "Less than"
+msgstr ""
+
+msgid "Level"
+msgstr ""
+
+msgid "Levels"
+msgstr ""
+
+msgid "Levels format"
+msgstr ""
+
+msgid "Leverage"
+msgstr ""
+
+msgid "Library"
+msgstr ""
+
+msgid "Like 15, 4h, D, W or 3M"
+msgstr ""
+
+msgid "Lima"
+msgstr ""
+
+msgid "Limit"
+msgstr ""
+
+msgid "Limit price"
+msgstr ""
+
+msgid "Line"
+msgstr ""
+
+msgid "Line break"
+msgstr ""
+
+msgid "Line color"
+msgstr ""
+
+msgid "Line style: {0}"
+msgstr ""
+
+msgid "Line width"
+msgstr ""
+
+msgid "Line width: {0}px"
+msgstr ""
+
+msgid "Line with breaks"
+msgstr ""
+
+msgid "Line with markers"
+msgstr ""
+
+msgid "Linear Regression Channel"
+msgstr ""
+
+msgid "Lips"
+msgstr ""
+
+msgid "Lips Length"
+msgstr ""
+
+msgid "Lips Offset"
+msgstr ""
+
+msgid "Lisbon"
+msgstr ""
+
+msgid "List"
+msgstr ""
+
+msgid "List menu (double-click to rename)"
+msgstr ""
+
+msgid "List of trades"
+msgstr ""
+
+msgid "List the indices"
+msgstr ""
+
+msgid "List your scripts"
+msgstr ""
+
+msgid "List {0}"
+msgstr ""
+
+msgid "Listed the indices"
+msgstr ""
+
+msgid "Listed your scripts"
+msgstr ""
+
+msgid "Lists"
+msgstr ""
+
+msgid "Live"
+msgstr ""
+
+msgid "Ln {line}"
+msgstr ""
+
+msgid "Ln {line}, Col {col}      Spaces: {0}      UTF-8      {1}"
+msgstr ""
+
+#, message
+msgid "Loaded {0} of {1}…"
+msgstr ""
+
+msgid "Loading commands"
+msgstr ""
+
+msgid "Loading models"
+msgstr ""
+
+#, message
+msgid "Loading {0} symbols…"
+msgstr ""
+
+msgid "Loading…"
+msgstr ""
+
+msgid "Loads {0} from this source"
+msgstr ""
+
+msgid "Local"
+msgstr ""
+
+msgid "Lock"
+msgstr ""
+
+msgid "Lock all drawings"
+msgstr ""
+
+msgid "Log"
+msgstr ""
+
+msgid "Log scale"
+msgstr ""
+
+msgid "Log scale needs equity above zero"
+msgstr ""
+
+msgid "London"
+msgstr ""
+
+msgid "London Stock Exchange"
+msgstr ""
+
+msgid "Long"
+msgstr ""
+
+msgid "Long Length"
+msgstr ""
+
+msgid "Long MA"
+msgstr ""
+
+msgid "Long MA length"
+msgstr ""
+
+msgid "Long RCI"
+msgstr ""
+
+msgid "Long RCI Length"
+msgstr ""
+
+msgid "Long RoC Length"
+msgstr ""
+
+msgid "Long histories, lists and chats no longer stutter, streaming prices cost less, and alerts fire on time while the window is minimized."
+msgstr ""
+
+msgid "Long position"
+msgstr ""
+
+msgid "Long {0}"
+msgstr ""
+
+msgid "Look at its changes"
+msgstr ""
+
+msgid "Look at the chart"
+msgstr ""
+
+msgid "Look at the colours"
+msgstr ""
+
+msgid "Look at the drawings"
+msgstr ""
+
+msgid "Look at the paper account"
+msgstr ""
+
+msgid "Look at the settings"
+msgstr ""
+
+msgid "Look at your layouts"
+msgstr ""
+
+msgid "Look at your templates"
+msgstr ""
+
+#, message
+msgid "Look at {0}"
+msgstr ""
+
+msgid "Look up indicators"
+msgstr ""
+
+msgid "Look up the symbol"
+msgstr ""
+
+msgid "Looked at its changes"
+msgstr ""
+
+msgid "Looked at the chart"
+msgstr ""
+
+msgid "Looked at the colours"
+msgstr ""
+
+msgid "Looked at the drawings"
+msgstr ""
+
+msgid "Looked at the paper account"
+msgstr ""
+
+msgid "Looked at the settings"
+msgstr ""
+
+msgid "Looked at your layouts"
+msgstr ""
+
+msgid "Looked at your templates"
+msgstr ""
+
+#, message
+msgid "Looked at {0}"
+msgstr ""
+
+msgid "Looked up indicators"
+msgstr ""
+
+msgid "Looked up the symbol"
+msgstr ""
+
+msgid "Looking for nearby devices"
+msgstr ""
+
+msgid "Looking for your other device"
+msgstr ""
+
+msgid "Looking for {0}"
+msgstr ""
+
+msgid "Los Angeles"
+msgstr ""
+
+msgid "Losers"
+msgstr ""
+
+msgid "Losing streak"
+msgstr ""
+
+msgid "Losing streak, worst 5%"
+msgstr ""
+
+msgid "Losing trades"
+msgstr ""
+
+msgid "Lot size"
+msgstr ""
+
+msgid "Low"
+msgstr ""
+
+msgid "Lower"
+msgstr ""
+
+msgid "Lower Band"
+msgstr ""
+
+msgid "Lower Band #1"
+msgstr ""
+
+msgid "Lower Band #2"
+msgstr ""
+
+msgid "Lower Band #3"
+msgstr ""
+
+msgid "Lower color"
+msgstr ""
+
+msgid "Lower deviation"
+msgstr ""
+
+msgid "Lower length"
+msgstr ""
+
+msgid "Lower multiplier"
+msgstr ""
+
+msgid "Lower offset"
+msgstr ""
+
+msgid "Low|price"
+msgstr ""
+
+msgid "Lunar New Year"
+msgstr ""
+
+msgid "L|ohlc"
+msgstr ""
+
+msgid "MA"
+msgstr ""
+
+msgid "MA #1"
+msgstr ""
+
+msgid "MA #1 Length"
+msgstr ""
+
+msgid "MA #2"
+msgstr ""
+
+msgid "MA #2 Length"
+msgstr ""
+
+msgid "MA #3"
+msgstr ""
+
+msgid "MA #3 Length"
+msgstr ""
+
+msgid "MA #4"
+msgstr ""
+
+msgid "MA #4 Length"
+msgstr ""
+
+msgid "MA Cross"
+msgstr ""
+
+msgid "MA Length"
+msgstr ""
+
+msgid "MA Type"
+msgstr ""
+
+msgid "MACD"
+msgstr ""
+
+msgid "MF"
+msgstr ""
+
+msgid "MINUTES"
+msgstr ""
+
+msgid "MR"
+msgstr ""
+
+#, message
+msgid "Made the index {0}"
+msgstr ""
+
+#, message
+msgid "Made {name}."
+msgstr ""
+
+msgid "Madrid"
+msgstr ""
+
+msgid "Magnet mode"
+msgstr ""
+
+msgid "Magnet mode: snap to open, high, low, close"
+msgstr ""
+
+msgid "Maharashtra Day"
+msgstr ""
+
+msgid "Mahashivratri"
+msgstr ""
+
+msgid "Mahatma Gandhi Jayanti"
+msgstr ""
+
+msgid "Main"
+msgstr ""
+
+msgid "Main chart"
+msgstr ""
+
+msgid "Maintenance"
+msgstr ""
+
+msgid "Majority Rule"
+msgstr ""
+
+msgid "Make a copy"
+msgstr ""
+
+msgid "Make a copy to edit"
+msgstr ""
+
+msgid "Make another account first"
+msgstr ""
+
+#, message
+msgid "Make the index {0}"
+msgstr ""
+
+msgid "Make the panel taller to see the equity curve."
+msgstr ""
+
+msgid "Manila"
+msgstr ""
+
+msgid "Map"
+msgstr ""
+
+msgid "Map of every index"
+msgstr ""
+
+msgid "Mar"
+msgstr ""
+
+msgid "March"
+msgstr ""
+
+msgid "Margin"
+msgstr ""
+
+msgid "Margin calls"
+msgstr ""
+
+msgid "Margin calls|rule"
+msgstr ""
+
+msgid "Margin efficiency"
+msgstr ""
+
+msgid "Margin for long positions"
+msgstr ""
+
+msgid "Margin for short positions"
+msgstr ""
+
+msgid "Margin in use {0}{unit} · Buying power {1}{unit}"
+msgstr ""
+
+msgid "Margins"
+msgstr ""
+
+msgid "Marimba"
+msgstr ""
+
+msgid "Marine Day"
+msgstr ""
+
+msgid "Markdown notes look finished as you type, with tables, task lists and images you can paste and resize. Text and CSV files open there too."
+msgstr ""
+
+msgid "Market"
+msgstr ""
+
+msgid "Market cap"
+msgstr ""
+
+msgid "Market caps didn't load, so every tile is the same size"
+msgstr ""
+
+msgid "Market closed{when}"
+msgstr ""
+
+msgid "Market holiday"
+msgstr ""
+
+msgid "Market open"
+msgstr ""
+
+msgid "Market overview"
+msgstr ""
+
+msgid "Markets"
+msgstr ""
+
+msgid "Martin Luther King Jr. Day"
+msgstr ""
+
+msgid "Mass Index"
+msgstr ""
+
+msgid "Match case"
+msgstr ""
+
+msgid "Max"
+msgstr ""
+
+msgid "Max DD"
+msgstr ""
+
+msgid "Max contracts held"
+msgstr ""
+
+msgid "Max drawdown"
+msgstr ""
+
+msgid "Max drawdown %"
+msgstr ""
+
+msgid "Max drawdown, worst 5%"
+msgstr ""
+
+msgid "Max equity drawdown"
+msgstr ""
+
+msgid "Max equity run-up"
+msgstr ""
+
+msgid "Max margin used"
+msgstr ""
+
+msgid "Max value"
+msgstr ""
+
+msgid "Maximize"
+msgstr ""
+
+msgid "Maximize chart, or show all"
+msgstr ""
+
+msgid "Maximize panel"
+msgstr ""
+
+msgid "Maximize this chart"
+msgstr ""
+
+msgid "Maximize|window"
+msgstr ""
+
+msgid "May"
+msgstr ""
+
+msgid "McGinley Dynamic"
+msgstr ""
+
+msgid "Measure"
+msgstr ""
+
+msgid "Measure (or Shift+drag)"
+msgstr ""
+
+msgid "Median"
+msgstr ""
+
+msgid "Median EMA"
+msgstr ""
+
+msgid "Median Length"
+msgstr ""
+
+msgid "Median P&L"
+msgstr ""
+
+msgid "Median max drawdown"
+msgstr ""
+
+msgid "Medium"
+msgstr ""
+
+msgid "Memorial Day"
+msgstr ""
+
+msgid "Menus, dialogs and hovers ease in and out."
+msgstr ""
+
+msgid "Merge"
+msgstr ""
+
+msgid "Method"
+msgstr ""
+
+msgid "Mexico City"
+msgstr ""
+
+msgid "Middle"
+msgstr ""
+
+msgid "Middle Band"
+msgstr ""
+
+msgid "Middle Length"
+msgstr ""
+
+msgid "Middle RCI"
+msgstr ""
+
+msgid "Middle RCI Length"
+msgstr ""
+
+msgid "Middle-click"
+msgstr ""
+
+msgid "Middle|text"
+msgstr ""
+
+msgid "Millions, billions"
+msgstr ""
+
+msgid "Minimal"
+msgstr ""
+
+msgid "Minimize|window"
+msgstr ""
+
+msgid "Minutes"
+msgstr ""
+
+msgid "Model"
+msgstr ""
+
+msgid "Modified Schiff"
+msgstr ""
+
+msgid "Momentum"
+msgstr ""
+
+msgid "Momentum ↑"
+msgstr ""
+
+msgid "Mon"
+msgstr ""
+
+msgid "Monday"
+msgstr ""
+
+msgid "Money Flow Index"
+msgstr ""
+
+msgid "Monte Carlo"
+msgstr ""
+
+#, message
+msgid "Monte Carlo needs at least two closed trades."
+msgstr ""
+
+msgid "Month"
+msgstr ""
+
+msgid "Monthly"
+msgstr ""
+
+msgid "Monthly charts everywhere"
+msgstr ""
+
+msgid "Monthly limit"
+msgstr ""
+
+msgid "Months"
+msgstr ""
+
+msgid "Moon Phases"
+msgstr ""
+
+msgid "More"
+msgstr ""
+
+msgid "More Pine libraries"
+msgstr ""
+
+msgid "More Pine scripts run"
+msgstr ""
+
+msgid "More libraries load, and styled letters show in tables and labels."
+msgstr ""
+
+msgid "More logos"
+msgstr ""
+
+msgid "More scripts run"
+msgstr ""
+
+msgid "Moscow"
+msgstr ""
+
+msgid "Mountain Day"
+msgstr ""
+
+msgid "Move an indicator to another pane"
+msgstr ""
+
+msgid "Move down"
+msgstr ""
+
+msgid "Move left"
+msgstr ""
+
+msgid "Move right"
+msgstr ""
+
+msgid "Move the pointer over the chart."
+msgstr ""
+
+msgid "Move to"
+msgstr ""
+
+msgid "Move to section"
+msgstr ""
+
+msgid "Move to top"
+msgstr ""
+
+msgid "Move up"
+msgstr ""
+
+#, message
+msgid "Moved to {0}."
+msgstr ""
+
+msgid "Moving Average Adaptive"
+msgstr ""
+
+msgid "Moving Average Channel"
+msgstr ""
+
+msgid "Moving Average Exponential"
+msgstr ""
+
+msgid "Moving Average Hamming"
+msgstr ""
+
+msgid "Moving Average Ribbon"
+msgstr ""
+
+msgid "Moving Average Simple"
+msgstr ""
+
+msgid "Moving Average Weighted"
+msgstr ""
+
+msgid "Moving averages"
+msgstr ""
+
+msgid "Moving down"
+msgstr ""
+
+#, message
+msgid "Moving down {0}% in 1 bar"
+msgstr ""
+
+#, message
+msgid "Moving down {0}% in {bars} bars"
+msgstr ""
+
+msgid "Moving up"
+msgstr ""
+
+msgid "Moving up or down"
+msgstr ""
+
+#, message
+msgid "Moving up or down {0}% in 1 bar"
+msgstr ""
+
+#, message
+msgid "Moving up or down {0}% in {bars} bars"
+msgstr ""
+
+#, message
+msgid "Moving up {0}% in 1 bar"
+msgstr ""
+
+#, message
+msgid "Moving up {0}% in {bars} bars"
+msgstr ""
+
+msgid "Muharram"
+msgstr ""
+
+msgid "Muhurat trading"
+msgstr ""
+
+msgid "Multi-chart"
+msgstr ""
+
+msgid "Multi-chart view"
+msgstr ""
+
+msgid "Multiplier"
+msgstr ""
+
+msgid "Multiplier #1"
+msgstr ""
+
+msgid "Multiplier #2"
+msgstr ""
+
+msgid "Multiplier #3"
+msgstr ""
+
+msgid "Municipal Corporation Elections (Maharashtra)"
+msgstr ""
+
+msgid "Muscat"
+msgstr ""
+
+msgid "Mute"
+msgstr ""
+
+msgid "My plan includes SIP"
+msgstr ""
+
+msgid "My scripts"
+msgstr ""
+
+msgid "NEW CHARTS"
+msgstr ""
+
+msgid "NEW SCRIPT HERE"
+msgstr ""
+
+msgid "NIFTY 500"
+msgstr ""
+
+msgid "Nairobi"
+msgstr ""
+
+msgid "Name"
+msgstr ""
+
+#, message
+msgid "Nasdaq sent no earnings."
+msgstr ""
+
+msgid "National Day"
+msgstr ""
+
+msgid "National Day of the Republic of China"
+msgstr ""
+
+msgid "National Foundation Day"
+msgstr ""
+
+msgid "National Liberation Day"
+msgstr ""
+
+msgid "Net P&L"
+msgstr ""
+
+msgid "Net P&L %"
+msgstr ""
+
+msgid "Net P&L (every run)"
+msgstr ""
+
+msgid "Net Volume"
+msgstr ""
+
+msgid "Net profit"
+msgstr ""
+
+msgid "Net profit as % of largest loss"
+msgstr ""
+
+msgid "Net profit ÷ max drawdown"
+msgstr ""
+
+msgid "Never"
+msgstr ""
+
+msgid "New"
+msgstr ""
+
+msgid "New Moon"
+msgstr ""
+
+msgid "New Year's Day"
+msgstr ""
+
+msgid "New Year's Eve"
+msgstr ""
+
+msgid "New Year's Holiday"
+msgstr ""
+
+msgid "New York"
+msgstr ""
+
+msgid "New Zealand"
+msgstr ""
+
+msgid "New account"
+msgstr ""
+
+msgid "New chat"
+msgstr ""
+
+msgid "New device? On it, open Export and import → Import → Receive."
+msgstr ""
+
+msgid "New file"
+msgstr ""
+
+msgid "New folder"
+msgstr ""
+
+msgid "New index"
+msgstr ""
+
+msgid "New layout"
+msgstr ""
+
+msgid "New line"
+msgstr ""
+
+msgid "New list"
+msgstr ""
+
+msgid "New pane"
+msgstr ""
+
+msgid "New pane above"
+msgstr ""
+
+msgid "New pane below"
+msgstr ""
+
+msgid "New paper account"
+msgstr ""
+
+msgid "New price scale"
+msgstr ""
+
+msgid "New script, by kind"
+msgstr ""
+
+msgid "New section"
+msgstr ""
+
+msgid "New workspace"
+msgstr ""
+
+msgid "News"
+msgstr ""
+
+msgid "Next bar"
+msgstr ""
+
+msgid "Next earnings {0}\nEstimate {1}"
+msgstr ""
+
+msgid "Next layout"
+msgstr ""
+
+msgid "Next match"
+msgstr ""
+
+msgid "Next match ({0})"
+msgstr ""
+
+#, message
+msgid "Next rebalance {0} (1 April and 1 October)."
+msgstr ""
+
+msgid "Next workspace"
+msgstr ""
+
+msgid "Nine languages besides English. It follows your system's; pick another in Settings → General → Language."
+msgstr ""
+
+msgid "Nine more drawing tools"
+msgstr ""
+
+msgid "No agents yet"
+msgstr ""
+
+msgid "No alerts yet"
+msgstr ""
+
+#, message
+msgid "No bars came back."
+msgstr ""
+
+msgid "No bars yet"
+msgstr ""
+
+msgid "No chat mentions that."
+msgstr ""
+
+msgid "No chats yet"
+msgstr ""
+
+msgid "No closed trades yet."
+msgstr ""
+
+#, message
+msgid "No coin prices came this time. Try again in a minute."
+msgstr ""
+
+#, message
+msgid "No company fundamentals for this market."
+msgstr ""
+
+msgid "No daily history for this symbol."
+msgstr ""
+
+msgid "No dividends, splits or earnings"
+msgstr ""
+
+msgid "No false gaps after splits"
+msgstr ""
+
+msgid "No favorites yet"
+msgstr ""
+
+msgid "No file open"
+msgstr ""
+
+msgid "No footprints for this symbol"
+msgstr ""
+
+#, message
+msgid "No funding rate for this symbol."
+msgstr ""
+
+msgid "No headlines right now."
+msgstr ""
+
+msgid "No holidays in the next four months."
+msgstr ""
+
+msgid "No indices yet"
+msgstr ""
+
+msgid "No lists match"
+msgstr ""
+
+msgid "No longer visible"
+msgstr ""
+
+msgid "No match for {list}"
+msgstr ""
+
+msgid "No matches"
+msgstr ""
+
+msgid "No monthly history"
+msgstr ""
+
+msgid "No monthly history for this symbol."
+msgstr ""
+
+msgid "No new prices for {0}"
+msgstr ""
+
+#, message
+msgid "No open interest for this symbol."
+msgstr ""
+
+msgid "No open positions."
+msgstr ""
+
+#, message
+msgid "No price yet for this symbol."
+msgstr ""
+
+msgid "No prices came back."
+msgstr ""
+
+#, message
+msgid "No prices came this time."
+msgstr ""
+
+msgid "No prices: the ticker may have been renamed or delisted. Left out of the index."
+msgstr ""
+
+msgid "No problems found."
+msgstr ""
+
+msgid "No problems. Running on the chart."
+msgstr ""
+
+msgid "No run met the conditions (too few trades, or the script failed)."
+msgstr ""
+
+msgid "No script"
+msgstr ""
+
+msgid "No scripts yet"
+msgstr ""
+
+msgid "No scripts yet. Press + to start one."
+msgstr ""
+
+msgid "No section"
+msgstr ""
+
+msgid "No sound player found"
+msgstr ""
+
+msgid "No strategy on the chart"
+msgstr ""
+
+msgid "No symbol could be tested."
+msgstr ""
+
+msgid "No symbols in that file."
+msgstr ""
+
+msgid "No symbols match."
+msgstr ""
+
+msgid "No symbols yet"
+msgstr ""
+
+msgid "No templates yet"
+msgstr ""
+
+msgid "No valuation numbers yet"
+msgstr ""
+
+msgid "No working orders."
+msgstr ""
+
+#, message
+msgid "No {0}/{1} exchange rate yet."
+msgstr ""
+
+#, message
+msgid "No {0}/{1} exchange rate yet; try again in a moment."
+msgstr ""
+
+msgid "None"
+msgstr ""
+
+msgid "Norfolk Island"
+msgstr ""
+
+msgid "Not answered"
+msgstr ""
+
+msgid "Not connecting? Your other device has to reach this one. Windows will ask for permission."
+msgstr ""
+
+#, message
+msgid "Not enough bars: each step needs {0} in-sample bars and some after them, and there are {1}."
+msgstr ""
+
+#, message
+msgid "Not enough buying power for this order."
+msgstr ""
+
+msgid "Not enough weeks of history yet"
+msgstr ""
+
+msgid "Not installed"
+msgstr ""
+
+msgid "Not saved"
+msgstr ""
+
+msgid "Not set up"
+msgstr ""
+
+msgid "Note"
+msgstr ""
+
+msgid "Notes in the Editor"
+msgstr ""
+
+msgid "Nothing coming up"
+msgstr ""
+
+msgid "Nothing defined yet."
+msgstr ""
+
+msgid "Nothing found"
+msgstr ""
+
+msgid "Nothing has fired yet"
+msgstr ""
+
+msgid "Nothing loads until it's back. Check that it's running, or change or clear it in Settings → General."
+msgstr ""
+
+msgid "Nothing matches"
+msgstr ""
+
+msgid "Nothing on the chart yet"
+msgstr ""
+
+msgid "Nothing to chart yet"
+msgstr ""
+
+msgid "Nothing traded yet."
+msgstr ""
+
+msgid "Nothing was added"
+msgstr ""
+
+msgid "Notification"
+msgstr ""
+
+msgid "Notifications"
+msgstr ""
+
+msgid "Notify me"
+msgstr ""
+
+msgid "Nov"
+msgstr ""
+
+msgid "November"
+msgstr ""
+
+msgid "Number of lines"
+msgstr ""
+
+msgid "Number of pivots back"
+msgstr ""
+
+msgid "Number of rows"
+msgstr ""
+
+msgid "Number of years"
+msgstr ""
+
+msgid "Numbered tabs above the top bar, each its own set of charts. Only the one you're on loads, so you can keep many. Alt+1 to 9 switches between them."
+msgstr ""
+
+#, message
+msgid "OANDA has no {0} bars"
+msgstr ""
+
+#, message
+msgid "OANDA refused the token. Check it in Settings → Data providers."
+msgstr ""
+
+#, message
+msgid "OKX has no {0} bars"
+msgstr ""
+
+msgid "OPEN LAYOUT"
+msgstr ""
+
+msgid "OUTPUT"
+msgstr ""
+
+msgid "Object tree"
+msgstr ""
+
+msgid "Object tree and data window"
+msgstr ""
+
+msgid "Oct"
+msgstr ""
+
+msgid "October"
+msgstr ""
+
+msgid "Of each fill's value"
+msgstr ""
+
+msgid "Off"
+msgstr ""
+
+msgid "Off: changes are kept only when you save the layout"
+msgstr ""
+
+msgid "Offset"
+msgstr ""
+
+msgid "Ok"
+msgstr ""
+
+msgid "Older"
+msgstr ""
+
+msgid "On"
+msgstr ""
+
+msgid "On Balance Volume"
+msgstr ""
+
+msgid "On Windows and Linux, the workspace tabs sit where the system's title bar was, with minimize, maximize and close at their right."
+msgstr ""
+
+msgid "On a Heikin Ashi chart, fills orders at the real prices, not the chart's"
+msgstr ""
+
+msgid "On a network that blocks market data, add a proxy in Settings → Data providers, or SonicView uses your computer's. A red notice shows if it stops answering."
+msgstr ""
+
+msgid "On the chart"
+msgstr ""
+
+msgid "On the line"
+msgstr ""
+
+msgid "On this computer"
+msgstr ""
+
+msgid "On your other device, open Export and import → Send to another device."
+msgstr ""
+
+msgid "OnBalanceVolume"
+msgstr ""
+
+msgid "Once"
+msgstr ""
+
+msgid "Once per bar"
+msgstr ""
+
+msgid "Once per bar close"
+msgstr ""
+
+msgid "Only once"
+msgstr ""
+
+msgid "Only {here}"
+msgstr ""
+
+msgid "Opacity"
+msgstr ""
+
+msgid "Open Interest"
+msgstr ""
+
+msgid "Open Local Network settings"
+msgstr ""
+
+msgid "Open SonicView automatically when your computer starts"
+msgstr ""
+
+msgid "Open Order flow"
+msgstr ""
+
+msgid "Open P&L"
+msgstr ""
+
+msgid "Open a symbol in a new workspace"
+msgstr ""
+
+msgid "Open at startup"
+msgstr ""
+
+msgid "Open chart"
+msgstr ""
+
+msgid "Open chart in new window"
+msgstr ""
+
+msgid "Open folder"
+msgstr ""
+
+msgid "Open in new window"
+msgstr ""
+
+msgid "Open in new workspace"
+msgstr ""
+
+msgid "Open in your editor"
+msgstr ""
+
+msgid "Open in your file manager"
+msgstr ""
+
+msgid "Open interest"
+msgstr ""
+
+msgid "Open on the chart"
+msgstr ""
+
+msgid "Open panel"
+msgstr ""
+
+msgid "Open snapshots folder"
+msgstr ""
+
+msgid "Open the files folder"
+msgstr ""
+
+#, message
+msgid "Open the layout {0}"
+msgstr ""
+
+msgid "Open the market overview"
+msgstr ""
+
+msgid "Open this formula"
+msgstr ""
+
+#, message
+msgid "Open {0}"
+msgstr ""
+
+#, message
+msgid "Open {0} in the editor"
+msgstr ""
+
+msgid "Open, high, low and close values"
+msgstr ""
+
+msgid "OpenCode asks before it edits files, runs commands or fetches pages."
+msgstr ""
+
+msgid "OpenCode follows its own permission settings: by default it works without asking."
+msgstr ""
+
+msgid "OpenCode plans and reads, and changes nothing."
+msgstr ""
+
+msgid "OpenCode, and a page for your agents"
+msgstr ""
+
+msgid "Opened Order flow"
+msgstr ""
+
+#, message
+msgid "Opened the layout {0}"
+msgstr ""
+
+msgid "Opened the market overview"
+msgstr ""
+
+#, message
+msgid "Opened {0}"
+msgstr ""
+
+#, message
+msgid "Opened {0} in the editor"
+msgstr ""
+
+msgid "SonicView can open when your computer starts: Settings → General → Startup."
+msgstr ""
+
+msgid "SonicView couldn't start"
+msgstr ""
+
+msgid "SonicView export"
+msgstr ""
+
+msgid "SonicView hit an internal error running this script."
+msgstr ""
+
+msgid "SonicView in your language"
+msgstr ""
+
+msgid "SonicView is already open."
+msgstr ""
+
+msgid "SonicView is open in another window. Close it, then import."
+msgstr ""
+
+msgid "SonicView is up to date"
+msgstr ""
+
+msgid "SonicView isn't allowed to replace itself where it's installed."
+msgstr ""
+
+msgid "SonicView now looks for a new release every 6 hours, not only when it starts."
+msgstr ""
+
+msgid "SonicView {0}"
+msgstr ""
+
+msgid "SonicView {0} is available. Click to update."
+msgstr ""
+
+msgid "SonicView {0} is available. {why}."
+msgstr ""
+
+msgid "SonicView {0} is installed. Click to restart."
+msgstr ""
+
+#, message
+msgid "SonicView {0} is installed. Restart to use it."
+msgstr ""
+
+#, message
+msgid "SonicView {0} is ready to install from the rail."
+msgstr ""
+
+msgid "SonicView {version}"
+msgstr ""
+
+msgid "Open|price"
+msgstr ""
+
+msgid "Optimize"
+msgstr ""
+
+msgid "Or shows all bars: pick with the switch beside Regular and Percent in the Strategy Report."
+msgstr ""
+
+msgid "Orange"
+msgstr ""
+
+msgid "Orange list"
+msgstr ""
+
+msgid "Order cancelled."
+msgstr ""
+
+msgid "Order flow"
+msgstr ""
+
+msgid "Order flow settings"
+msgstr ""
+
+#, message
+msgid "Order moved to {0}."
+msgstr ""
+
+msgid "Order placed."
+msgstr ""
+
+msgid "Order size"
+msgstr ""
+
+msgid "Orders {0}"
+msgstr ""
+
+msgid "Original"
+msgstr ""
+
+msgid "Oscillator MA Type"
+msgstr ""
+
+msgid "Oscillators"
+msgstr ""
+
+msgid "Oslo"
+msgstr ""
+
+msgid "Other device"
+msgstr ""
+
+msgid "Our Lady of Aparecida"
+msgstr ""
+
+msgid "Our own title bar"
+msgstr ""
+
+msgid "Out of sample"
+msgstr ""
+
+msgid "Out-of-sample P&L"
+msgstr ""
+
+msgid "Out-of-sample bars"
+msgstr ""
+
+msgid "Outline"
+msgstr ""
+
+msgid "Output"
+msgstr ""
+
+msgid "Outputs"
+msgstr ""
+
+msgid "Over the chart, with its own scale"
+msgstr ""
+
+msgid "Overbought"
+msgstr ""
+
+msgid "Oversold"
+msgstr ""
+
+msgid "Overview"
+msgstr ""
+
+msgid "O|ohlc"
+msgstr ""
+
+msgid "P&L, worst 5%"
+msgstr ""
+
+msgid "PAPER"
+msgstr ""
+
+msgid "PAT"
+msgstr ""
+
+msgid "PAT margin"
+msgstr ""
+
+msgid "PCE inflation"
+msgstr ""
+
+msgid "POC"
+msgstr ""
+
+msgid "PROBLEMS"
+msgstr ""
+
+msgid "PVT"
+msgstr ""
+
+msgid "Paid"
+msgstr ""
+
+msgid "Paid between longs and shorts at the countdown's end. Positive: longs pay shorts."
+msgstr ""
+
+msgid "Pair"
+msgstr ""
+
+msgid "Pair with {name}?"
+msgstr ""
+
+msgid "Pane above"
+msgstr ""
+
+msgid "Pane below"
+msgstr ""
+
+msgid "Paper Trading"
+msgstr ""
+
+msgid "Paper account"
+msgstr ""
+
+msgid "Paper account {k}"
+msgstr ""
+
+msgid "Paper accounts"
+msgstr ""
+
+msgid "Paper trading"
+msgstr ""
+
+#, message
+msgid "Paper trading: {a}"
+msgstr ""
+
+#, message
+msgid "Paper {0} {1} {2}"
+msgstr ""
+
+msgid "Parabolic SAR"
+msgstr ""
+
+msgid "ParabolicSAR"
+msgstr ""
+
+msgid "Parallel channel"
+msgstr ""
+
+msgid "Paris"
+msgstr ""
+
+msgid "Password"
+msgstr ""
+
+msgid "Password saved in your keychain"
+msgstr ""
+
+msgid "Paste an image"
+msgstr ""
+
+msgid "Paste it anywhere."
+msgstr ""
+
+msgid "Paste the code of {path} here."
+msgstr ""
+
+msgid "Paste the email password (an app password)."
+msgstr ""
+
+msgid "Paste your Telegram bot token."
+msgstr ""
+
+#, message
+msgid "Pasted {dest}."
+msgstr ""
+
+msgid "Path"
+msgstr ""
+
+msgid "Patterns"
+msgstr ""
+
+msgid "Pause"
+msgstr ""
+
+msgid "Pause alerts"
+msgstr ""
+
+msgid "Paused until the chart is back on {0}"
+msgstr ""
+
+msgid "Peace Memorial Day"
+msgstr ""
+
+msgid "Pearson's R"
+msgstr ""
+
+msgid "Per contract"
+msgstr ""
+
+msgid "Per order"
+msgstr ""
+
+msgid "Percent"
+msgstr ""
+
+msgid "Percent change, on the chart's scale"
+msgstr ""
+
+msgid "Percent profitable"
+msgstr ""
+
+msgid "Percent scale"
+msgstr ""
+
+msgid "Percentage"
+msgstr ""
+
+msgid "Perf 1M %"
+msgstr ""
+
+msgid "Perf 1W %"
+msgstr ""
+
+msgid "Perf 1Y %"
+msgstr ""
+
+msgid "Perf 6M %"
+msgstr ""
+
+msgid "Performance"
+msgstr ""
+
+msgid "Periods"
+msgstr ""
+
+msgid "Perpetual"
+msgstr ""
+
+msgid "Perth"
+msgstr ""
+
+msgid "Phoenix"
+msgstr ""
+
+msgid "Pick Indicator, Strategy or Library, then the language."
+msgstr ""
+
+msgid "Pick a date"
+msgstr ""
+
+msgid "Pick a symbol"
+msgstr ""
+
+msgid "Pick a tone, how many times it plays and how loud in Settings → Notifications. It works even with notifications off, and closing the alert's card stops it."
+msgstr ""
+
+#, message
+msgid "Pick at least one input to optimize."
+msgstr ""
+
+msgid "Pick exchanges, and Spot or Perpetual for coins, beside the tabs. Search remembers them for next time."
+msgstr ""
+
+msgid "Pick the markets to follow"
+msgstr ""
+
+msgid "Pick two different inputs."
+msgstr ""
+
+msgid "Pick where prices come from"
+msgstr ""
+
+msgid "Pick your agent"
+msgstr ""
+
+msgid "Pick your first chart"
+msgstr ""
+
+msgid "Pin"
+msgstr ""
+
+msgid "Pin files to the top, drag tabs into order, and open the file you closed last again."
+msgstr ""
+
+msgid "Pine functions in loops, one-cancels-the-other orders and Heikin Ashi fills match TradingView, and alerts no longer fire on a late price."
+msgstr ""
+
+msgid "Pine inputs as on TradingView"
+msgstr ""
+
+msgid "Pine plots as on TradingView"
+msgstr ""
+
+msgid "Pine, Luau and JavaScript scripts stay sealed inside SonicView. They are safer alternatives."
+msgstr ""
+
+msgid "Ping"
+msgstr ""
+
+msgid "Pink"
+msgstr ""
+
+msgid "Pink list"
+msgstr ""
+
+msgid "Pinned"
+msgstr ""
+
+msgid "Pitchfork"
+msgstr ""
+
+msgid "Pitchforks and line stats"
+msgstr ""
+
+msgid "Pitchforks come in Schiff and Modified Schiff with shaded levels, and lines can show their change, bars and angle."
+msgstr ""
+
+msgid "Pivot High"
+msgstr ""
+
+msgid "Pivot Low"
+msgstr ""
+
+msgid "Pivot Points High Low"
+msgstr ""
+
+msgid "Pivot Points Standard"
+msgstr ""
+
+msgid "Pivot legs"
+msgstr ""
+
+msgid "Pivot points your way"
+msgstr ""
+
+msgid "Pivots timeframe"
+msgstr ""
+
+msgid "Placed"
+msgstr ""
+
+msgid "Placement"
+msgstr ""
+
+msgid "Plan"
+msgstr ""
+
+msgid "Play"
+msgstr ""
+
+msgid "Plot"
+msgstr ""
+
+msgid "Plots Background"
+msgstr ""
+
+msgid "Point & figure"
+msgstr ""
+
+msgid "Port"
+msgstr ""
+
+msgid "Portfolio"
+msgstr ""
+
+msgid "Position average price"
+msgstr ""
+
+msgid "Position size"
+msgstr ""
+
+msgid "Positions {0}"
+msgstr ""
+
+msgid "Practice"
+msgstr ""
+
+msgid "Prakash Gurpurb Sri Guru Nanak Dev"
+msgstr ""
+
+msgid "Pre-market"
+msgstr ""
+
+msgid "Pre-market and after hours for US stocks, on intraday charts"
+msgstr ""
+
+msgid "Pre/post market price label"
+msgstr ""
+
+msgid "Pre/post market price line"
+msgstr ""
+
+msgid "Precision"
+msgstr ""
+
+msgid "Press Enter for {0}"
+msgstr ""
+
+msgid "Press keys"
+msgstr ""
+
+msgid "Preview"
+msgstr ""
+
+msgid "Previous 7 days"
+msgstr ""
+
+msgid "Previous bar"
+msgstr ""
+
+msgid "Previous layout"
+msgstr ""
+
+msgid "Previous match"
+msgstr ""
+
+msgid "Previous match ({0})"
+msgstr ""
+
+msgid "Previous workspace"
+msgstr ""
+
+msgid "Price"
+msgstr ""
+
+msgid "Price Oscillator"
+msgstr ""
+
+msgid "Price Volume Trend"
+msgstr ""
+
+msgid "Price alerts on the price scale"
+msgstr ""
+
+msgid "Price cache"
+msgstr ""
+
+msgid "Price deviation for reversals (%)"
+msgstr ""
+
+msgid "Price grouping"
+msgstr ""
+
+msgid "Price label"
+msgstr ""
+
+msgid "Price labels"
+msgstr ""
+
+msgid "Price over trailing earnings. For the index: total market cap over total earnings"
+msgstr ""
+
+msgid "Price range"
+msgstr ""
+
+msgid "Price scale"
+msgstr ""
+
+#, message
+msgid "Price {0} the line"
+msgstr ""
+
+#, message
+msgid "Price {0} {1}"
+msgstr ""
+
+msgid "Prices"
+msgstr ""
+
+msgid "Prices and position size"
+msgstr ""
+
+msgid "Prices are asked for every 5 minutes while a market is closed, and SonicView backs off when Yahoo limits requests."
+msgstr ""
+
+msgid "Prices received."
+msgstr ""
+
+msgid "Prices since {0}"
+msgstr ""
+
+msgid "Profit"
+msgstr ""
+
+msgid "Profit and loss in other currencies is converted at live rates"
+msgstr ""
+
+msgid "Profit and loss made so far is kept"
+msgstr ""
+
+msgid "Profit factor"
+msgstr ""
+
+msgid "Profitable"
+msgstr ""
+
+msgid "Profitable trades"
+msgstr ""
+
+msgid "Profitable windows"
+msgstr ""
+
+msgid "Properties"
+msgstr ""
+
+msgid "Proxy"
+msgstr ""
+
+msgid "Proxy support"
+msgstr ""
+
+msgid "Published by the New York Fed around 9:00 a.m. New York time, for the previous business day."
+msgstr ""
+
+msgid "Purple"
+msgstr ""
+
+msgid "Purple list"
+msgstr ""
+
+msgid "Put the best inputs on the chart's strategy"
+msgstr ""
+
+msgid "Pyramiding"
+msgstr ""
+
+msgid "Python script not started"
+msgstr ""
+
+msgid "Python scripts run on your computer"
+msgstr ""
+
+msgid "Python scripts' alerts need SonicView open."
+msgstr ""
+
+msgid "Python strategies run in their own process, so the lab can't rerun them yet. Pine, Luau and JavaScript strategies work."
+msgstr ""
+
+msgid "Qatar"
+msgstr ""
+
+msgid "Qty"
+msgstr ""
+
+msgid "Qty: {0}"
+msgstr ""
+
+msgid "Quantity"
+msgstr ""
+
+msgid "Quarter"
+msgstr ""
+
+msgid "Quarterly"
+msgstr ""
+
+msgid "Quicker chart controls"
+msgstr ""
+
+msgid "Quieter when markets are shut"
+msgstr ""
+
+msgid "Quinquennially"
+msgstr ""
+
+msgid "RBI rate decision"
+msgstr ""
+
+msgid "RCI"
+msgstr ""
+
+msgid "RCI Ribbon"
+msgstr ""
+
+msgid "RMA"
+msgstr ""
+
+msgid "ROC"
+msgstr ""
+
+msgid "ROC Length"
+msgstr ""
+
+msgid "ROC Length #1"
+msgstr ""
+
+msgid "ROC Length #2"
+msgstr ""
+
+msgid "ROC Length #3"
+msgstr ""
+
+msgid "ROC Length #4"
+msgstr ""
+
+msgid "RSI"
+msgstr ""
+
+msgid "RSI (14)"
+msgstr ""
+
+msgid "RSI Length"
+msgstr ""
+
+msgid "RSI Settings"
+msgstr ""
+
+msgid "RSI-based MA"
+msgstr ""
+
+msgid "RVGI"
+msgstr ""
+
+msgid "RVI"
+msgstr ""
+
+msgid "Ran the Strategy Lab"
+msgstr ""
+
+msgid "Ran the debugger"
+msgstr ""
+
+msgid "Ran the screener"
+msgstr ""
+
+#, message
+msgid "Ran {0}"
+msgstr ""
+
+msgid "Random"
+msgstr ""
+
+msgid "Range"
+msgstr ""
+
+msgid "Rank Correlation Index"
+msgstr ""
+
+msgid "Ranked by their change over the period"
+msgstr ""
+
+msgid "Rate Of Change"
+msgstr ""
+
+msgid "Ratio avg win / avg loss"
+msgstr ""
+
+msgid "Ratios"
+msgstr ""
+
+msgid "Ray"
+msgstr ""
+
+msgid "Read from cache"
+msgstr ""
+
+#, message
+msgid "Read how to use {0}"
+msgstr ""
+
+msgid "Read the Strategy Report"
+msgstr ""
+
+msgid "Read the calendar"
+msgstr ""
+
+msgid "Read the chart's bars"
+msgstr ""
+
+msgid "Read the market overview"
+msgstr ""
+
+msgid "Read the news"
+msgstr ""
+
+#, message
+msgid "Read the news on {0}"
+msgstr ""
+
+msgid "Read the order book"
+msgstr ""
+
+msgid "Read the order book's changes"
+msgstr ""
+
+msgid "Read the scripting guide"
+msgstr ""
+
+msgid "Read the seasonality"
+msgstr ""
+
+msgid "Read the tools' list"
+msgstr ""
+
+msgid "Read the trades"
+msgstr ""
+
+#, message
+msgid "Read {0}"
+msgstr ""
+
+#, message
+msgid "Read {0}'s bars"
+msgstr ""
+
+msgid "Real-time Indian prices with an Upstox account. Make an app at upstox.com/developer and paste its access token (it lasts until the next morning)."
+msgstr ""
+
+msgid "Realized"
+msgstr ""
+
+msgid "Rebalance now: fetch today's share counts and set the weights from them, keeping the level"
+msgstr ""
+
+#, message
+msgid "Rebalance {0}"
+msgstr ""
+
+#, message
+msgid "Rebalanced {0}"
+msgstr ""
+
+msgid "Rebalances"
+msgstr ""
+
+msgid "Rebalancing…"
+msgstr ""
+
+msgid "Receive"
+msgstr ""
+
+msgid "Receiving from {peer}"
+msgstr ""
+
+msgid "Recolour the charts"
+msgstr ""
+
+msgid "Recoloured the charts"
+msgstr ""
+
+msgid "Reconnecting"
+msgstr ""
+
+msgid "Rectangle"
+msgstr ""
+
+msgid "Red"
+msgstr ""
+
+msgid "Red list"
+msgstr ""
+
+msgid "Red up, green down"
+msgstr ""
+
+msgid "Redo"
+msgstr ""
+
+msgid "Refresh"
+msgstr ""
+
+msgid "Regression trend"
+msgstr ""
+
+msgid "Regression trend, Head and shoulders, ABCD, Elliott wave, Fib time zone, Flat top/bottom, Highlighter, Callout and Price label."
+msgstr ""
+
+msgid "Regular"
+msgstr ""
+
+msgid "Regular expression"
+msgstr ""
+
+msgid "Rel volume"
+msgstr ""
+
+msgid "Relative Strength Index"
+msgstr ""
+
+msgid "Relative Strength Index, 14 days"
+msgstr ""
+
+msgid "Relative Vigor Index"
+msgstr ""
+
+msgid "Relative Volatility Index"
+msgstr ""
+
+msgid "Relative rotation, from weekly closes: strength against the benchmark across, and whether that strength is rising up the side. Tails show the last six weeks"
+msgstr ""
+
+msgid "Relative strength"
+msgstr ""
+
+msgid "Relative strength →"
+msgstr ""
+
+msgid "Release notes"
+msgstr ""
+
+#, message
+msgid "Reloaded {file}: it changed on disk."
+msgstr ""
+
+msgid "Remove"
+msgstr ""
+
+msgid "Remove (Delete)"
+msgstr ""
+
+msgid "Remove 1 drawing"
+msgstr ""
+
+msgid "Remove 1 indicator"
+msgstr ""
+
+msgid "Remove drawings"
+msgstr ""
+
+msgid "Remove drawings or indicators"
+msgstr ""
+
+msgid "Remove flag"
+msgstr ""
+
+msgid "Remove from favorites"
+msgstr ""
+
+msgid "Remove from the top bar"
+msgstr ""
+
+msgid "Remove from watchlist"
+msgstr ""
+
+msgid "Remove from watchlist (Shift+Enter)"
+msgstr ""
+
+msgid "Remove indicators"
+msgstr ""
+
+msgid "Remove saved keys"
+msgstr ""
+
+msgid "Remove section"
+msgstr ""
+
+#, message
+msgid "Remove {0}"
+msgstr ""
+
+msgid "Remove {0} indicators"
+msgstr ""
+
+msgid "Remove {k} indicators"
+msgstr ""
+
+msgid "Remove {n} drawings"
+msgstr ""
+
+msgid "Removed drawings"
+msgstr ""
+
+#, message
+msgid "Removed {0}"
+msgstr ""
+
+msgid "Removes what's here for the items ticked above. A backup is saved first."
+msgstr ""
+
+msgid "Rename"
+msgstr ""
+
+msgid "Renko"
+msgstr ""
+
+msgid "Reopen closed workspace"
+msgstr ""
+
+msgid "Reopen the closed file"
+msgstr ""
+
+msgid "Reorder your watchlists"
+msgstr ""
+
+msgid "Repeat"
+msgstr ""
+
+msgid "Replace"
+msgstr ""
+
+msgid "Replace all"
+msgstr ""
+
+msgid "Replace and restart"
+msgstr ""
+
+msgid "Replace with"
+msgstr ""
+
+msgid "Replay"
+msgstr ""
+
+#, message
+msgid "Replay: {a}"
+msgstr ""
+
+msgid "Republic Day"
+msgstr ""
+
+msgid "Republic Proclamation Day"
+msgstr ""
+
+msgid "Reset"
+msgstr ""
+
+msgid "Reset account"
+msgstr ""
+
+msgid "Reset all"
+msgstr ""
+
+msgid "Reset chart sizes"
+msgstr ""
+
+msgid "Reset chart view"
+msgstr ""
+
+msgid "Reset levels"
+msgstr ""
+
+msgid "Reset points"
+msgstr ""
+
+msgid "Reset settings"
+msgstr ""
+
+msgid "Reset the account to change its currency"
+msgstr ""
+
+msgid "Reset the chart colours"
+msgstr ""
+
+msgid "Reset the chart view"
+msgstr ""
+
+msgid "Reset to default"
+msgstr ""
+
+msgid "Reset traded"
+msgstr ""
+
+msgid "Resize and maximize charts"
+msgstr ""
+
+msgid "Resize the panels"
+msgstr ""
+
+msgid "Resized the panels"
+msgstr ""
+
+msgid "Respect for the Aged Day"
+msgstr ""
+
+msgid "Restart SonicView"
+msgstr ""
+
+msgid "Restarting"
+msgstr ""
+
+msgid "Restore factory defaults"
+msgstr ""
+
+msgid "Restore panel"
+msgstr ""
+
+msgid "Restore|window"
+msgstr ""
+
+msgid "Resyncing"
+msgstr ""
+
+msgid "Return"
+msgstr ""
+
+msgid "Return of max drawdown"
+msgstr ""
+
+msgid "Return on account size required"
+msgstr ""
+
+msgid "Return on initial capital"
+msgstr ""
+
+msgid "Returns"
+msgstr ""
+
+msgid "Returns by period"
+msgstr ""
+
+msgid "Rev growth"
+msgstr ""
+
+msgid "Revenue growth"
+msgstr ""
+
+msgid "Revenue, year on year. For the index: the members' revenue together"
+msgstr ""
+
+msgid "Reversal"
+msgstr ""
+
+msgid "Reversal amount"
+msgstr ""
+
+msgid "Reverse"
+msgstr ""
+
+msgid "Reverse split 1:{0}"
+msgstr ""
+
+msgid "Reykjavík"
+msgstr ""
+
+msgid "Riga"
+msgstr ""
+
+msgid "Right"
+msgstr ""
+
+msgid "Right Bars"
+msgstr ""
+
+msgid "Right shoulder"
+msgstr ""
+
+msgid "Right-click a chart and pick Open in new window to put it on another monitor. It's saved with the layout."
+msgstr ""
+
+msgid "Right-click a watchlist row and pick Open in new workspace, or drag the row onto the workspace tabs."
+msgstr ""
+
+msgid "Right-click the price scale to fit it to the candles, so an indicator drawn far from the price no longer squashes them."
+msgstr ""
+
+msgid "Rises and falls"
+msgstr ""
+
+msgid "Risk"
+msgstr ""
+
+msgid "Risk/performance ratios"
+msgstr ""
+
+msgid "Risk/reward ratio: {rr}"
+msgstr ""
+
+msgid "Risk: {0} · Reward: {1}"
+msgstr ""
+
+msgid "Riyadh"
+msgstr ""
+
+msgid "Rome"
+msgstr ""
+
+msgid "Rotation"
+msgstr ""
+
+msgid "Routine backups"
+msgstr ""
+
+msgid "Row size"
+msgstr ""
+
+msgid "Ruin at drawdown"
+msgstr ""
+
+msgid "Run"
+msgstr ""
+
+msgid "Run IBKR's Client Portal gateway and log in; then use symbols like IBKR:AAPL. Needs IBKR market-data subscriptions."
+msgstr ""
+
+msgid "Run a command"
+msgstr ""
+
+msgid "Run the Strategy Lab"
+msgstr ""
+
+msgid "Run the debugger"
+msgstr ""
+
+msgid "Run the screener"
+msgstr ""
+
+msgid "Run the script"
+msgstr ""
+
+msgid "Run this in a terminal"
+msgstr ""
+
+msgid "Run-up"
+msgstr ""
+
+msgid "Running total from the best price"
+msgstr ""
+
+msgid "Running…"
+msgstr ""
+
+msgid "Runs"
+msgstr ""
+
+msgid "S&P 500"
+msgstr ""
+
+msgid "SCALE"
+msgstr ""
+
+msgid "SIP: prices from all US exchanges, not just IEX"
+msgstr ""
+
+msgid "SIX Swiss Exchange"
+msgstr ""
+
+msgid "SMA"
+msgstr ""
+
+msgid "SMA Length #1"
+msgstr ""
+
+msgid "SMA Length #2"
+msgstr ""
+
+msgid "SMA Length #3"
+msgstr ""
+
+msgid "SMA Length #4"
+msgstr ""
+
+msgid "SMI"
+msgstr ""
+
+msgid "SMI Ergodic Indicator"
+msgstr ""
+
+msgid "SMI Ergodic Oscillator"
+msgstr ""
+
+msgid "SMI-based EMA"
+msgstr ""
+
+msgid "SMMA (RMA)"
+msgstr ""
+
+msgid "SMTP server"
+msgstr ""
+
+msgid "Same % scale"
+msgstr ""
+
+msgid "Santiago"
+msgstr ""
+
+msgid "Sat"
+msgstr ""
+
+msgid "Saturday"
+msgstr ""
+
+msgid "Save"
+msgstr ""
+
+msgid "Save a screen and run it again in one click, or turn its matches into a watchlist."
+msgstr ""
+
+msgid "Save a snapshot"
+msgstr ""
+
+msgid "Save all"
+msgstr ""
+
+msgid "Save and add to the chart"
+msgstr ""
+
+msgid "Save and update the chart"
+msgstr ""
+
+msgid "Save as"
+msgstr ""
+
+msgid "Save as default"
+msgstr ""
+
+msgid "Save changes to {0} files?"
+msgstr ""
+
+msgid "Save changes to {name}?"
+msgstr ""
+
+msgid "Save changes to “{name}”?"
+msgstr ""
+
+msgid "Save chart template"
+msgstr ""
+
+msgid "Save drawing template"
+msgstr ""
+
+msgid "Save indicator template"
+msgstr ""
+
+msgid "Save layout"
+msgstr ""
+
+msgid "Save removes the {0} keys from this computer."
+msgstr ""
+
+msgid "Save screener template"
+msgstr ""
+
+msgid "Save template"
+msgstr ""
+
+msgid "Save template as"
+msgstr ""
+
+msgid "Save the layout"
+msgstr ""
+
+msgid "Save the results as CSV"
+msgstr ""
+
+msgid "Save the results as JSON"
+msgstr ""
+
+#, message
+msgid "Save the template {0}"
+msgstr ""
+
+msgid "Saved in your keychain."
+msgstr ""
+
+msgid "Saved the layout"
+msgstr ""
+
+#, message
+msgid "Saved the template {0}"
+msgstr ""
+
+#, message
+msgid "Saved to {0}"
+msgstr ""
+
+#, message
+msgid "Saved {file}."
+msgstr ""
+
+msgid "Saved."
+msgstr ""
+
+msgid "Saves everything to a folder you choose. Pick one OneDrive, Google Drive or Dropbox syncs to keep a copy online."
+msgstr ""
+
+msgid "Saving a backup"
+msgstr ""
+
+msgid "Say \"put that back\" and it takes back its last change. If you've changed the same thing since, it asks first."
+msgstr ""
+
+msgid "Scale and more"
+msgstr ""
+
+msgid "Scale price chart only"
+msgstr ""
+
+msgid "Scale settings"
+msgstr ""
+
+msgid "Scale the price chart only"
+msgstr ""
+
+msgid "Scales"
+msgstr ""
+
+msgid "Scales and lines"
+msgstr ""
+
+msgid "Scales text"
+msgstr ""
+
+msgid "Schiff"
+msgstr ""
+
+msgid "Screen for tickers whose RSI just crossed 60, not ones already above it. Works on any column, against a number or another column, within the last few bars."
+msgstr ""
+
+msgid "Screener"
+msgstr ""
+
+msgid "Screener settings"
+msgstr ""
+
+msgid "Screener templates"
+msgstr ""
+
+msgid "Script"
+msgstr ""
+
+msgid "Script failed"
+msgstr ""
+
+msgid "Scripts work through their history in the background, so prices and the rest of the app keep moving."
+msgstr ""
+
+msgid "Scroll a page"
+msgstr ""
+
+msgid "Scroll over the price or time scale to zoom it, as on TradingView."
+msgstr ""
+
+msgid "Scroll past the latest candle to draw in about two years of empty space, with its dates on the time axis."
+msgstr ""
+
+msgid "Scroll to the most recent bar"
+msgstr ""
+
+msgid "Search"
+msgstr ""
+
+msgid "Search chats"
+msgstr ""
+
+#, message
+msgid "Search for {0}"
+msgstr ""
+
+msgid "Search lists"
+msgstr ""
+
+msgid "Search options"
+msgstr ""
+
+msgid "Search shows prices"
+msgstr ""
+
+#, message
+msgid "Search symbols: {0}"
+msgstr ""
+
+#, message
+msgid "Search the web: {0}"
+msgstr ""
+
+#, message
+msgid "Searched for {0}"
+msgstr ""
+
+#, message
+msgid "Searched symbols: {0}"
+msgstr ""
+
+#, message
+msgid "Searched the web: {0}"
+msgstr ""
+
+msgid "Seasonality"
+msgstr ""
+
+msgid "Seasonality by Year"
+msgstr ""
+
+msgid "Seasonality on the chart"
+msgstr ""
+
+msgid "Seconds"
+msgstr ""
+
+msgid "Secret key"
+msgstr ""
+
+msgid "Secure connection failed"
+msgstr ""
+
+msgid "See what was bought and sold at each price inside every crypto candle. Pick Footprint in the bars style menu."
+msgstr ""
+
+msgid "See your price alerts as lines on the chart and drag one to move its alert. Turn them on in Chart settings → Scales and lines."
+msgstr ""
+
+msgid "Select all"
+msgstr ""
+
+msgid "Select bar"
+msgstr ""
+
+msgid "Select none"
+msgstr ""
+
+msgid "Select several drawings and group them from their bar or the Object tree, then show, hide, lock or remove them at once. The eye button also brings a drawing to the front or sends it back."
+msgstr ""
+
+msgid "Select {0} on the chart"
+msgstr ""
+
+msgid "Sell"
+msgstr ""
+
+msgid "Sell order filled."
+msgstr ""
+
+msgid "Send"
+msgstr ""
+
+msgid "Send a test email"
+msgstr ""
+
+msgid "Send a test message"
+msgstr ""
+
+msgid "Send backward"
+msgstr ""
+
+msgid "Send to"
+msgstr ""
+
+msgid "Send to a nearby device"
+msgstr ""
+
+msgid "Send to another device"
+msgstr ""
+
+msgid "Send to back"
+msgstr ""
+
+msgid "Sending"
+msgstr ""
+
+msgid "Sending to {name}"
+msgstr ""
+
+msgid "Sending to {peer}"
+msgstr ""
+
+msgid "Sent to {name}"
+msgstr ""
+
+msgid "Sent to {peer}"
+msgstr ""
+
+msgid "Sent. Check Telegram."
+msgstr ""
+
+msgid "Sent. Check your inbox."
+msgstr ""
+
+msgid "Seoul"
+msgstr ""
+
+msgid "Sep"
+msgstr ""
+
+msgid "September"
+msgstr ""
+
+msgid "Session"
+msgstr ""
+
+msgid "Session Volume Profile"
+msgstr ""
+
+msgid "Sessions"
+msgstr ""
+
+msgid "Set up Telegram in Settings → Notifications first."
+msgstr ""
+
+msgid "Set up Telegram in Settings → Notifications."
+msgstr ""
+
+msgid "Set up email in Settings → Notifications first."
+msgstr ""
+
+msgid "Set up email in Settings → Notifications."
+msgstr ""
+
+msgid "Settings"
+msgstr ""
+
+msgid "Settings → Chart → Up/down colours flips them across the app, as many Asian markets show them."
+msgstr ""
+
+msgid "Settings → Drawings sets how new drawings look. Right-click the chart for a quick menu."
+msgstr ""
+
+msgid "Settings → Export and import shows the SonicView apps near you. Pair once, then click one to send your workspace, no code needed."
+msgstr ""
+
+msgid "Settings → Export and import → Backup saves everything to a folder daily, weekly or monthly. Pick one that syncs online."
+msgstr ""
+
+msgid "Settings → Export and import → Import → Receive"
+msgstr ""
+
+msgid "Several drawings at once"
+msgstr ""
+
+msgid "Several indicators in the screener"
+msgstr ""
+
+msgid "Shade forex sessions on the chart"
+msgstr ""
+
+msgid "Shanghai"
+msgstr ""
+
+msgid "Shanghai Stock Exchange"
+msgstr ""
+
+msgid "Shapes"
+msgstr ""
+
+msgid "Sharpe"
+msgstr ""
+
+msgid "Sharpe ratio"
+msgstr ""
+
+msgid "Shift and Ctrl while drawing"
+msgstr ""
+
+msgid "Short"
+msgstr ""
+
+msgid "Short Length"
+msgstr ""
+
+msgid "Short MA"
+msgstr ""
+
+msgid "Short MA length"
+msgstr ""
+
+msgid "Short RCI"
+msgstr ""
+
+msgid "Short RCI Length"
+msgstr ""
+
+msgid "Short RoC Length"
+msgstr ""
+
+msgid "Short position"
+msgstr ""
+
+msgid "Short {0}"
+msgstr ""
+
+msgid "Shortcuts draw at the pointer"
+msgstr ""
+
+msgid "Show"
+msgstr ""
+
+msgid "Show POC"
+msgstr ""
+
+msgid "Show Pearson's R"
+msgstr ""
+
+msgid "Show all (double-click)"
+msgstr ""
+
+msgid "Show all charts"
+msgstr ""
+
+msgid "Show favorite drawings toolbar"
+msgstr ""
+
+msgid "Show files"
+msgstr ""
+
+msgid "Show history"
+msgstr ""
+
+msgid "Show in folder"
+msgstr ""
+
+msgid "Show in the status bar"
+msgstr ""
+
+msgid "Show in the top bar"
+msgstr ""
+
+msgid "Show indicator legend"
+msgstr ""
+
+msgid "Show labels"
+msgstr ""
+
+msgid "Show on intervals"
+msgstr ""
+
+msgid "Show or hide"
+msgstr ""
+
+msgid "Show or hide the files"
+msgstr ""
+
+msgid "Show prices"
+msgstr ""
+
+msgid "Show symbol logos"
+msgstr ""
+
+msgid "Show the Editor's shortcuts"
+msgstr ""
+
+msgid "Show the drawing toolbar"
+msgstr ""
+
+msgid "Show turnover"
+msgstr ""
+
+msgid "Show value area high and low"
+msgstr ""
+
+msgid "Showa Day"
+msgstr ""
+
+#, message
+msgid "Showing {te}'s {td} instead."
+msgstr ""
+
+msgid "Shows after your first message."
+msgstr ""
+
+msgid "Shri Mahavir Jayanti"
+msgstr ""
+
+msgid "Shri Ram Navami"
+msgstr ""
+
+msgid "Shrinking the layout hides the extra charts instead of losing them, and growing it brings them back. New charts start as a copy of the active one or blank, as you choose."
+msgstr ""
+
+msgid "Shuffle the order"
+msgstr ""
+
+msgid "Side"
+msgstr ""
+
+msgid "Sigma"
+msgstr ""
+
+msgid "Sign in to {0}"
+msgstr ""
+
+msgid "Signal"
+msgstr ""
+
+msgid "Signal Length"
+msgstr ""
+
+msgid "Signal Line Length"
+msgstr ""
+
+msgid "Signal Line MA Type"
+msgstr ""
+
+msgid "Signal Smoothing"
+msgstr ""
+
+msgid "Signal labels"
+msgstr ""
+
+msgid "Signal line"
+msgstr ""
+
+msgid "Signed in"
+msgstr ""
+
+msgid "Signed out"
+msgstr ""
+
+msgid "Singapore"
+msgstr ""
+
+msgid "Singapore Exchange"
+msgstr ""
+
+msgid "Size"
+msgstr ""
+
+msgid "Sized by 24h volume, from {0}"
+msgstr ""
+
+msgid "Sized by market cap, from {0}"
+msgstr ""
+
+msgid "Slash commands and modes"
+msgstr ""
+
+msgid "Slippage"
+msgstr ""
+
+msgid "Slow Length"
+msgstr ""
+
+msgid "Slow length"
+msgstr ""
+
+msgid "Small numbers: added (+) or pulled (−) in the last {win}"
+msgstr ""
+
+msgid "Smallest max drawdown"
+msgstr ""
+
+msgid "Smoothed Moving Average"
+msgstr ""
+
+msgid "Smoother and lighter"
+msgstr ""
+
+msgid "Smoother motion"
+msgstr ""
+
+msgid "Smoother symbol switching"
+msgstr ""
+
+msgid "Smoothing"
+msgstr ""
+
+msgid "Smoothing Length"
+msgstr ""
+
+msgid "Snapshot copied"
+msgstr ""
+
+msgid "Snapshot saved"
+msgstr ""
+
+msgid "Snapshots"
+msgstr ""
+
+msgid "Sold"
+msgstr ""
+
+msgid "Sold and bought"
+msgstr ""
+
+msgid "Sold here by sellers hitting bids, since {since}"
+msgstr ""
+
+#, message
+msgid "Sold {qty} {sym} at {price}"
+msgstr ""
+
+msgid "Solid"
+msgstr ""
+
+msgid "Some are on the chart. Deleting them takes them off the chart too."
+msgstr ""
+
+msgid "Some stocks showed a sudden drop or jump on 1 January where Yahoo had only partly adjusted for a split or bonus. Those charts are smooth again."
+msgstr ""
+
+msgid "Someone entered the wrong code."
+msgstr ""
+
+msgid "Something to remember"
+msgstr ""
+
+msgid "Something went wrong in the run."
+msgstr ""
+
+msgid "Sort by name"
+msgstr ""
+
+msgid "Sort by weight"
+msgstr ""
+
+msgid "Sortino ratio"
+msgstr ""
+
+msgid "Sound"
+msgstr ""
+
+msgid "Source"
+msgstr ""
+
+msgid "Source code"
+msgstr ""
+
+msgid "Sources"
+msgstr ""
+
+msgid "Special hours"
+msgstr ""
+
+msgid "Special session"
+msgstr ""
+
+msgid "Speed: time per bar (click to change)"
+msgstr ""
+
+msgid "Split"
+msgstr ""
+
+msgid "Split or bonus"
+msgstr ""
+
+msgid "Sports Day"
+msgstr ""
+
+msgid "Spot"
+msgstr ""
+
+msgid "Spread {0}"
+msgstr ""
+
+msgid "Spring Bank Holiday"
+msgstr ""
+
+msgid "StDev"
+msgstr ""
+
+msgid "Stale"
+msgstr ""
+
+msgid "Standard Deviation"
+msgstr ""
+
+msgid "Standard Error"
+msgstr ""
+
+msgid "Standard Error Bands"
+msgstr ""
+
+msgid "Standard deviations"
+msgstr ""
+
+msgid "Star Candles, Line or any style in the Bars style menu and it sits in the top bar, one click away. Intervals and styles now work the same way: stars on every row, and the menu stays open while you pick."
+msgstr ""
+
+msgid "Star tools in the drawing toolbar's lists for a small bar over the chart. Turn it on with the star in the drawing toolbar."
+msgstr ""
+
+msgid "Start"
+msgstr ""
+
+msgid "Start Sold and Bought again from now"
+msgstr ""
+
+#, message
+msgid "Start a helper: {0}"
+msgstr ""
+
+#, message
+msgid "Start a replay at {0}"
+msgstr ""
+
+msgid "Start again"
+msgstr ""
+
+#, message
+msgid "Started a helper: {0}"
+msgstr ""
+
+#, message
+msgid "Started a replay at {0}"
+msgstr ""
+
+msgid "Starting capital"
+msgstr ""
+
+msgid "Startup"
+msgstr ""
+
+msgid "Stats"
+msgstr ""
+
+msgid "Status"
+msgstr ""
+
+msgid "Status line"
+msgstr ""
+
+msgid "Stay in drawing mode"
+msgstr ""
+
+msgid "Stay in drawing mode, under the magnet, keeps a drawing tool picked after each drawing."
+msgstr ""
+
+msgid "StdDev"
+msgstr ""
+
+msgid "Step line"
+msgstr ""
+
+msgid "Step line with breaks"
+msgstr ""
+
+msgid "Step line with diamonds"
+msgstr ""
+
+msgid "Step one bar"
+msgstr ""
+
+msgid "Step the replay"
+msgstr ""
+
+msgid "Stepped the replay"
+msgstr ""
+
+msgid "Stochastic"
+msgstr ""
+
+msgid "Stochastic Length"
+msgstr ""
+
+msgid "Stochastic Momentum Index"
+msgstr ""
+
+msgid "Stochastic RSI"
+msgstr ""
+
+msgid "Stockholm"
+msgstr ""
+
+msgid "Stocks"
+msgstr ""
+
+msgid "Stocks, FIIs and ETFs from B3, 15 minutes late. Search for a ticker like PETR4."
+msgstr ""
+
+msgid "Stocks, indices and forex on your charts update every 10 seconds while their market is open, and 1-minute charts now move with every update."
+msgstr ""
+
+msgid "Stop"
+msgstr ""
+
+msgid "Stop Length"
+msgstr ""
+
+msgid "Stop Long"
+msgstr ""
+
+msgid "Stop Short"
+msgstr ""
+
+msgid "Stop limit"
+msgstr ""
+
+msgid "Stop loss"
+msgstr ""
+
+msgid "Stop price"
+msgstr ""
+
+msgid "Stop: {0} ({1})"
+msgstr ""
+
+msgid "Stopped"
+msgstr ""
+
+msgid "Stopped here: {0}"
+msgstr ""
+
+msgid "Stopped."
+msgstr ""
+
+msgid "Stop|order"
+msgstr ""
+
+msgid "Strategies on live bars"
+msgstr ""
+
+msgid "Strategies that reverse at full size really reverse, and a margin call sells just enough to cover."
+msgstr ""
+
+msgid "Strategy"
+msgstr ""
+
+msgid "Strategy Lab"
+msgstr ""
+
+msgid "Strategy Lab settings"
+msgstr ""
+
+msgid "Strategy Report"
+msgstr ""
+
+msgid "Strategy entries are blue or red and exits magenta, with the order's name and quantity under each. Choose what shows in the strategy's Properties."
+msgstr ""
+
+msgid "Strategy outperformance"
+msgstr ""
+
+msgid "Strategy settings"
+msgstr ""
+
+msgid "Strategy settings → Style can turn off the trade links and the position's average price line."
+msgstr ""
+
+msgid "Strategy settings: capital, order size, commission, slippage and margin"
+msgstr ""
+
+msgid "Strict"
+msgstr ""
+
+msgid "Style"
+msgstr ""
+
+msgid "Suggestions"
+msgstr ""
+
+msgid "Summer Bank Holiday"
+msgstr ""
+
+msgid "Sun"
+msgstr ""
+
+msgid "Sunday"
+msgstr ""
+
+msgid "Supertrend"
+msgstr ""
+
+msgid "Swatches"
+msgstr ""
+
+msgid "Swiss National Day"
+msgstr ""
+
+msgid "Switch agent"
+msgstr ""
+
+msgid "Switch to dark theme"
+msgstr ""
+
+msgid "Switch to light theme"
+msgstr ""
+
+#, message
+msgid "Switch to {0}"
+msgstr ""
+
+#, message
+msgid "Switched to {0}"
+msgstr ""
+
+msgid "Switching symbols no longer reconnects your whole watchlist, so exchanges don't block you and prices keep streaming."
+msgstr ""
+
+msgid "Sydney"
+msgstr ""
+
+msgid "Symbol"
+msgstr ""
+
+msgid "Symbol last price label"
+msgstr ""
+
+msgid "Symbol last price line"
+msgstr ""
+
+msgid "Symbol logos"
+msgstr ""
+
+msgid "Symbol or formula, e.g. BTCUSDT, AAPL, BTCUSDT/ETHUSDT"
+msgstr ""
+
+msgid "Symbol search"
+msgstr ""
+
+msgid "Symbol search (start typing anywhere)"
+msgstr ""
+
+msgid "Symbol search that keeps up"
+msgstr ""
+
+msgid "Symbol watermark"
+msgstr ""
+
+msgid "Symbols"
+msgstr ""
+
+msgid "System ({0})"
+msgstr ""
+
+msgid "São Paulo"
+msgstr ""
+
+msgid "THIS LAYOUT"
+msgstr ""
+
+msgid "TRIX"
+msgstr ""
+
+msgid "TWAP"
+msgstr ""
+
+msgid "Table"
+msgstr ""
+
+msgid "Taipei"
+msgstr ""
+
+msgid "Taiwan Restoration Day"
+msgstr ""
+
+msgid "Taiwan Stock Exchange"
+msgstr ""
+
+msgid "Take a picture of the chart"
+msgstr ""
+
+msgid "Take a snapshot (Alt+S)"
+msgstr ""
+
+msgid "Take back a change"
+msgstr ""
+
+msgid "Take profit"
+msgstr ""
+
+msgid "Takes it out of SonicView. Its chats stay."
+msgstr ""
+
+msgid "Tallinn"
+msgstr ""
+
+msgid "Target {0}"
+msgstr ""
+
+msgid "Target {lo}%"
+msgstr ""
+
+msgid "Target {lo}–{hi}%"
+msgstr ""
+
+msgid "Target: {0} ({1})"
+msgstr ""
+
+msgid "Tashkent"
+msgstr ""
+
+msgid "Teachers' Day"
+msgstr ""
+
+msgid "Technical Ratings"
+msgstr ""
+
+msgid "Technicals"
+msgstr ""
+
+msgid "Teeth"
+msgstr ""
+
+msgid "Teeth Length"
+msgstr ""
+
+msgid "Teeth Offset"
+msgstr ""
+
+msgid "Tehran"
+msgstr ""
+
+msgid "Telegram"
+msgstr ""
+
+msgid "Template"
+msgstr ""
+
+msgid "Template  {0}"
+msgstr ""
+
+msgid "Templates"
+msgstr ""
+
+msgid "Templates that keep the text"
+msgstr ""
+
+msgid "Test"
+msgstr ""
+
+msgid "Testing"
+msgstr ""
+
+msgid "Text"
+msgstr ""
+
+msgid "Text file"
+msgstr ""
+
+msgid "Text on lines and boxes"
+msgstr ""
+
+msgid "Thanksgiving"
+msgstr ""
+
+msgid "Thanksgiving Day"
+msgstr ""
+
+msgid "That code doesn't match. Check the other device and try again."
+msgstr ""
+
+#, message
+msgid "That file is damaged. Export it again."
+msgstr ""
+
+msgid "That file is too big for a list."
+msgstr ""
+
+#, message
+msgid "That file is too big to import."
+msgstr ""
+
+#, message
+msgid "That isn't an SonicView export file."
+msgstr ""
+
+msgid "That list has no symbols."
+msgstr ""
+
+#, message
+msgid "That price isn't valid."
+msgstr ""
+
+msgid "That watchlist has no symbols."
+msgstr ""
+
+#, message
+msgid "That's {0} combinations per window, more than the grid's {1}. Narrow the ranges or use Random or Bayesian."
+msgstr ""
+
+#, message
+msgid "That's {combos} combinations, more than the grid's {MAX_GRID}. Narrow the ranges or use Random or Bayesian."
+msgstr ""
+
+msgid "The + beside the indicator adds another, up to 15, each its own column with its own settings. Search the list, and hide the columns you don't need."
+msgstr ""
+
+msgid "The Calendar lists rate decisions, inflation, jobs and GDP releases beside market holidays, with a countdown to the next one. Pick your markets at its top right."
+msgstr ""
+
+msgid "The Calendar shows a 24-hour clock of the forex sessions and your markets, with how long each has left. Tick Show in the status bar to see the open ones beside the clock."
+msgstr ""
+
+#, message
+msgid "The Editor's files are too big to export (1 GB at most)."
+msgstr ""
+
+#, message
+msgid "The Fed funds rate is published once a day. Pick 1D or longer."
+msgstr ""
+
+msgid "The IBKR gateway isn't logged in. Log in to it in your browser."
+msgstr ""
+
+#, message
+msgid "The New York Fed sent no rates."
+msgstr ""
+
+#, message
+msgid "The New York Fed's rates didn't load."
+msgstr ""
+
+msgid "The OpenCode or ChatGPT desktop app is enough: SonicView uses the tool inside it. Installs from npm, Bun, Homebrew and others are found too."
+msgstr ""
+
+msgid "The account was reset."
+msgstr ""
+
+msgid "The agent does more"
+msgstr ""
+
+msgid "The agent does more for you"
+msgstr ""
+
+msgid "The agent knows more"
+msgstr ""
+
+msgid "The agent's cursor draws on the chart, works the panels and types its code into the Editor."
+msgstr ""
+
+msgid "The bug button beside Run steps your script through the bars and shows every variable's value on each one."
+msgstr ""
+
+msgid "The calculator on a Long or Short position opens Entry, Take profit and Stop loss to type in."
+msgstr ""
+
+msgid "The calculator on a Long or Short position's bar works out how much to trade for the risk you choose."
+msgstr ""
+
+msgid "The change over every period at once"
+msgstr ""
+
+msgid "The chart has changed: debug again to follow it."
+msgstr ""
+
+msgid "The chart reloads when you save there"
+msgstr ""
+
+msgid "The colour picker has a Custom tab: a spectrum, a hue bar, and hex and RGB."
+msgstr ""
+
+msgid "The connection dropped. The code still works."
+msgstr ""
+
+msgid "The connection dropped. Try again."
+msgstr ""
+
+#, message
+msgid "The data service answered with an error ({c})."
+msgstr ""
+
+#, message
+msgid "The data service is limiting requests. Trying again in {min} min."
+msgstr ""
+
+#, message
+msgid "The data service refused the key. Check it in Settings → Data providers."
+msgstr ""
+
+msgid "The download came through damaged. Try again."
+msgstr ""
+
+msgid "The equity chart starts at the first trade"
+msgstr ""
+
+msgid "The eye in a drawing's toolbar shows it only on some intervals, so a zone drawn on 4h stays off the 15-minute chart."
+msgstr ""
+
+msgid "The gateway URL should look like https://localhost:5000"
+msgstr ""
+
+msgid "The install command tries again when a connection drops, and downloads somewhere else when the temporary folder is full."
+msgstr ""
+
+msgid "The market overview and the Indices tab get charts: performance, leaders and laggards, rotation, correlation, valuation and more. Pick one beside the heatmap."
+msgstr ""
+
+msgid "The movers come from Binance, Bybit, OKX, Coinbase and Bitfinex, without coins that stopped trading."
+msgstr ""
+
+msgid "The other device runs a different version of SonicView. Update both, then try again."
+msgstr ""
+
+msgid "The pencil is back"
+msgstr ""
+
+msgid "The port should be a number, usually 587 or 465."
+msgstr ""
+
+msgid "The proxy isn't answering"
+msgstr ""
+
+msgid "The quantity rounds down to it; 0 for any."
+msgstr ""
+
+msgid "The same, and it also starts when you log in to your computer, so alerts keep working after a restart."
+msgstr ""
+
+msgid "The script crashed."
+msgstr ""
+
+msgid "The script failed on this symbol."
+msgstr ""
+
+msgid "The script reads other symbols or shorter intervals, which a portfolio run doesn't load."
+msgstr ""
+
+msgid "The small button under the chart's legend hides the indicator rows, so you can see the chart."
+msgstr ""
+
+#, message
+msgid "The stop-loss has to be {0} the entry price."
+msgstr ""
+
+msgid "The strategy isn't on the chart any more."
+msgstr ""
+
+#, message
+msgid "The take-profit has to be {0} the entry price."
+msgstr ""
+
+msgid "The webhook URL should start with https://"
+msgstr ""
+
+msgid "The {n} largest"
+msgstr ""
+
+msgid "Theme"
+msgstr ""
+
+msgid "Themes in pairs"
+msgstr ""
+
+#, message
+msgid "There are no bars to test on yet."
+msgstr ""
+
+msgid "There isn't room on this computer to download it."
+msgstr ""
+
+msgid "There's already an account with this name."
+msgstr ""
+
+#, message
+msgid "There's already something called {name} there."
+msgstr ""
+
+msgid "There's no free order book for this market. Crypto exchanges have one."
+msgstr ""
+
+msgid "There's no image or file on the clipboard."
+msgstr ""
+
+msgid "They can change settings, sync your charts, lock drawings and save pictures, and a glowing dot shows where they're working."
+msgstr ""
+
+msgid "They're built from the smaller bars inside each candle, so the volume sits at the prices where it traded."
+msgstr ""
+
+msgid "Thinking"
+msgstr ""
+
+#, message
+msgid "This data service doesn't serve your region. Another proxy or VPN server may work."
+msgstr ""
+
+msgid "This device"
+msgstr ""
+
+msgid "This drawing and new ones go back to the standard style"
+msgstr ""
+
+msgid "This file has a Python script"
+msgstr ""
+
+msgid "This file has nothing in it to import."
+msgstr ""
+
+msgid "This file has {0} Python scripts"
+msgstr ""
+
+#, message
+msgid "This file was made by a newer version of SonicView. Update SonicView to import it."
+msgstr ""
+
+#, message
+msgid "This is a development copy: it doesn't update itself."
+msgstr ""
+
+msgid "This is a library: import it from another script."
+msgstr ""
+
+msgid "This strategy can't be compiled for other symbols."
+msgstr ""
+
+msgid "This strategy has no inputs to vary."
+msgstr ""
+
+msgid "This strategy reads another indicator, so it can't run on other symbols."
+msgstr ""
+
+msgid "This week"
+msgstr ""
+
+msgid "Thu"
+msgstr ""
+
+msgid "Thursday"
+msgstr ""
+
+#, message
+msgid "Tick members of {0}"
+msgstr ""
+
+msgid "Tick the inputs to vary."
+msgstr ""
+
+#, message
+msgid "Ticked members of {0}"
+msgstr ""
+
+msgid "Ticks"
+msgstr ""
+
+msgid "Tidier positions"
+msgstr ""
+
+msgid "Tiles show the regular session. Hover one for its extended-hours price."
+msgstr ""
+
+msgid "Time"
+msgstr ""
+
+msgid "Time Weighted Average Price"
+msgstr ""
+
+msgid "Timed out"
+msgstr ""
+
+msgid "Timeframe"
+msgstr ""
+
+msgid "Timezone"
+msgstr ""
+
+msgid "Tip"
+msgstr ""
+
+msgid "Tiradentes"
+msgstr ""
+
+msgid "Title"
+msgstr ""
+
+msgid "Today"
+msgstr ""
+
+msgid "Today's weight in the index"
+msgstr ""
+
+msgid "Tokelau"
+msgstr ""
+
+msgid "Token: OANDA → My Services → Manage API Access. Use symbols like OANDA:EURUSD."
+msgstr ""
+
+msgid "Tokyo"
+msgstr ""
+
+msgid "Tomorrow"
+msgstr ""
+
+msgid "Tone"
+msgstr ""
+
+msgid "Too many wrong codes. Start again."
+msgstr ""
+
+msgid "Took a picture of the chart"
+msgstr ""
+
+msgid "Took back a change"
+msgstr ""
+
+msgid "Top"
+msgstr ""
+
+msgid "Top 150"
+msgstr ""
+
+msgid "Toronto"
+msgstr ""
+
+msgid "Toronto Stock Exchange"
+msgstr ""
+
+msgid "Total"
+msgstr ""
+
+msgid "Total P&L"
+msgstr ""
+
+msgid "Total open trades"
+msgstr ""
+
+msgid "Total trades"
+msgstr ""
+
+msgid "Trade"
+msgstr ""
+
+msgid "Trade #"
+msgstr ""
+
+msgid "Trade is on: click a bid to buy there, an ask to sell there. Paper trading only."
+msgstr ""
+
+msgid "Trade links"
+msgstr ""
+
+msgid "Trade marks as on TradingView"
+msgstr ""
+
+msgid "Trade {0} · {1}"
+msgstr ""
+
+msgid "Traded"
+msgstr ""
+
+msgid "Trades"
+msgstr ""
+
+msgid "Trades analysis"
+msgstr ""
+
+msgid "Trades on chart"
+msgstr ""
+
+msgid "Trading Sessions"
+msgstr ""
+
+msgid "Trading pauses until the book is live"
+msgstr ""
+
+msgid "Trading range"
+msgstr ""
+
+msgid "Trading sessions"
+msgstr ""
+
+msgid "TradingView's Pine libraries"
+msgstr ""
+
+msgid "Traditional"
+msgstr ""
+
+msgid "Trail by"
+msgstr ""
+
+msgid "Trailing stop"
+msgstr ""
+
+msgid "Trailing twelve months. For the index: weighted by revenue"
+msgstr ""
+
+msgid "Trend"
+msgstr ""
+
+msgid "Trend Strength Index"
+msgstr ""
+
+msgid "Trend line"
+msgstr ""
+
+msgid "Trend line tools"
+msgstr ""
+
+msgid "Trend-based fib extension"
+msgstr ""
+
+msgid "Triangle"
+msgstr ""
+
+msgid "Tries all {0} choices"
+msgstr ""
+
+msgid "Tries on and off"
+msgstr ""
+
+msgid "Trigger"
+msgstr ""
+
+msgid "Triggered"
+msgstr ""
+
+msgid "Triple EMA"
+msgstr ""
+
+msgid "Triyearly"
+msgstr ""
+
+msgid "True Range"
+msgstr ""
+
+msgid "True Strength Index"
+msgstr ""
+
+msgid "Truer volume profiles"
+msgstr ""
+
+msgid "Trust"
+msgstr ""
+
+msgid "Trust {peer}?"
+msgstr ""
+
+msgid "Trusted devices on this network can send to this one while SonicView is open. Nothing else can see it."
+msgstr ""
+
+msgid "Trusted {when}"
+msgstr ""
+
+msgid "Try again"
+msgstr ""
+
+msgid "Tue"
+msgstr ""
+
+msgid "Tuesday"
+msgstr ""
+
+msgid "Turn on Bar magnifier in a strategy's Properties and its stops and limits fill along the smaller bars inside each bar, as on TradingView."
+msgstr ""
+
+msgid "Turn on Show turnover in its settings to see how much money traded, not just how many shares or coins."
+msgstr ""
+
+msgid "Turn on to trade from the ladder (paper only)"
+msgstr ""
+
+msgid "Turn pre-market and after hours on in Chart settings. They now also come from Interactive Brokers and Alpaca."
+msgstr ""
+
+msgid "Turn the price scale upside down from its right-click menu, or with Alt I."
+msgstr ""
+
+msgid "Turnover"
+msgstr ""
+
+msgid "Turnover (est.)"
+msgstr ""
+
+msgid "Turnover on the Volume indicator"
+msgstr ""
+
+msgid "Two more crypto exchanges, free and live: charts, watchlist prices, alerts and order flow."
+msgstr ""
+
+msgid "Two years of empty chart ahead"
+msgstr ""
+
+msgid "Type"
+msgstr ""
+
+msgid "Type / in the agent panel for the agent's own commands, and pick how much each agent may do without asking."
+msgstr ""
+
+msgid "Type a horizontal line's price in its toolbar, or any drawing's points under Coordinates, with a calendar for the date."
+msgstr ""
+
+msgid "Type a number"
+msgstr ""
+
+msgid "Type a position's prices"
+msgstr ""
+
+msgid "Type a ticker and press Enter to open exactly that one, at once. Delisted Binance pairs can be found too."
+msgstr ""
+
+msgid "Type anywhere"
+msgstr ""
+
+msgid "UO"
+msgstr ""
+
+msgid "US Markets"
+msgstr ""
+
+msgid "US and Indian stocks"
+msgstr ""
+
+msgid "US index futures"
+msgstr ""
+
+msgid "US large caps"
+msgstr ""
+
+msgid "US stocks"
+msgstr ""
+
+msgid "USA"
+msgstr ""
+
+msgid "Ultimate Oscillator"
+msgstr ""
+
+msgid "Ultra"
+msgstr ""
+
+msgid "Uncomment lines"
+msgstr ""
+
+msgid "Undo"
+msgstr ""
+
+msgid "Undo what the agent did"
+msgstr ""
+
+msgid "Undo, redo and save buttons, files that can save themselves, and a question before a file or SonicView closes with unsaved changes."
+msgstr ""
+
+#, message
+msgid "Unexpected reply from the data service."
+msgstr ""
+
+msgid "Ungroup"
+msgstr ""
+
+msgid "Union Budget session"
+msgstr ""
+
+msgid "Unpin"
+msgstr ""
+
+msgid "Unrealized"
+msgstr ""
+
+msgid "Until I stop it"
+msgstr ""
+
+msgid "Untitled"
+msgstr ""
+
+msgid "Up"
+msgstr ""
+
+msgid "Up / down"
+msgstr ""
+
+msgid "Up Trend"
+msgstr ""
+
+msgid "Up volume"
+msgstr ""
+
+msgid "Up/Down"
+msgstr ""
+
+msgid "Up/Down Volume"
+msgstr ""
+
+msgid "Up/down colours"
+msgstr ""
+
+msgid "UpDown Length"
+msgstr ""
+
+msgid "Upcoming"
+msgstr ""
+
+msgid "Update Antigravity to see your usage here."
+msgstr ""
+
+msgid "Update available"
+msgstr ""
+
+msgid "Update checks while it's open"
+msgstr ""
+
+msgid "Update failed"
+msgstr ""
+
+msgid "Update installed"
+msgstr ""
+
+msgid "Update on chart"
+msgstr ""
+
+msgid "Update to {0}"
+msgstr ""
+
+#, message
+msgid "Updated {file} on the chart."
+msgstr ""
+
+msgid "Updates"
+msgstr ""
+
+msgid "Updates that don't get stuck"
+msgstr ""
+
+msgid "Upper"
+msgstr ""
+
+msgid "Upper Band"
+msgstr ""
+
+msgid "Upper Band #1"
+msgstr ""
+
+msgid "Upper Band #2"
+msgstr ""
+
+msgid "Upper Band #3"
+msgstr ""
+
+msgid "Upper color"
+msgstr ""
+
+msgid "Upper deviation"
+msgstr ""
+
+msgid "Upper length"
+msgstr ""
+
+msgid "Upper multiplier"
+msgstr ""
+
+msgid "Upper offset"
+msgstr ""
+
+#, message
+msgid "Upstox doesn't list {0}."
+msgstr ""
+
+#, message
+msgid "Upstox has no {0} bars"
+msgstr ""
+
+msgid "Upstox refused the token. It lasts until the next morning: paste a new one."
+msgstr ""
+
+#, message
+msgid "Upstox: couldn't read the instrument list."
+msgstr ""
+
+#, message
+msgid "Upstox: no quote for this symbol."
+msgstr ""
+
+msgid "Uptrend Highlighter"
+msgstr ""
+
+msgid "Use Exponential MA"
+msgstr ""
+
+msgid "Use Google's Antigravity CLI beside Claude and Codex. It runs your own agy with your own sign-in, sees the chart and uses the same tools."
+msgstr ""
+
+msgid "Use an OTP instead"
+msgstr ""
+
+msgid "Use an address like socks5://127.0.0.1:7890 or http://127.0.0.1:7890"
+msgstr ""
+
+msgid "Use daily-based values"
+msgstr ""
+
+msgid "Use the Strategy Lab"
+msgstr ""
+
+msgid "Use the default folder"
+msgstr ""
+
+msgid "Use the gateway"
+msgstr ""
+
+msgid "Use the indices"
+msgstr ""
+
+msgid "Use the screener"
+msgstr ""
+
+msgid "Use the system's title bar"
+msgstr ""
+
+msgid "Use this style for new drawings of this kind"
+msgstr ""
+
+msgid "Used the Strategy Lab"
+msgstr ""
+
+msgid "Used the indices"
+msgstr ""
+
+msgid "Used the screener"
+msgstr ""
+
+msgid "Using your computer's proxy: {u}"
+msgstr ""
+
+#, message
+msgid "Using {0}."
+msgstr ""
+
+msgid "Usually moves markets a lot"
+msgstr ""
+
+msgid "Usually moves markets little"
+msgstr ""
+
+msgid "Usually moves markets some"
+msgstr ""
+
+msgid "Usually the busiest hours of the day"
+msgstr ""
+
+msgid "VI +"
+msgstr ""
+
+msgid "VI -"
+msgstr ""
+
+msgid "VWAP"
+msgstr ""
+
+msgid "VWAP Settings"
+msgstr ""
+
+msgid "VWMA"
+msgstr ""
+
+msgid "Valuation"
+msgstr ""
+
+msgid "Value"
+msgstr ""
+
+msgid "Value area down"
+msgstr ""
+
+msgid "Value area up"
+msgstr ""
+
+msgid "Value area volume %"
+msgstr ""
+
+msgid "Values"
+msgstr ""
+
+msgid "Vancouver"
+msgstr ""
+
+msgid "Vert grid lines"
+msgstr ""
+
+msgid "Vertical line"
+msgstr ""
+
+msgid "Vertical toolbar"
+msgstr ""
+
+msgid "Victoria Day"
+msgstr ""
+
+msgid "Vienna"
+msgstr ""
+
+msgid "Vilnius"
+msgstr ""
+
+msgid "Visibility"
+msgstr ""
+
+msgid "Visible Average Price"
+msgstr ""
+
+msgid "Visible as {0}"
+msgstr ""
+
+msgid "Visual order and visibility on intervals"
+msgstr ""
+
+msgid "Vol {0}"
+msgstr ""
+
+msgid "Volatility"
+msgstr ""
+
+msgid "Volatility Stop"
+msgstr ""
+
+msgid "Volume"
+msgstr ""
+
+msgid "Volume MA"
+msgstr ""
+
+msgid "Volume Osc"
+msgstr ""
+
+msgid "Volume Oscillator"
+msgstr ""
+
+msgid "Volume Profile Visible Range"
+msgstr ""
+
+msgid "Volume Weighted Moving Average"
+msgstr ""
+
+msgid "Volume delta and ratings"
+msgstr ""
+
+msgid "Volume leaders"
+msgstr ""
+
+msgid "Vortex Indicator"
+msgstr ""
+
+msgid "WMA"
+msgstr ""
+
+msgid "WMA Length"
+msgstr ""
+
+msgid "Waiting at this price"
+msgstr ""
+
+msgid "Waiting for Windows"
+msgstr ""
+
+msgid "Waiting for the other device"
+msgstr ""
+
+msgid "Waiting for you to sign in"
+msgstr ""
+
+msgid "Waiting for your answer"
+msgstr ""
+
+msgid "Waiting for {name}"
+msgstr ""
+
+msgid "Waiting for {name} to accept"
+msgstr ""
+
+msgid "Waiting for {peer}"
+msgstr ""
+
+msgid "Waiting to buy"
+msgstr ""
+
+msgid "Waiting to buy. Click a row here to buy at that price."
+msgstr ""
+
+msgid "Waiting to sell"
+msgstr ""
+
+msgid "Waiting to sell. Click a row here to sell at that price."
+msgstr ""
+
+msgid "Walk the watchlist, the screener and every menu with ↑ ↓, open a symbol with Enter, and take one off the watchlist with Delete."
+msgstr ""
+
+msgid "Walk-forward"
+msgstr ""
+
+msgid "Warning"
+msgstr ""
+
+msgid "Warsaw"
+msgstr ""
+
+msgid "Washington's Birthday"
+msgstr ""
+
+msgid "Watch"
+msgstr ""
+
+msgid "Watch the agent work"
+msgstr ""
+
+msgid "Watches the first {MAX_LIST} symbols."
+msgstr ""
+
+msgid "Watchlist"
+msgstr ""
+
+#, message
+msgid "Watchlist: {0}"
+msgstr ""
+
+msgid "Watchlists"
+msgstr ""
+
+msgid "Watchlists from a file"
+msgstr ""
+
+msgid "Weakening"
+msgstr ""
+
+msgid "Webhook"
+msgstr ""
+
+msgid "Webhook URL"
+msgstr ""
+
+msgid "Wed"
+msgstr ""
+
+msgid "Wednesday"
+msgstr ""
+
+msgid "Week"
+msgstr ""
+
+msgid "Weekly"
+msgstr ""
+
+msgid "Weekly (Opus)"
+msgstr ""
+
+msgid "Weekly (Sonnet)"
+msgstr ""
+
+msgid "Weekly limit"
+msgstr ""
+
+msgid "Weeks"
+msgstr ""
+
+msgid "Weight"
+msgstr ""
+
+msgid "Weighted equally for now: a member has no share count."
+msgstr ""
+
+msgid "Weighting"
+msgstr ""
+
+msgid "What do you trade?"
+msgstr ""
+
+msgid "What fired opens its chart"
+msgstr ""
+
+msgid "What was here is saved in the backups folder."
+msgstr ""
+
+msgid "What's new"
+msgstr ""
+
+msgid "When SonicView is closed"
+msgstr ""
+
+msgid "When a webhook, Telegram message or email doesn't go through, the alert's row says why until it works again."
+msgstr ""
+
+msgid "When it's"
+msgstr ""
+
+msgid "When the price is"
+msgstr ""
+
+msgid "When you save a drawing template, tick Keep text and applying it puts the text back too."
+msgstr ""
+
+msgid "While the agent works, Up takes your queued message back to edit. Ctrl Enter sends it at once."
+msgstr ""
+
+msgid "Whit Monday"
+msgstr ""
+
+msgid "Whole word"
+msgstr ""
+
+msgid "Why an alert didn't arrive"
+msgstr ""
+
+msgid "Wick"
+msgstr ""
+
+msgid "Wicks stop at the edge of the candle's body instead of running through it."
+msgstr ""
+
+msgid "Width %"
+msgstr ""
+
+msgid "Williams %R"
+msgstr ""
+
+msgid "Williams Alligator"
+msgstr ""
+
+msgid "Williams Fractals"
+msgstr ""
+
+msgid "Win %"
+msgstr ""
+
+msgid "Window"
+msgstr ""
+
+msgid "Windows didn't allow it. Try again"
+msgstr ""
+
+#, message
+msgid "Windows refused the rule."
+msgstr ""
+
+msgid "Winning trades"
+msgstr ""
+
+msgid "With an OANDA key, every instrument your account trades is in search. IBKR finds stocks outside the US too, and Settings → Data providers says when a key doesn't work."
+msgstr ""
+
+msgid "With new charts set to copy, a bigger layout copies the active chart instead of bringing back old empty cells."
+msgstr ""
+
+msgid "Women and Children's Day"
+msgstr ""
+
+msgid "Woodie"
+msgstr ""
+
+msgid "Woodies CCI"
+msgstr ""
+
+msgid "Working"
+msgstr ""
+
+msgid "Workspace 1"
+msgstr ""
+
+msgid "Workspace 2"
+msgstr ""
+
+msgid "Workspace 3"
+msgstr ""
+
+msgid "Workspace 4"
+msgstr ""
+
+msgid "Workspace 5"
+msgstr ""
+
+msgid "Workspace 6"
+msgstr ""
+
+msgid "Workspace 7"
+msgstr ""
+
+msgid "Workspace 8"
+msgstr ""
+
+msgid "Workspace 9"
+msgstr ""
+
+msgid "Workspaces"
+msgstr ""
+
+msgid "Workspaces work like a browser's tabs: each has its own layout, with its own drawings. A new one starts blank, and autosave can be turned off in the layout menu."
+msgstr ""
+
+msgid "Write your indicator here"
+msgstr ""
+
+msgid "Write your library here"
+msgstr ""
+
+msgid "Write your strategy here"
+msgstr ""
+
+#, message
+msgid "Write {0}"
+msgstr ""
+
+#, message
+msgid "Wrote {0}"
+msgstr ""
+
+msgid "XABCD pattern"
+msgstr ""
+
+msgid "Xetra"
+msgstr ""
+
+msgid "YTD"
+msgstr ""
+
+#, message
+msgid "Yahoo answered with an error ({c})."
+msgstr ""
+
+#, message
+msgid "Yahoo answered with an error ({status})."
+msgstr ""
+
+#, message
+msgid "Yahoo didn't send a list this time. Try again later."
+msgstr ""
+
+#, message
+msgid "Yahoo didn't send prices this time. Try again in a minute."
+msgstr ""
+
+#, message
+msgid "Yahoo didn't send prices this time. Try again later."
+msgstr ""
+
+#, message
+msgid "Yahoo didn't start a session."
+msgstr ""
+
+#, message
+msgid "Yahoo has no daily history for this BSE listing. NSE:{0} has it."
+msgstr ""
+
+#, message
+msgid "Yahoo has no data for this symbol"
+msgstr ""
+
+#, message
+msgid "Yahoo has no {0} bars"
+msgstr ""
+
+#, message
+msgid "Yahoo is limiting requests; try again in a minute."
+msgstr ""
+
+#, message
+msgid "Yahoo is too slow to answer right now."
+msgstr ""
+
+#, message
+msgid "Yahoo isn't answering right now (error {c})."
+msgstr ""
+
+msgid "Yahoo no longer has {0} ({what} renamed or delisted?). They count at their last price. Replace them with Edit."
+msgstr ""
+
+#, message
+msgid "Yahoo sent {g} bars instead of {iv}."
+msgstr ""
+
+#, message
+msgid "Yahoo's prices skip {name} on {0}: it isn't on this chart."
+msgstr ""
+
+msgid "Yangon"
+msgstr ""
+
+msgid "Year"
+msgstr ""
+
+msgid "Yearly"
+msgstr ""
+
+msgid "Yes, reset"
+msgstr ""
+
+msgid "Your Fib levels and drawing templates"
+msgstr ""
+
+msgid "Your address"
+msgstr ""
+
+msgid "Your agent will follow what's written in {0}. Import it only from someone you trust."
+msgstr ""
+
+msgid "Your broker's symbols in search"
+msgstr ""
+
+msgid "Your changes will be lost if you don't save them."
+msgstr ""
+
+msgid "Your chat id (e.g. from @userinfobot)"
+msgstr ""
+
+msgid "Your computer's proxy ({u}) isn't answering: connecting directly"
+msgstr ""
+
+msgid "Your computer's proxy isn't answering"
+msgstr ""
+
+msgid "Your conversations with your agents show up here."
+msgstr ""
+
+msgid "Your go-to chart style. It applies to all charts across the app"
+msgstr ""
+
+msgid "Your own shortcuts"
+msgstr ""
+
+msgid "Your proxy isn't answering"
+msgstr ""
+
+msgid "Your watchlists, layouts, drawings, alerts and scripts stay."
+msgstr ""
+
+msgid "Your work is kept"
+msgstr ""
+
+msgid "Zero"
+msgstr ""
+
+msgid "Zero Line"
+msgstr ""
+
+msgid "Zig Zag"
+msgstr ""
+
+msgid "Zoom in"
+msgstr ""
+
+msgid "Zoom in (drag a range)"
+msgstr ""
+
+msgid "Zoom on the scales"
+msgstr ""
+
+msgid "Zurich"
+msgstr ""
+
+msgid "[Ln {l}]"
+msgstr ""
+
+msgid "a drawing"
+msgstr ""
+
+msgid "above"
+msgstr ""
+
+msgid "auto"
+msgstr ""
+
+msgid "bars"
+msgstr ""
+
+msgid "below"
+msgstr ""
+
+msgid "buy"
+msgstr ""
+
+msgid "by"
+msgstr ""
+
+msgid "chart layout"
+msgstr ""
+
+#, message
+msgid "chart type to {0}"
+msgstr ""
+
+msgid "chart view"
+msgstr ""
+
+msgid "close"
+msgstr ""
+
+msgid "crossed above"
+msgstr ""
+
+msgid "crossed below"
+msgstr ""
+
+msgid "crossed down {0}"
+msgstr ""
+
+msgid "crossed up {0}"
+msgstr ""
+
+msgid "crossed {0}"
+msgstr ""
+
+msgid "e.g. Nifty Auto"
+msgstr ""
+
+msgid "e.g. Swing setup"
+msgstr ""
+
+msgid "exchange"
+msgstr ""
+
+msgid "from"
+msgstr ""
+
+msgid "high"
+msgstr ""
+
+msgid "hl2"
+msgstr ""
+
+msgid "hlc3"
+msgstr ""
+
+msgid "hlcc4"
+msgstr ""
+
+msgid "https://…"
+msgstr ""
+
+msgid "in a minute"
+msgstr ""
+
+msgid "in use"
+msgstr ""
+
+msgid "in {0}"
+msgstr ""
+
+msgid "in {0} h {1} min"
+msgstr ""
+
+msgid "in {0} weeks"
+msgstr ""
+
+msgid "in {m} min"
+msgstr ""
+
+msgid "in {n} days"
+msgstr ""
+
+msgid "interval"
+msgstr ""
+
+msgid "is above {0}"
+msgstr ""
+
+msgid "is below {0}"
+msgstr ""
+
+msgid "list"
+msgstr ""
+
+msgid "log"
+msgstr ""
+
+msgid "low"
+msgstr ""
+
+msgid "macOS asks once. If SonicView isn't allowed, turn it on here, then try again."
+msgstr ""
+
+msgid "now"
+msgstr ""
+
+msgid "ohlc4"
+msgstr ""
+
+msgid "open"
+msgstr ""
+
+msgid "orders"
+msgstr ""
+
+msgid "sell"
+msgstr ""
+
+msgid "the line"
+msgstr ""
+
+msgid "the price"
+msgstr ""
+
+msgid "ticks"
+msgstr ""
+
+msgid "to"
+msgstr ""
+
+msgid "today"
+msgstr ""
+
+#, message
+msgid "view to {0}"
+msgstr ""
+
+msgid "vs 200 SMA"
+msgstr ""
+
+msgid "vs 50 SMA"
+msgstr ""
+
+msgid "vs SMA 200 %"
+msgstr ""
+
+msgid "vs SMA 50 %"
+msgstr ""
+
+msgid "your other device"
+msgstr ""
+
+msgid "{0}\nNo new price for {1}"
+msgstr ""
+
+msgid "{0}\n{1}% of the map\n{2}: {3}"
+msgstr ""
+
+msgid "{0}  Add a watchlist"
+msgstr ""
+
+msgid "{0}  Back"
+msgstr ""
+
+msgid "{0}  Not on the chart"
+msgstr ""
+
+msgid "{0}  On the chart"
+msgstr ""
+
+msgid "{0}  Saving replaces the template with this name."
+msgstr ""
+
+msgid "{0}  Search symbols to add"
+msgstr ""
+
+msgid "{0}  insert"
+msgstr ""
+
+msgid "{0} ({1})\n{bars} bars, {time}"
+msgstr ""
+
+msgid "{0} MB of prices on this computer"
+msgstr ""
+
+msgid "{0} added"
+msgstr ""
+
+#, message
+msgid "{0} bars aren't available for this symbol."
+msgstr ""
+
+#, message
+msgid "{0} bars aren't available for {1}."
+msgstr ""
+
+#, message
+msgid "{0} comparison"
+msgstr ""
+
+msgid "{0} contracts"
+msgstr ""
+
+msgid "{0} copy"
+msgstr ""
+
+msgid "{0} days"
+msgstr ""
+
+msgid "{0} dividend"
+msgstr ""
+
+msgid "{0} earnings"
+msgstr ""
+
+msgid "{0} h {1} min"
+msgstr ""
+
+#, message
+msgid "{0} has no values to try."
+msgstr ""
+
+msgid "{0} is ready"
+msgstr ""
+
+msgid "{0} isn't added"
+msgstr ""
+
+msgid "{0} isn't installed"
+msgstr ""
+
+msgid "{0} left"
+msgstr ""
+
+msgid "{0} min"
+msgstr ""
+
+msgid "{0} more"
+msgstr ""
+
+msgid "{0} more trades"
+msgstr ""
+
+msgid "{0} per contract"
+msgstr ""
+
+msgid "{0} per order"
+msgstr ""
+
+#, message
+msgid "{0} runs in {took}."
+msgstr ""
+
+msgid "{0} starts at {1}"
+msgstr ""
+
+msgid "{0} steps"
+msgstr ""
+
+msgid "{0} symbols"
+msgstr ""
+
+#, message
+msgid "{0} symbols in {took}."
+msgstr ""
+
+#, message
+msgid "{0} symbols in {took}; {1} couldn't run."
+msgstr ""
+
+#, message
+msgid "{0} windows in {took}."
+msgstr ""
+
+#, message
+msgid "{0} {1} {2} at {3}"
+msgstr ""
+
+#, message
+msgid "{0} {p}. Paste it into a folder with Ctrl+V."
+msgstr ""
+
+msgid "{0} · {1} symbols"
+msgstr ""
+
+msgid "{0} — properties"
+msgstr ""
+
+msgid "{0}% of equity"
+msgstr ""
+
+msgid "{0}% opacity"
+msgstr ""
+
+#, message
+msgid "{0}, base {1}."
+msgstr ""
+
+msgid "{0}-day limit"
+msgstr ""
+
+msgid "{0}-hour limit"
+msgstr ""
+
+msgid "{0}: Yahoo no longer has this symbol; it may have been renamed or delisted. It counts at its last price. Replace it with Edit."
+msgstr ""
+
+msgid "{0}d ago"
+msgstr ""
+
+msgid "{0}h ago"
+msgstr ""
+
+msgid "{0}m ago"
+msgstr ""
+
+msgid "{0}px"
+msgstr ""
+
+msgid "{0}{plus} mo"
+msgstr ""
+
+#, message
+msgid "{GONE}. It may have been renamed or delisted."
+msgstr ""
+
+#, message
+msgid "{account}: Bought {qty} {sym} at {price}"
+msgstr ""
+
+#, message
+msgid "{account}: Sold {qty} {sym} at {price}"
+msgstr ""
+
+msgid "{a} and {b} overlap"
+msgstr ""
+
+msgid "{bars} bars, {time}"
+msgstr ""
+
+msgid "{combos} combinations: too many for every combination. Use Random or Bayesian."
+msgstr ""
+
+msgid "{count} others"
+msgstr ""
+
+#, message
+msgid "{ctrl} K {ctrl} {name} isn't a shortcut."
+msgstr ""
+
+msgid "{ctrl} K: {ctrl} C comments, {ctrl} U uncomments"
+msgstr ""
+
+#, message
+msgid "{dir} already has a {0}."
+msgstr ""
+
+#, message
+msgid "{dir} isn't empty: move or delete what's in it first."
+msgstr ""
+
+#, message
+msgid "{done} of {0} done…"
+msgstr ""
+
+msgid "{d} d {h} h"
+msgstr ""
+
+#, message
+msgid "{fe} no longer trades {fd}"
+msgstr ""
+
+#, message
+msgid "{file} is a library."
+msgstr ""
+
+#, message
+msgid "{file} isn't a script"
+msgstr ""
+
+#, message
+msgid "{file} isn't in the scripts folder"
+msgstr ""
+
+#, message
+msgid "{file} was changed outside SonicView. Save again to replace it with yours."
+msgstr ""
+
+#, message
+msgid "{file} was imported, and Python has full access to this computer. Press Run again if you trust it."
+msgstr ""
+
+#, message
+msgid "{file} was imported. To run it, open it in the Editor and press Run."
+msgstr ""
+
+msgid "{here} and above"
+msgstr ""
+
+msgid "{h} h {mm} min"
+msgstr ""
+
+msgid "{left} left"
+msgstr ""
+
+msgid "{list} and {n} more"
+msgstr ""
+
+msgid "{mm} min"
+msgstr ""
+
+msgid "{m}-minute limit"
+msgstr ""
+
+msgid "{name} declined"
+msgstr ""
+
+#, message
+msgid "{name} didn't trust this device."
+msgstr ""
+
+#, message
+msgid "{name} is damaged, or saved by a newer SonicView."
+msgstr ""
+
+#, message
+msgid "{name} is limiting requests. Trying again in {min} min."
+msgstr ""
+
+#, message
+msgid "{name} isn't signed in. Run {cmd} in a terminal once to sign in, then try again."
+msgstr ""
+
+msgid "{name} refused the key. Check it and save again."
+msgstr ""
+
+#, message
+msgid "{name} stopped unexpectedly. Send your message again to pick up where it left off."
+msgstr ""
+
+#, message
+msgid "{name} stopped: {err}"
+msgstr ""
+
+#, message
+msgid "{name} wasn't added to the chart: it has an error."
+msgstr ""
+
+#, message
+msgid "{n} alerts fired while SonicView was closed"
+msgstr ""
+
+msgid "{n} charts"
+msgstr ""
+
+msgid "{n} days"
+msgstr ""
+
+#, message
+msgid "{n} drawings"
+msgstr ""
+
+msgid "{n} exchanges"
+msgstr ""
+
+msgid "{n} hours"
+msgstr ""
+
+msgid "{n} minutes"
+msgstr ""
+
+msgid "{n} months"
+msgstr ""
+
+msgid "{n} of {total}"
+msgstr ""
+
+msgid "{n} seconds"
+msgstr ""
+
+msgid "{n} symbols"
+msgstr ""
+
+msgid "{n} times"
+msgstr ""
+
+msgid "{n} weeks"
+msgstr ""
+
+msgid "{n}{plus} yr"
+msgstr ""
+
+msgid "{n}{plus} yrs"
+msgstr ""
+
+msgid "{peer} stopped sending"
+msgstr ""
+
+msgid "{p} runs of {combos} combinations on the chart's {n} bars."
+msgstr ""
+
+msgid "{sign}{0} ({1})\n{bars} bars, {2} · {3}°"
+msgstr ""
+
+msgid "{sign}{0} ({1}) {sign}{2}\n{nb} bars, {time}"
+msgstr ""
+
+msgid "{sign}{n} bp"
+msgstr ""
+
+msgid "{state} · {0} · fired {1}×"
+msgstr ""
+
+#, message
+msgid "{study}: any alert() call"
+msgstr ""
+
+msgid "{text}\n{0}\nEarlier prices adjusted"
+msgstr ""
+
+msgid "{ticker} price {0} the line"
+msgstr ""
+
+msgid "{ticker} price {0} {1}"
+msgstr ""
+
+msgid "{ticker} {study}: any alert() call"
+msgstr ""
+
+msgid "{ticker} {title} {0} the price"
+msgstr ""
+
+msgid "{tip}\nClick to put the best of these on the chart"
+msgstr ""
+
+#, message
+msgid "{title} {0} the price"
+msgstr ""
+
+msgid "{unsaved} files have unsaved changes. Save them to include them."
+msgstr ""
+
+msgid "{venue} no longer trades this pair. Its chart ends where trading stopped."
+msgstr ""
+
+#, message
+msgid "{what} placed."
+msgstr ""
+
+msgid "{what}, and Python has full access to this computer. Nothing will run until you press Run in the Editor."
+msgstr ""
+
+msgid "{word} · made-up book (demo)"
+msgstr ""
+
+msgid "{w} windows × {p} runs on the chart's {n} bars."
+msgstr ""
+
+msgid "{w}px"
+msgstr ""
+
+msgid "↑ to edit, {ctrl} Enter to send now"
+msgstr ""

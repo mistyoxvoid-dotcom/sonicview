@@ -1,0 +1,49 @@
+name: Website
+
+# Publishes site/ to GitHub Pages (mistyoxvoid-dotcom.github.io/sonicview).
+# Needs Settings → Pages → Source set to "GitHub Actions".
+on:
+  push:
+    branches: [main]
+    paths: ["site/**", ".github/workflows/pages.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  # Two jobs, as GitHub's own Pages workflows: deploying in the same job
+  # as the upload sometimes finds no artifact yet ("No artifacts named
+  # github-pages were found"); the second job starts once it's registered.
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/configure-pages@v6
+      # Pages lets browsers keep files for 10 minutes, so a new page could
+      # load with the old stylesheet. The commit in the links makes each
+      # deploy's page ask for its own CSS and JS.
+      - name: Stamp the CSS and JS links
+        run: |
+          v="${GITHUB_SHA::8}"
+          sed -i "s|href=\"style.css\"|href=\"style.css?v=$v\"|; s|src=\"site.js\"|src=\"site.js?v=$v\"|" site/index.html
+          grep -q "style.css?v=$v" site/index.html && grep -q "site.js?v=$v" site/index.html
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-24.04
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v5

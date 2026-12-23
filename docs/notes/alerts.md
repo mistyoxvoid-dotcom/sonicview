@@ -1,0 +1,270 @@
+# Notes: alerts, background alerts, earnings, EXT
+
+Moved out of `AGENTS.md` (Nov 2026) to keep the briefing short. Keep it current: update it in the same commit as the code.
+
+## Phase 8 (done): alerts
+- `sonicview_engine::alerts`: `Alert` (price / drawn line / study plot / script),
+  `Op` (crossing, up, down, greater, less), `Freq` (only once, once per bar, once per bar
+  close, every time ≤ 1/s), `Watch::feed` (pure, tested). DB v4: `alerts`, `alert_log`
+  (latest 2,000).
+- `app/src/alerts.rs`: evaluated every frame but only fed new (value, level, bar)
+  triples; price alerts work for any symbol with a price (chart or quotes), plot alerts
+  need the study on the chart; line alerts follow their drawing; script alerts
+  (`alert()`, `alertcondition`) fire only for alerts newer than when they were armed
+  (deduped by bar time and message). Fired → log, a notification (its card pops up; `notes.rs`), and a
+  delivery thread: desktop notification (`notify-rust`; Windows: `tauri-winrt-notification`
+  directly, for its dismissed event), the sound (`sound.rs`), webhook (JSON or text
+  body; logs only the host), Telegram (bot token in the OS keychain via `keyring`,
+  service `sonicview`; chat id in settings `telegram_chat_id`; the message is
+  `telegram_text`, in Telegram's HTML: a dot (green up, red down, orange either), a
+  headline saying what happened, a blank line, then label: value rows
+  (now, today, exchange, interval, list), each as inline `<code>` so they line up
+  with no box or copy button (the maintainer's pick; `<pre>` and quotes looked heavy);
+  today's change only when the app has the symbol's quote (not in `--daemon`); then
+  the person's own message: design "E1", picked by the
+  maintainer on 21 Dec 2026). Nothing is sent when
+  `SONICVIEW_HEADLESS` is set.
+- **New alerts start with the last new one's "Notify me" choices** (the maintainer, 21 Dec
+  2026): `NotifyChoices` (notification, sound, tone, repeat, webhook URL, Telegram,
+  email) is kept under the setting `alert_notify` when the dialog creates an alert
+  (`App::remember_notify`; editing doesn't), and `App::last_notify` starts the dialog's
+  new alerts and the agent's (`alert_from`) with it. A Telegram or email no longer set
+  up starts off, and the dialog still shows its "Set up … in Settings → Notifications"
+  line (`AlertForm::not_set_up`). Not in export files (it can hold a webhook URL).
+- UI: Create/Edit alert dialog (Alt+A, top-bar Alert, the widget's +), Alerts widget
+  (state, pause/restart, edit, delete on hover); its clock button swaps the list for the History of what fired (`Alerts::history`, bin clears it). There is no Alerts log tab any more: an arrangement saved with it opens with no tab (`shell::known_tab`).
+- **What fired opens its chart** (`App::open_alert_chart`): a click on a
+  History row, on the alert's card (or its entry in Notifications:
+  `Note::fired`) or on the alert's row shows its chart **in a new
+  workspace** (the maintainer, 14 Dec 2026: the charts in use must never
+  change under a click on an alert). The active chart, or another
+  workspace's active chart, already showing it is shown instead, so
+  clicks don't pile up workspaces. The alert's row opens only once a
+  double-click can't follow (`Alerts::open_soon`, egui's
+  `max_double_click_delay`): a double-click edits it and opens nothing. A
+  watchlist alert opens the symbol it fired on (its row, with no one
+  symbol, opens nothing). An indicator's or a script's alert brings its
+  interval; a price or line alert takes the chart's. The symbol's details
+  come from the alert (`sym`, or the list's), else `Symbol::bare`.
+- The dialog (redesigned 13 Dec 2026 from the maintainer's mock): an alarm in the
+  title (`dialogs::frame_icon`), then two columns: Symbol (with its logo, or a list
+  icon for a watchlist) | Watch; When it's | Value (the quote currency, or "%", at the
+  field's end: `suffixed_field`); Trigger | Expires (a menu: Never, 1, 7, 30, 90, 365
+  days, plus an edited alert's own); the message with no heading; Notify me; then a
+  hairline and the buttons (`dialogs::footer_rule`). Watch is one list
+  (`AlertForm::watch_entries`): Price, then each indicator's plots and alerts
+  ("BB · Upper"; just the name when it has one), then each line (`AlertForm::groups`,
+  `Source::item`). The price's unit at the value's end is a toggle (`suffixed_field`
+  with `switch`): the quote currency is a level (When it's offers Crossing… only), "%"
+  a change in % (Moving up / down / up or down only); a watchlist alert is "%" only. Plots kept
+  off the chart (`PlotSpec::visible` false: `display.none`, data window only) aren't
+  offered (the maintainer, Nov 2026).
+- **Gotcha (hover flicker):** a row that shows buttons on hover must test
+  `ui.rect_contains_pointer(rect)`, not `resp.hovered()`: the button takes the
+  hover, the row hides it, and it flickers every frame.
+- **Gotcha:** egui's `Event::Text` carries no modifiers; type-to-search must check
+  `i.modifiers` or Alt+A/Alt+T also type into symbol search. Tests must send
+  `Event::ModifiersChanged` to model held keys.
+- Email (Oct 2026): `lettre` over SMTP with rustls (STARTTLS, or TLS on 465);
+  password in the keychain (`email-smtp-password`), server/port/login/recipient
+  in settings (`email_smtp_*`, `email_to`). Never tested against a real mail server.
+- `sonicview --daemon` and off-chart alerts: done Nov 2026 (see "Background
+  alerts" above).
+
+## Sounds, Settings → Notifications, delivery errors (issue #44, Dec 2026)
+- **Settings → Notifications** (`notify_page.rs`, after Keyboard shortcuts): Sound
+  (tone, repeat, volume), When SonicView is closed (moved from General), Telegram and
+  Email setup with Save and a test send (moved out of the alert dialog, which keeps
+  only the chips and says "Set up … in Settings → Notifications" when one isn't, and
+  won't create the alert until it is).
+- **`sound.rs`**: six tones made in code (Chime, Marimba, Harp calm; Ping, Beep, Alarm
+  plain), repeat (Until I stop it, the default; 1, 2, 3, 5, 10) and volume (squared:
+  ears hear it so). Settings keys `alert_tone`, `alert_repeat` (0 = until stopped),
+  `alert_volume`; an alert may override tone and repeat (`Alert::tone`, `repeat`; its
+  Sound chip shows two dropdowns, "Default (…)" first). Played by SonicView, not as the
+  notification's sound, so Sound works with Notification off (the issue): Windows
+  `PlaySoundW` from memory; macOS `afplay`; Linux the first of `pw-play`, `paplay`,
+  `aplay` (no audio library linked: the app must start without one). Files in
+  `<workspace>/cache/sounds/`. One player per process; a ring is keyed by alert id
+  (a new firing replaces it); tests and headless runs make no noise.
+- **App open:** the alert's card stays while it rings (top-right corner of the window,
+  like every card now); × or a click stops the sound and puts it away; the mute button
+  stops the sound and leaves the card until put away. Clearing its desktop
+  notification stops it too (Linux, Windows).
+- **App closed** (the background helper): clearing the system notification stops the
+  sound (Linux `on_close` Dismissed; Windows `on_dismissed` UserCanceled or a click).
+  Fixed with it: an alert ringing until stopped always gets a notification there, even
+  with Notification off (else nothing could stop it); those notifications stay up until
+  cleared (Linux critical + never expire, Windows reminder toast with a Stop button);
+  the helper no longer quits while one rings (it used to stop the moment the last
+  active alert fired); opening SonicView stops it. **macOS**: a ringing alert's
+  notification goes through `mac-notification-sys` directly, with a Stop button, and
+  is watched: a click, Stop, or clearing it from Notification Center (the library
+  polls the delivered list) stops the sound. Its callbacks need the main thread's run
+  loop: the app's turns anyway; the helper (`daemon::run` on macOS) watches alerts on
+  a thread and keeps `CFRunLoopRunInMode` turning on the main one. Only if the
+  notification can't be shown does a ring end by itself, after 10 minutes. Mac
+  notifications are now sent in SonicView's name (`set_application` with the bundle's
+  id, when run from the .app): the library's fallback was Finder, so a click opened
+  Finder. Windows and macOS untested (no machine; not even compiled here: CI checks
+  them).
+- **Delivery errors on the row:** each send reports back (`Report`); a failure is kept
+  on the alert (`Alert::failures`, saved, so the helper's show on opening) until that
+  channel works again; the row's third line shows "⚠ Webhook: HTTP 502" (+n more),
+  the tooltip each with its time. Reasons are short and keep no secret: HTTP status,
+  Timed out, Host not found, Connection refused, Couldn't connect, Secure connection
+  failed; Telegram's own description (token cut out); SMTP's first line (password cut
+  out); Not set up.
+
+## Background alerts, earnings, EXT (0.2.5, Nov 2026)
+- **`sonicview --daemon`** (`daemon.rs`): watches alerts with no window.
+  One evaluator per workspace: the app holds `app.lock` (std file locks,
+  hence `rust-version` 1.89), the daemon `alerts.lock`; the daemon checks
+  `app.lock` every ~200 ms and exits when the app opens (the app waits up
+  to 1.5 s for it before loading alerts); it also exits when no alert is
+  active. **One window per workspace** (`instance.rs`, Nov 2026): `main`
+  takes `app.lock` before opening the window; a second launch finds it held,
+  reads the port and token the first wrote to `<workspace>/instance`, asks it
+  over loopback to come forward and quits. A restart (update, staged import)
+  sets `SONICVIEW_RELAUNCH` so the new process waits up to 15 s for the lock
+  instead. The app spawns it on exit (own process group / detached) when
+  `alerts_background` isn't "off" and an alert is active; `alerts_at_login`
+  writes an XDG autostart file / LaunchAgent plist / HKCU Run value
+  (macOS and Windows untested). Settings → General → Startup's "Open
+  SonicView automatically when your computer starts" (`open_at_login`, issue #43) writes a second
+  one for the window (`daemon::Login::App`; `sonicview.desktop`, label
+  `…sonicview`, value "SonicView"; the dev copy's names carry `-dev`). Both
+  may run at login: the daemon then sees `app.lock` and steps down.
+- **Sound** (issue #43): `alerts::SOUND` is the name each system knows:
+  "Default" on Windows (notify-rust turns an unknown name into a silent
+  toast), `NSUserNotificationDefaultSoundName` on macOS,
+  `message-new-instant` elsewhere. `alerts_fired_away` counts fires for the
+  app's "N alerts fired while SonicView was closed" note.
+- **`watcher.rs`**: UI-free alert evaluation: a hub session per (symbol,
+  tf) and the alert's study rebuilt from `Alert::study_spec` (built-in id
+  or `pine:file`, inputs) via `pine_host::instance_for_file` (Pine with the
+  folder's libraries, Luau/JS/TS; Python needs the app; no feeds, so
+  `request.security` on other symbols is `na` there). The app uses it for
+  alerts whose symbol or study isn't on the active chart. Alerts now save
+  `sym` and `study_spec` (`App::fill_alert_context`, refreshed on exit).
+  A feed keeps its day marks along with its ticks (`Feed::sessions`), and a
+  study's whole-history run (new bars) goes to `chart/jobs.rs`'s pool: the
+  alert sees `Probe::Nothing` until it's back, then it's stepped over the
+  ticks since (Dec 2026). Alerts are checked in `App::run_logic`, so they
+  fire while the window is minimized too.
+  `Alerts::{evaluate, fire, save}` are shared by both.
+- **Where an alert's price comes from** (issue #46, Dec 2026): one live
+  source at a time. The chart answers (`on_chart`) only while it's
+  `Status::Live` and not replaying; a watcher feed only once its session
+  said `Live` (`Feed::live`). Before that both hold the cache's bars, whose
+  last close can be hours old, and a replay is the past: each fired alerts.
+  Price and line alerts on the chart watch the traded price
+  (`Chart::last_price`), as the watcher does, not a Heikin Ashi or Renko
+  close. Quotes never move a chart's bars (see `docs/notes/charts-ui.md` →
+  Prices).
+  Plot and script alerts, like a change in %, are the chart's only while
+  it shows the alert's interval (issue #52, Dec 2026): on another one the
+  watcher runs the study on the alert's own bars (Python studies, which
+  the watcher can't run, wait until the chart is back on that interval).
+- **Earnings** (`data/src/earnings.rs`): Yahoo's visualization API
+  (history, but stale after mid-2025), Nasdaq's earnings-surprise (last 4
+  quarters, US), Yahoo `calendarEvents` (next date), merged within 5
+  days; carried in `Corporate::earnings`, drawn as E markers (upcoming
+  ones placed past the last bar by time). Demo stocks get made-up ones.
+- **EXT**: `Request::Open { ext }`; the source that serves the symbol
+  gives the extended bars (`hub::extended_provider`, issue #15, Nov 2026):
+  Yahoo `includePrePost=true`, IBKR `outsideRth=true`
+  (`Ibkr::outside_rth`), Alpaca everything (`Alpaca::extended`); cached
+  as `<id>#ext`; `Chart::ext` (saved), shading in `draw_ext_hours`. Still
+  `ext`. Chart settings → Symbol → Session (the maintainer, 30 Nov 2026:
+  "a universal EXT"): the dialog sets this chart's (`App::set_ext`), or
+  with "Apply to all charts in current workspace" its workspace's
+  (`ext_in_workspace`, on Ok). Settings → Chart sets it for new charts
+  (`new_chart_ext`), and with Apply to all charts every chart and the
+  saved ones in other workspaces (`App::ext_everywhere`, at once). With EXT off, Alpaca's bars and trades and IBKR's live snapshots
+  are cut to the regular session (`calendar::us_regular`), and Alpaca's
+  1h/4h are built from 30 minutes so they start at 09:30 (its own start on
+  the clock hour). `IBKR:` stocks are `Market::Us` (sessions, holidays,
+  EXT). Neither IBKR nor Alpaca has been run against a real account; the
+  issue's author has an IBKR gateway.
+- **Journal: shelved** (the maintainer, 2 Nov 2026: "don't want it"). The
+  module is in `git stash` ("shelved: trade journal"); its glue (tab, App
+  field, `Snap::Journal`, notes' trade link) was removed. Don't bring it
+  back unless asked.
+- **Alert tags on the scale** (Dec 2026, on by default: `ChartStyle::alert_tags`): `App::alert_lines`
+  fills `chart.alerts` when either `alert_tags` or `alert_lines` is on. Each alert's scale tag reads
+  `ph::ALARM` (alerts' icon everywhere; the bells are notifications) and its price (the scale widens for the icon only while there are alerts); click it →
+  `Action::EditAlert` → the alert dialog on that alert; drag it → `MoveAlert` (the line shows while
+  dragging even with lines off); right-click → its menu. The line, its hover name and its own
+  drag/right-click need `alert_lines`. The agent: `alert_lines {scale}`. Still: `SONICVIEW_STILL=alerts`.
+- **Undo for alert moves:** the chart's undo history holds `Step::Drawings` or
+  `Step::AlertPrice(id, old)`; `App::move_alert` pushes the old price (`push_alert_undo`).
+  Ctrl+Z/Y, Ctrl+Shift+Z and the top bar's buttons go through `App::undo_step`/`redo_step`,
+  which set the alert's price and hand the replaced one back (`Chart::kept_alert`); an alert
+  deleted since is skipped. Only moves on the chart (and the agent's `move`) are undoable,
+  not edits in the alert dialog.
+- **Alert lines** (Nov 2026, off by default: `ChartStyle::alert_lines`, with
+  `alert_color`/`alert_width`/`alert_style` shared by all): `App::alert_lines` puts the
+  chart's active `Condition::Price` alerts on `Chart::alerts` (rebuilt only when a hash
+  of what they show changes; every grid chart via `poll_other_charts`). `chart/ui.rs`
+  draws them under the scale tags with their price tag and, near the pointer, a name
+  pill at the left; with the cross a line drags (`Action::MoveAlert` →
+  `App::move_alert`) and right-clicks (`Action::AlertMenu` → `alert_line_menu`: edit,
+  delete, colour, style, width). Their price tags do the same (`ChartUi::alert_tags`,
+  the tags' rects as last painted, made clickable after the scale's own response so
+  they win the press). The menu closes on a press only over a layer below
+  `Order::Foreground` (`layer_id_at`), so the colour picker and tooltips never close it.
+- **List titles** (Alerts panel): `title(a)` = the message's first line, else the name; the line
+  under it is `condition_on` ("SPX price crossing 7788.6"). With neither, the ticker is the title
+  and the condition has no ticker. The scale tag's hover name uses `title` too.
+- **The bin** (Alerts panel, beside "+") opens a menu: **Delete only triggered**
+  (once-only alerts that fired and turned off, as the list's Triggered; off when
+  there are none, the count beside it) and **Delete all** (red). Choosing from
+  the menu is the second step, so nothing arms any more.
+
+## Intervals (PR #101, Dec 2026)
+- A study's or a script's alert (`Condition::on_study`) picks its
+  intervals in the dialog, beside Expires: Trigger keeps the left half and
+  the two share the right (`widgets::halves`; the maintainer's call, the
+  PR had a full row). `interval_picker`: ticks in a list that stays open,
+  one at least, shortest first; `INTERVALS` plus the chart's. Each picked
+  interval is an alert of its own (`AlertForm::per_interval`): nothing
+  below the dialog changed, since the watcher already runs a study on an
+  alert's own bars (issue #52). An edited alert stays itself on its own
+  interval while that's ticked, else on the first. A price, a change in %
+  (the day's) or a line has no interval to pick.
+- **An indicator's alert looks like a price alert** (the maintainer, 14
+  Dec 2026): When it's and Value side by side. Value is "Price" (a menu:
+  Price / A value) or the number, whose caret opens the same menu
+  (`suffixed_field` with a caret and no unit). No "Compared with" row.
+- **No picker for a Python study** (`picks_interval` = the source's
+  `anywhere`): only the chart runs Python, so on another interval the
+  alert would only wait for the chart to show it (`waits_for_interval`).
+  Its alert takes the chart's interval, as before.
+- A study's or a script's interval shows with it (`alerts::interval`):
+  after what it watches on its row ("… · 1h") and after the ticker in
+  what fired ("BTCUSDT 1h · Mine").
+
+## Change in % and watchlist alerts (Dec 2026)
+- `Condition::Move { dir, pct, bars }`: the price up, down or either way by
+  `pct`% from the close `bars` bars of the alert's interval back (1 bar of
+  1D = today's change). `Condition::op()` and `move_values` turn it into a
+  (value, level) pair for `Watch::feed`, so every trigger option works. The
+  dialog makes it the day's change (1 bar of 1D, the maintainer, 13 Dec 2026: "a 5%
+  move is enough"); there's no bars or interval picker. An alert made before with
+  other bars or another interval keeps them when edited. On the chart it's answered from the
+  raw closes (`Chart::raw_closes`: not Heikin Ashi or Renko bricks).
+- `Alert::list` (`ListTarget`: the list's name and its symbols, at most
+  `dialogs::alert::MAX_LIST` = 100, each a data session): checked on every
+  symbol, each with its own `Watch` (`Alerts::subs`), study run and feed
+  (the watcher keys them by (alert, symbol)); `evaluate` returns `Hit`s
+  naming the symbol, and `fire` logs and titles each with it ("AAPL ·
+  Mine"). `App::follow_lists` keeps the symbols in step with the list (by
+  name; a renamed or deleted list leaves them as they were). Offered for
+  what runs on any symbol (a change in %, built-ins, in-process scripts);
+  never "Only once" (an "only once" one would stop at its first symbol).
+- Fixed then: firing saved the alert and saving reset its memory, so "Once
+  per bar" fired again on the next price and "Every time" wasn't limited to
+  once a second. `Alerts::save` now keeps the memory unless what it watches
+  (condition, trigger, interval, symbol, list, active) changed.
+

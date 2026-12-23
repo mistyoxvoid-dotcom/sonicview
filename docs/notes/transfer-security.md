@@ -1,0 +1,155 @@
+# Notes: export and import, security, fuzzing
+
+Moved out of `AGENTS.md` (Nov 2026) to keep the briefing short. Keep it current: update it in the same commit as the code.
+
+## Export and import (Nov 2026, 0.2.6)
+- **Settings → Export and import** (`app/src/transfer.rs`, `Cat::Transfer`). Export view:
+  a checkbox per `transfer::Item` (all on, with counts), Export (a save dialog) and Send to
+  another device. Import view: From a file (or drop one on the page) / From another device.
+  Both end in the same review: items in the file, Merge or Replace, Import and restart.
+- **The file** (`core/src/transfer.rs`, `.sonicview`): a zip of `manifest.json`,
+  `data/<item>.json` and `scripts/<path>`. JSON, never the raw database, so versions can
+  differ; bump `FORMAT` only for what older apps can't read (they ask for an update).
+  Never included: secrets (keychain), folder settings, login items, agent accounts and
+  chats, bar cache. A **new setting that belongs to an item must be added to that item's
+  `gather`/`apply_item`**, or it won't travel. Script paths are checked on the way in.
+- **The Editor's whole folder travels** (Dec 2026; `folder_files`), except hidden files,
+  installed packages (`node_modules`, a Python venv), exports, and what could run by
+  itself (`runs_by_itself`: programs, compiled Python, `opencode.json`), which is refused
+  on import too. Over 1 GB, Export says so and the routine backup keeps scripts and notes.
+  The daily backup always has only those two. `Manifest::whole` says which it is: Replace
+  clears everything only for a whole one. The review warns of `AGENTS.md`-like files
+  (`Inspection::instructions`): the agent follows them.
+- **Merge** matches by name (watchlists, layouts, templates, paper accounts), symbol
+  (drawings), ticker (indices), path (scripts) or what the alert watches (`alert_identity`);
+  the file wins and the rest stays. **Replace** clears the ticked items first.
+- **Importing happens at startup:** the app verifies the file, saves everything to
+  `<workspace>/backups/before-import-*.sonicview` (latest 5), stages it
+  (`import/pending.*`) and restarts (`Updater::relaunch`, which drops `SONICVIEW_STILL`).
+  `main` applies it before the store opens (`daemon::apply_pending_import` takes
+  `app.lock` first); the database commits as one transaction; the outcome is reported
+  once by `App::import_outcome` (settings key `import_result`). The daemon isn't started
+  while an import is pending. A failed import isn't retried.
+- **Routine backup** (issue #71, Dec 2026; `app/src/backup.rs`, core
+  `transfer::routine_backup`): the Backup tab. On, a folder and Daily/Weekly/
+  Monthly (`routine_backup`, `routine_backup_dir`, `routine_backup_every`; on
+  this computer only, no item carries them). Everything goes to
+  `sonicview-<device>-<date>.sonicview` in that folder; the device's name keeps
+  two computers sharing a synced folder apart, and only this device's latest
+  `KEEP_ROUTINE` (7) stay. "Due" comes from the newest file's date, so a new
+  folder backs up at once. `App::poll_backup` looks 15 s after launch, then
+  hourly (`request_repaint_after` wakes an idle app), and skips the disk while
+  the last one is known not due. A missing folder is an error (a drive
+  unplugged), never made again; the first failure of a run notifies.
+  No cloud APIs on purpose: the user's own sync app does the uploading.
+- **Security: a file is untrusted input, whoever sent it** (a signature couldn't help:
+  there's no identity to check). Don't weaken these. `app::open_url` opens only `http(s)` links (`may_open`). `manifest.json` is only for display;
+  warnings use `transfer::inspect` (the real contents). Python has no sandbox, so an import
+  records each `.py`'s SHA-256 in `PYTHON_HELD_KEY`; `App::start_script` (the only thing that
+  spawns Python) won't start a held one, and only the editor's Run, pressed twice, clears it
+  (`trust_python`; the agent's `add_script` can't). By content, so no path spelling gets
+  past it. Any script path from saved data goes through `transfer::stays_inside`. Alert
+  delivery settings only fill blanks (the keychain's mail password goes to whatever server
+  they name). Symbols name files in logos and snapshots: sanitise. Luau: `require`,
+  `loadstring` and friends are removed in `luau.rs` (mlua adds them); `script/tests/sandbox.rs`
+  tries to break out. Handoff: `is_local` on every peer, `MAX_TRIES` per search,
+  `HANDSHAKE_LIMIT`. Attacked for real before 0.2.6 (hostile files in real windows, loopback
+  fuzzing). Known limits: 5 guesses at a 6-digit code per offer; a LAN device can end an offer
+  or a search (fails safe); the agents can
+  read imported scripts, so a hostile script could try to talk them into something.
+- **Network input is untrusted too** (reviewed Nov 2026). Don't weaken: TLS
+  verification is only skipped for the IBKR gateway on this machine
+  (`ibkr::is_loopback` compares the host exactly: `contains("://localhost")`
+  passed `localhost.attacker.example`); requests carrying keys never follow
+  redirects (`get_json_with`; Alpaca's keys are custom headers ureq would
+  forward); websocket messages ≤ 8 MB (`WS_MAX_MESSAGE`); downloaded logos:
+  SVG `<image>` only from data in the file (`logos::svg_options`; usvg's
+  default reads any path from disk), PNGs sized from the header before
+  decoding (≤ 2048 px, 32 MB); CSV text cells that start like a formula get
+  `'` (`quant::export::cell`; order names come from scripts); the agents'
+  system prompt says tool results are data, not instructions. Links open
+  only as http(s) (`may_open`); file names from symbols are sanitised; the
+  only listeners are the code handoff while it's sharing and nearby
+  devices' (below: nothing at all until a device is paired).
+- **Fuzzing** (Nov 2026; stable Rust, no cargo-fuzz: `sonicview_core::fuzzing`
+  mutates JSON structure, text and bytes, catches panics, says where):
+  every provider reply parser (`data/src/fuzz.rs`), Pine scripts (all of
+  `tests/corpus`, compiled and run: `pine/tests/fuzz.rs`), logos (SVG kinds,
+  PNG, logoapi), `.sonicview` imports (bytes, and good zips with mutated
+  JSON and hostile script paths). Short runs in `cargo test`; long:
+  `SONICVIEW_FUZZ_ROUNDS=40000 cargo test --all fuzz` (Pine:
+  `SONICVIEW_FUZZ_TRACE=<file>` keeps the last input, for aborts). Found and
+  fixed: seconds → ms overflow on absurd times (`provider::secs_ms`/
+  `sane_ms`), a `ta.*` length reserving petabytes (`Hist::new`),
+  `str.repeat` of repeats, stack overflow on deep nesting in the Pine
+  parser (`MAX_DEPTH`; each link of an operator chain counts as a level)
+  and in formulas (`MAX_NESTING`, `MAX_TOKENS`: a 1,000-member custom index
+  fits; `Expr::eval`/`render` loop down the left-leaning chain). Stack
+  tests run on 256 KB: Windows' main thread is 1 MB and its debug frames
+  are the largest (CI caught a 2,000-member formula overflowing there). Aborts (out of memory, stack) can't be
+  caught: bound every allocation and recursion a script or reply controls.
+- **cargo-deny** (`deny.toml`, CI job `deny`): crates.io only, an allow-list
+  of licences, yanked crates fail. Known and accepted: rustix's xattr and
+  tokio's `AsyncFd` "unsound" notices (no fix yet; neither is called), and
+  zbus/zvariant unmaintained (via notify-rust). Ignored (both `deny.toml` and
+  `.cargo/audit.toml`, 30 Nov 2026): RUSTSEC-2026-0620, curve25519-dalek 4's
+  AVX-512 backend (via spake2), compiled only on nightly; we build on stable.
+  Drop it when spake2 moves to curve25519-dalek 5.1+.
+- **Permissions:** Windows Firewall and macOS Local Network ask once. `NetHelp` offers the way
+  back: `handoff::firewall` runs `sonicview --allow-firewall` elevated (clears the exe's block
+  rules, adds rule "SonicView transfer" for ports 47811 and 47812–47815; stays after uninstalling on a per-user
+  install, harmless) and macOS opens its settings page. Windows CI runs the real `netsh` and
+  elevation (`firewall` tests, `CI` set). Stills: `send@windows`, `notfound@mac`.
+- **Send** (`core/src/handoff.rs`): sender listens only while its code shows (TCP and UDP
+  `PORT` 47811, TCP falls back to any). Receiver broadcasts, or takes a typed address once
+  the search fails. SPAKE2 on the six-digit code, ChaCha20-Poly1305 per direction; five
+  wrong codes end the offer, the code lasts 15 minutes. The sender's code keeps working
+  after a dropped connection. **Only run between processes on one machine so far; real
+  two-machine runs, Windows Firewall and macOS's local network prompt are unverified.**
+- Stills: `settings:transfer` plus `transfer:import|saved|send:<code>|receive:<code>|
+  review:<path>|import-now:<path>|sending:<pct>|sent|send-failed|receiving:<pct>|notfound|wrong`.
+  Two windows with `send:` and `receive:` of one code run a real transfer.
+
+## Nearby devices (Dec 2026)
+AirDrop-style sending without a code (`core/src/nearby.rs`, `app/src/nearby.rs`, the
+radar and Receive pages in `app/src/transfer.rs`). Export → **Send to another device**
+opens a radar of nearby SonicView apps; **Use an OTP instead** there (and on the Receive
+page) is the old code flow, unchanged. The maintainer asked for it airtight: "nothing
+of the user's PC exposed even with SonicView open". Don't weaken any of this:
+- **Pairing is deliberate.** A new device shows up only while its Import → Receive page
+  is open (`Flow::Visible`, at most `PAIR_WINDOW` = 10 min, closed after 3 declined
+  requests), like AirDrop's "Everyone for 10 minutes". Noise XX, then a four-digit code
+  from the handshake hash and two nonces; the receiver commits to its nonce first, so a
+  device in the middle can't steer both codes to match. The receiver presses **Trust**
+  (a popup over the whole app) and the sender **Pair**: both, because the sender's data
+  would otherwise go to whatever answered as "Laptop". Nothing is sent before both.
+  Both then keep each other's public key (`nearby_paired` in settings, max 16).
+- **Paired devices** skip the code and go straight to the popup's review. A probe is a
+  nonce plus an HMAC tag per paired device (key: the pair's X25519 shared secret, over
+  the nonce and the target's key): random bytes to anyone else, nothing linkable. A
+  device answers only a tag meant for it, its name and port sealed under the pair's key,
+  and only then opens TCP for `KNOCK` (60 s) to that address alone. The connection is
+  Noise IK with both keys pinned: an unpaired key gets no reply at all. The popup shows
+  only after the first sealed message (a replayed handshake gets nothing).
+- **Nothing listens** on a fresh install, or with **Findable by trusted devices** off
+  (Import page, with the paired list and Forget): `App::poll_nearby` runs the service
+  only for (findable and a paired device) or the Receive page, and dropping it closes
+  every socket. One window per workspace (the app lock). Each SonicView on a computer
+  takes its own UDP port from 47812 (four), exclusively: a shared port hands a packet to
+  one socket only, and broadcast/multicast don't loop back on every machine (they don't
+  on the maintainer's), so the radar asks all four.
+- **Every import still needs Accept and restart** (Merge or Replace, the Python and
+  webhook warnings): the file is untrusted input whoever sent it, as above. A declined
+  or abandoned file is deleted (`transfer::nearby_file`). The sender sees Sent only
+  after Accept.
+- **The device key** is `<workspace>/device-key` (hex X25519, owner-only, made on first
+  use; never exported or sent). A damaged one is replaced (devices pair again).
+- Bounds: probes read ≤ 20/s and replies ≤ 50/s, ≤ 32 devices on a radar, one transfer at
+  a time, `HANDSHAKE_LIMIT` until the handshake is done, 2 min to press Trust/Pair, 15
+  min to Accept. Fuzzed: both packet parsers.
+- Tests: `core` (`nearby::tests`: pairing, paired sends, strangers get no answer and no
+  port, a stranger after a paired device's knock, replay, both sides declining, two on
+  one computer) and two real apps in `transfer::tests::nearby_*`. **Not yet run between
+  two real machines.**
+- Stills: `transfer:radar|pair|waiting|declined|visible|devices`, `nearby:trust|receiving|
+  review:<file>` (the popup).

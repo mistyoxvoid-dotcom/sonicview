@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=SonicView
+GenericName=Market Analysis
+Comment=Charts, scripts, backtests, alerts and paper trading
+Exec=sonicview
+Icon=sonicview
+Terminal=false
+Categories=Office;Finance;
+Keywords=trading;charts;stocks;crypto;backtest;pine;
+StartupWMClass=sonicview
+StartupNotify=true
