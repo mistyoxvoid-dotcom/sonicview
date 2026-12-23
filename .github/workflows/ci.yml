@@ -2,7 +2,7 @@ name: CI
 
 # Linux checks everything; macOS and Windows build and test too, so a
 # platform problem shows up on a push, not on release day. Runner images
-# are pinned (macos-15, as in release.yml): when GitHub announces one's
+# are pinned (macos-13 Intel, so the job gets a runner; as in release.yml): when GitHub announces one's
 # retirement, move both files to the next.
 #
 # Pushes that only change Markdown or docs/ skip it; leaks.yml still runs
@@ -75,7 +75,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [macos-15, windows-latest]
+        os: [macos-13, windows-latest]
     runs-on: ${{ matrix.os }}
     timeout-minutes: 90
     steps:
@@ -99,7 +99,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-24.04, macos-15, windows-latest]
+        os: [ubuntu-24.04, macos-13, windows-latest]
     runs-on: ${{ matrix.os }}
     timeout-minutes: 15
     steps:
@@ -108,7 +108,7 @@ jobs:
         id: release
         shell: bash
         run: |
-          if curl -fsSLI -o /dev/null "https://github.com/${{ github.repository }}/releases/latest"; then
+          if curl -fsSL -H "Accept: application/vnd.github+json" -o /dev/null "https://api.github.com/repos/${{ github.repository }}/releases/latest"; then
             echo "exists=true" >> "$GITHUB_OUTPUT"
           else
             echo "exists=false" >> "$GITHUB_OUTPUT"
