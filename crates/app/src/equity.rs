@@ -95,7 +95,7 @@ impl Curves {
                 peak_at = i;
             }
             let d = e - peak;
-            let p = (peak > 0.0).then(|| d / peak * 100.0);
+            let p = (peak > 0.0).then_some(d / peak * 100.0);
             if d < 0.0 && worst.is_none_or(|w| d < w.money) {
                 worst = Some(Worst {
                     peak: peak_at,
@@ -155,14 +155,14 @@ impl Curves {
         let a = a.min(b);
         let eq = |i: usize| self.cap + self.pnl[i];
         let pnl = self.pnl[b] - self.pnl[a];
-        let ret = (eq(a) > 0.0).then(|| (eq(b) / eq(a) - 1.0) * 100.0);
+        let ret = (eq(a) > 0.0).then_some((eq(b) / eq(a) - 1.0) * 100.0);
         let (mut peak, mut dd, mut dd_pct) = (f64::MIN, 0.0f64, None);
         for i in a..=b {
             let e = eq(i);
             peak = peak.max(e);
             if e - peak < dd {
                 dd = e - peak;
-                dd_pct = (peak > 0.0).then(|| dd / peak * 100.0);
+                dd_pct = (peak > 0.0).then_some(dd / peak * 100.0);
             }
         }
         let from = self.exits.partition_point(|e| e.0 <= a);
