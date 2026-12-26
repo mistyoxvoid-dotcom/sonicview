@@ -53,7 +53,10 @@ jobs:
           name: linux-${{ matrix.target }}
           path: dist/*.tar.gz
 
+  # macOS builds need a GitHub-hosted macOS runner; on accounts where those are
+  # not available, set the ENABLE_MACOS_CI repository variable once they are.
   macos:
+    if: ${{ vars.ENABLE_MACOS_CI == 'true' }}
     runs-on: macos-15-intel
     steps:
       - uses: actions/checkout@v7
@@ -116,7 +119,7 @@ jobs:
             dist/SonicView-windows-arm64.zip
 
   publish:
-    needs: [linux, macos, windows]
+    needs: [linux, windows]
     if: startsWith(github.ref, 'refs/tags/v')
     runs-on: ubuntu-24.04
     steps:
@@ -127,6 +130,7 @@ jobs:
           pattern: linux-*
           merge-multiple: true
       - uses: actions/download-artifact@v7
+        continue-on-error: true
         with:
           name: macos
           path: artifacts

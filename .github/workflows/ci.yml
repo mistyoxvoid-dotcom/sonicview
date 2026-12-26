@@ -2,7 +2,7 @@ name: CI
 
 # Linux checks everything; macOS and Windows build and test too, so a
 # platform problem shows up on a push, not on release day. Runner images
-# are pinned (macos-15-intel Intel, so the job gets a runner; as in release.yml): when GitHub announces one's
+# are pinned (Windows and Ubuntu; macOS hosted runners are paused, see below): when GitHub announces one's
 # retirement, move both files to the next.
 #
 # Pushes that only change Markdown or docs/ skip it; leaks.yml still runs
@@ -70,12 +70,14 @@ jobs:
         env:
           SONICVIEW_HEADLESS: "1"
 
+  # macOS hosted runners are paused here: GitHub never acquired them for this
+  # account ("job was not acquired by Runner"). Add macos-15 back when they do.
   platforms:
     name: check-${{ matrix.os }}
     strategy:
       fail-fast: false
       matrix:
-        os: [macos-15-intel, windows-latest]
+        os: [windows-latest]
     runs-on: ${{ matrix.os }}
     timeout-minutes: 90
     steps:
@@ -99,7 +101,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-24.04, macos-15-intel, windows-latest]
+        os: [ubuntu-24.04, windows-latest]
     runs-on: ${{ matrix.os }}
     timeout-minutes: 15
     steps:
