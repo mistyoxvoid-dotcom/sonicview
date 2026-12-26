@@ -223,11 +223,6 @@ fn trade_excursions(b: &Broker) -> ((f64, f64), (f64, f64)) {
     (dd, ru)
 }
 
-/// Monthly returns of the equity curve (month ends in UTC).
-fn monthly_returns(bars: &[Bar], equity: &[f64]) -> Vec<f64> {
-    monthly_returns_at(bars.iter().map(|b| b.time), equity)
-}
-
 /// Monthly returns of an equity curve sampled at `times` (ms, UTC).
 pub(crate) fn monthly_returns_at(times: impl Iterator<Item = i64>, equity: &[f64]) -> Vec<f64> {
     let month = |t: i64| {
@@ -269,6 +264,54 @@ pub(crate) fn sharpe_sortino(rets: &[f64]) -> (f64, f64) {
     )
 }
 
+/// Annualised Sharpe and Sortino from per-bar equity changes, when the
+/// period is too short for monthly returns (or they are flat).
+pub(crate) fn bar_sharpe_sortino(times: &[i64], equity: &[f64]) -> (f64, f64) {
+    let n = times.len().min(equity.len());
+    if n < 3 {
+        return (f64::NAN, f64::NAN);
+    }
+    let rets: Vec<f64> = (1..n)
+        .filter(|&i| equity[i - 1] > 0.0)
+        .map(|i| equity[i] / equity[i - 1] - 1.0)
+        .collect();
+    if rets.len() < 2 {
+        return (f64::NAN, f64::NAN);
+    }
+    let avg_dt = (times[n - 1] - times[0]) as f64 / (n - 1) as f64;
+    if !avg_dt.is_finite() || avg_dt <= 0.0 {
+        return (f64::NAN, f64::NAN);
+    }
+    let periods = (365.25 * 86_400_000.0 / avg_dt).clamp(1.0, 525_600.0);
+    let rf = 0.02 / periods;
+    let m = rets.iter().sum::<f64>() / rets.len() as f64;
+    let sd = (rets.iter().map(|x| (x - m).powi(2)).sum::<f64>() / rets.len() as f64).sqrt();
+    let down = (rets.iter().map(|x| (x - rf).min(0.0).powi(2)).sum::<f64>() / rets.len() as f64).sqrt();
+    let ann = periods.sqrt();
+    let sharpe = if sd > 0.0 { (m - rf) / sd * ann } else { 0.0 };
+    let sortino = if down > 0.0 {
+        (m - rf) / down * ann
+    } else if m >= rf {
+        0.0
+    } else {
+        (m - rf) / f64::EPSILON
+    };
+    (sharpe, sortino)
+}
+
+/// Monthly Sharpe/Sortino when there are at least two monthly returns;
+/// otherwise annualised from the bars, so short or intraday backtests still
+/// report a number.
+pub(crate) fn risk_ratios(times: &[i64], equity: &[f64]) -> (f64, f64) {
+    let rets = monthly_returns_at(times.iter().copied(), equity);
+    let (s, so) = sharpe_sortino(&rets);
+    if s.is_finite() && so.is_finite() {
+        (s, so)
+    } else {
+        bar_sharpe_sortino(times, equity)
+    }
+}
+
 impl Report {
     pub fn new(b: &Broker, bars: &[Bar]) -> Report {
         let cap = b.props.initial_capital;
@@ -303,9 +346,10 @@ impl Report {
             r.buy_hold_pnl = cap * (last_close / first - 1.0);
         }
         r.outperformance = r.all.net_profit - r.buy_hold_pnl;
-        // Sharpe and Sortino on monthly returns, risk-free rate 2% a year.
-        let rets = monthly_returns(&bars[..n], &b.equity[..n]);
-        (r.sharpe, r.sortino) = sharpe_sortino(&rets);
+        // Sharpe and Sortino on monthly returns, risk-free rate 2% a year;
+        // per-bar annualised when there are too few months for monthly.
+        let times: Vec<i64> = bars[..n].iter().map(|x| x.time).collect();
+        (r.sharpe, r.sortino) = risk_ratios(&times, &b.equity[..n]);
         // CAGR on closed trades only, as TradingView's report has it.
         let final_eq = cap + r.all.net_profit;
         let days = (bars[n - 1].time - bars[0].time) as f64 / 86_400_000.0;
@@ -484,5 +528,38 @@ mod tests {
         let ((dd, pct), _) = trade_excursions(&b);
         assert_eq!(dd, 301.0);
         assert!((pct - 301.0 / 1100.0 * 100.0).abs() < 1e-9);
+    }
+    #[test]
+    fn short_runs_get_finite_sharpe_and_sortino() {
+        // A few intraday bars: too short for monthly returns, still scored.
+        let times: Vec<i64> = (0..30).map(|m| m * 60_000).collect();
+        let equity: Vec<f64> = (0..30)
+            .map(|i| 10_000.0 + (i as f64 * 7.0).sin() * 120.0 + i as f64 * 3.0)
+            .collect();
+        let (sharpe, sortino) = risk_ratios(&times, &equity);
+        assert!(sharpe.is_finite(), "sharpe {sharpe}");
+        assert!(sortino.is_finite(), "sortino {sortino}");
+        // Report::new on a short backtest gives numbers, not NaN.
+        let bars: Vec<Bar> = (0..6).map(|i| bar(i, 100.0, 105.0, 98.0, 100.0 + i as f64)).collect();
+        let mut b = Broker::new(Props {
+            initial_capital: 1000.0,
+            ..Props::default()
+        });
+        for (i, x) in bars.iter().enumerate() {
+            b.open_bar(i, x);
+            match i {
+                0 => b.submit(Order::market("L", OrderKind::Entry, true)),
+                3 => b.submit(Order::market("L", OrderKind::Close, true)),
+                _ => {}
+            }
+            b.close_bar(x);
+        }
+        let r = Report::new(&b, &bars);
+        assert!(
+            r.sharpe.is_finite() && r.sortino.is_finite(),
+            "{} {}",
+            r.sharpe,
+            r.sortino
+        );
     }
 }

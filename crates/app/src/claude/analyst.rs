@@ -63,7 +63,7 @@ fn write_csv(dir: &std::path::Path, file: &str, csv: &str) -> Result<String, Str
         .replace('\\', "/"))
 }
 
-fn bars_csv(bars: &[Bar]) -> String {
+pub(super) fn bars_csv(bars: &[Bar]) -> String {
     let mut csv = String::from("time,open,high,low,close,volume\n");
     for b in bars {
         csv.push_str(&format!(
@@ -79,22 +79,77 @@ fn bars_csv(bars: &[Bar]) -> String {
     csv
 }
 
+/// A whole-number count argument in `1..=most`: `(n, capped)`; `default`
+/// when absent. Errors instead of silently clamping zero or negatives.
+fn count_of(a: &Value, default: usize, most: usize) -> Result<(usize, bool), String> {
+    match a.get("count") {
+        None | Some(Value::Null) => Ok((default.min(most), false)),
+        Some(_) => {
+            let v = super::control::num_arg(a, "count")?
+                .ok_or_else(|| "count must be a whole number of at least 1.".to_string())?;
+            if v.fract() != 0.0 || v < 1.0 {
+                return Err("count must be a whole number of at least 1.".into());
+            }
+            let n = v as usize;
+            Ok((n.min(most), n > most))
+        }
+    }
+}
+
 /// The bars of `bars` in the call's range: from `from` to `to`, at most
-/// `count` (from the start of a range, else the latest).
-fn in_range(bars: &[Bar], a: &Value, most: usize) -> (usize, usize) {
-    let from = a.get("from").and_then(parse_time);
-    let to = a.get("to").and_then(parse_time);
-    let n = a
-        .get("count")
-        .and_then(Value::as_u64)
-        .map_or(100, |c| c as usize)
-        .clamp(1, most);
+/// `count` (from the start of a range, else the latest). `(lo, hi, truncated)`.
+pub(super) fn in_range(bars: &[Bar], a: &Value, most: usize) -> Result<(usize, usize, bool), String> {
+    let at = |k: &str, end: bool| -> Result<Option<i64>, String> {
+        match a.get(k) {
+            None | Some(Value::Null) => Ok(None),
+            Some(v) => {
+                let t = if end {
+                    super::control::parse_end(v)
+                } else {
+                    parse_time(v)
+                };
+                t.map(Some)
+                    .ok_or_else(|| format!("{k} isn't a date or time: use e.g. 2026-01-15 or 2026-01-15T10:00:00Z."))
+            }
+        }
+    };
+    let from = at("from", false)?;
+    let to = at("to", true)?;
+    if let (Some(f), Some(t)) = (from, to)
+        && f > t
+    {
+        return Err("from must not be after to.".into());
+    }
+    let ranged = from.is_some() || to.is_some();
+    let (n, capped) = count_of(a, if ranged { most } else { 100 }, most)?;
     let hi = to.map_or(bars.len(), |t| bars.partition_point(|b| b.time <= t));
     let lo = match from {
         Some(f) => bars.partition_point(|b| b.time < f).min(hi),
         None => hi.saturating_sub(n),
     };
-    (lo, hi.min(lo + n))
+    let end = hi.min(lo + n);
+    Ok((lo, end, capped || end < hi))
+}
+
+/// CSV for a range request, plus whether it was cut at the limit.
+pub(super) fn range_csv(
+    bars: &[Bar],
+    a: &Value,
+    most: usize,
+    symbol_note: Option<&str>,
+) -> Result<(String, usize, bool), String> {
+    let (lo, hi, truncated) = in_range(bars, a, most)?;
+    let mut csv = bars_csv(&bars[lo..hi]);
+    if truncated {
+        let source = symbol_note.map_or(String::new(), |s| format!(" of {s}"));
+        csv.push_str(&format!(
+            "# truncated: showing {} bars{}; narrow the range or pass count (at most {} here)\n",
+            hi - lo,
+            source,
+            most
+        ));
+    }
+    Ok((csv, hi - lo, truncated))
 }
 
 /// A table of JSON rows as CSV, columns in the order first seen.
@@ -203,15 +258,26 @@ impl App {
         tf: Timeframe,
         args: Value,
     ) -> Option<Value> {
-        let want = args.get("count").and_then(Value::as_u64).map_or(100, |c| c as usize);
-        // Enough to reach back to `from`.
-        let back = args
-            .get("from")
-            .and_then(parse_time)
-            .zip(tf.millis())
-            .map(|(f, ms)| ((jiff::Timestamp::now().as_millisecond() - f) / ms.max(1)).max(0) as usize + 2)
+        // Validate the range before asking for bars.
+        if let Err(e) = in_range(&[], &args, MOST_BARS) {
+            return Some(error(e));
+        }
+        let from = args.get("from").and_then(parse_time);
+        let to = args.get("to").and_then(super::control::parse_end);
+        let file = st(&args, "file");
+        let most = if file.is_empty() { MOST_SHOWN } else { MOST_BARS };
+        let ranged = from.is_some() || to.is_some();
+        let want = match count_of(&args, if ranged { most } else { 100 }, most) {
+            Ok((n, _)) => n,
+            Err(e) => return Some(error(e)),
+        };
+        // Enough to reach back to `from` (or to the start of the `to` range).
+        let step = tf.millis().unwrap_or(86_400_000);
+        let start = from.or_else(|| to.map(|t| t - (want as i64) * step));
+        let back = start
+            .map(|f| ((jiff::Timestamp::now().as_millisecond() - f) / step.max(1)).max(0) as usize + 2)
             .unwrap_or(0);
-        let count = want.max(back).clamp(1, MOST_BARS);
+        let count = want.max(back).min(MOST_BARS);
         self.claude.fetch_seq += 1;
         let seq = FETCH_BASE + self.claude.fetch_seq;
         self.hub.send(sonicview_data::Request::Fetch {
@@ -253,19 +319,19 @@ impl App {
         if !file.is_empty() && a.get("count").is_none() && a.get("from").is_none() {
             a["count"] = json!(MOST_BARS);
         }
-        let (lo, hi) = in_range(&bars, &a, most);
-        let mut csv = bars_csv(&bars[lo..hi]);
+        let tf = st(args, "timeframe");
+        let (csv, rows, truncated) = match range_csv(&bars, &a, most, Some(&format!("{symbol} {tf}"))) {
+            Ok(x) => x,
+            Err(e) => return error(e),
+        };
         if file.is_empty() {
-            if args.get("from").and_then(parse_time).is_some_and(|f| bars[0].time > f) {
-                csv.push_str(&format!("# history starts at {}\n", iso(bars[0].time)));
-            }
-            return text(format!("# {symbol} {}\n{csv}", st(args, "timeframe")));
+            return text(csv);
         }
+        let _ = truncated;
         match write_csv(&self.scripts_dir(), file, &csv) {
             Ok(f) => text(format!(
                 "Wrote {} bars of {symbol} {} to {f} in the scripts folder.",
-                hi - lo,
-                st(args, "timeframe")
+                rows, tf
             )),
             Err(e) => error(e),
         }
@@ -284,30 +350,69 @@ impl App {
         self.search_for_data(ctx, q, "info", a.clone())
     }
 
-    fn symbol_facts(&self, s: &Symbol) -> Value {
-        use sonicview_core::calendar::{self, Market};
+    pub(super) fn symbol_facts(&self, s: &Symbol) -> Value {
+        use sonicview_core::calendar::{self, Market, State};
         let market = Market::of(s);
         let now = jiff::Timestamp::now().as_millisecond();
-        let session = crate::sessions::market_window(market, now).map(|(open, (o, c), next)| {
-            json!({
+        let session = if market == Market::Forex {
+            // FX trades Sunday 17:00 to Friday 17:00 New York, around the
+            // clock; while closed the session is the next one.
+            let (open, opens) = match calendar::state(market, now) {
+                State::Open => (
+                    true,
+                    sonicview_core::bartime::forex_day_open(sonicview_core::bartime::forex_day(now)),
+                ),
+                State::Closed(Some(at)) => (false, at),
+                State::Closed(None) => (false, now),
+            };
+            let closes = if open {
+                sonicview_core::bartime::forex_day_open(sonicview_core::bartime::forex_day(now) + 1)
+            } else {
+                // The open is Sunday 17:00 NY; that week ends Friday 17:00 NY.
+                let d = sonicview_core::bartime::forex_day(opens + 3_600_000);
+                sonicview_core::bartime::forex_day_open(d + 5)
+            };
+            Some(json!({
                 "open_now": open,
-                "session_opens": iso(o),
-                "session_closes": iso(c),
-                "next_change": iso(next),
+                "session_opens": iso(opens),
+                "session_closes": iso(closes),
+                "next_change": iso(if open { closes } else { opens }),
+            }))
+        } else {
+            crate::sessions::market_window(market, now).map(|(open, (o, c), next)| {
+                json!({
+                    "open_now": open,
+                    "session_opens": iso(o),
+                    "session_closes": iso(c),
+                    "next_change": iso(next),
+                })
             })
-        });
+        };
         let _ = calendar::state;
         let on_chart = self.chart.symbol.id == s.id;
+        // Some sources (OANDA's bare symbols) give only the exchange as the
+        // description; name the instrument the way the FX pair is named.
+        let mut description = s.description.clone();
+        if description.trim().is_empty() || description.eq_ignore_ascii_case(s.exchange()) || description == "OANDA" {
+            let t = s.ticker();
+            if s.kind == sonicview_core::AssetKind::Forex && t.len() >= 6 {
+                description = sonicview_core::starter_watchlist()
+                    .into_iter()
+                    .find(|x| x.kind == sonicview_core::AssetKind::Forex && x.ticker().eq_ignore_ascii_case(t))
+                    .map(|x| x.description)
+                    .unwrap_or_else(|| format!("{} / {}", &t[..3], &t[3..6]));
+            }
+        }
         let mut o = json!({
             "symbol": s.id,
-            "description": s.description,
+            "description": description,
             "exchange": s.exchange(),
             "kind": format!("{:?}", s.kind).to_lowercase(),
             "currency": s.currency,
             "tick_size": s.tick_size,
             "min_quantity": (s.min_qty > 0.0).then_some(s.min_qty),
             "timezone": s.timezone,
-            "trades_around_the_clock": matches!(market, Market::Crypto),
+            "trades_around_the_clock": matches!(market, Market::Crypto | Market::Forex),
             "session": session,
             "delayed_minutes": sonicview_data::hub::delayed_minutes(s),
         });
@@ -372,7 +477,9 @@ impl App {
                     let n = csv.lines().count().saturating_sub(1);
                     Some(done(write_csv(&dir, file, &csv), format!("{n} rows of trades")))
                 }
-                None => Some(error("No strategy on the chart. Add one (add_script_to_chart) first.")),
+                None => Some(error(
+                    "No strategy on the chart. Add a strategy script first (indicator add {file: \"…\"}).",
+                )),
             },
             "screener" => {
                 let r = self.screener_results(usize::MAX);
@@ -416,7 +523,7 @@ impl App {
         if bars.is_empty() {
             return Err("The chart has no bars yet.".into());
         }
-        let (lo, hi) = in_range(bars, a, most);
+        let (lo, hi, _) = in_range(bars, a, most)?;
         let mut csv = String::from("time");
         for &i in &plots {
             csv.push(',');
@@ -512,7 +619,10 @@ impl App {
         if args.get("count").is_none() && args.get("from").is_none() {
             args["count"] = json!(if file_out.is_empty() { 20 } else { MOST_BARS });
         }
-        let (lo, hi) = in_range(&bars, &args, most);
+        let (lo, hi, _) = match in_range(&bars, &args, most) {
+            Ok(x) => x,
+            Err(e) => return Some(error(e)),
+        };
         let mut csv = String::from("time");
         for &c in &cols {
             csv.push(',');
@@ -576,5 +686,56 @@ mod tests {
             json!({"symbol": "B,C", "change": -1}),
         ];
         assert_eq!(rows_csv(&rows), "symbol,rsi,change\nA,50.5,\n\"B,C\",,-1\n");
+    }
+    #[test]
+    fn range_filters_validate_and_end_dates_include_the_day() {
+        let start = jiff::civil::date(2026, 1, 1)
+            .to_zoned(jiff::tz::TimeZone::UTC)
+            .unwrap()
+            .timestamp()
+            .as_millisecond();
+        let mk = |n: usize| -> Vec<Bar> {
+            (0..n)
+                .map(|h| Bar {
+                    time: start + h as i64 * 3_600_000,
+                    open: 100.0,
+                    high: 101.0,
+                    low: 99.0,
+                    close: 100.0 + h as f64,
+                    volume: 1.0,
+                    quote_volume: None,
+                })
+                .collect()
+        };
+        let bars = mk(48);
+        // Date-only `to` includes the whole day, so from == to is one full day.
+        let (lo, hi, _) = in_range(&bars, &json!({"from": "2026-01-01", "to": "2026-01-01"}), 1000).unwrap();
+        assert_eq!((lo, hi), (0, 24));
+        // An explicit time is inclusive too.
+        let (_, hi, _) = in_range(&bars, &json!({"to": "2026-01-01T05:00:00Z"}), 1000).unwrap();
+        assert_eq!(hi, 6);
+        // With from/to but no count, the range's cap applies instead of 100.
+        let many = mk(150);
+        let (lo, hi, trunc) = in_range(&many, &json!({"from": "2026-01-01"}), 1000).unwrap();
+        assert_eq!((lo, hi - lo, trunc), (0, 150, false));
+        // count must be a whole number >= 1; bad dates and backwards ranges error.
+        for c in [json!(0), json!(-1), json!(1.5), json!("nope")] {
+            assert!(in_range(&bars, &json!({"count": c}), 1000).is_err(), "{c}");
+        }
+        let e = in_range(&bars, &json!({"from": "not-a-date"}), 1000).unwrap_err();
+        assert!(e.contains("from isn't a date or time"), "{e}");
+        let e = in_range(&bars, &json!({"from": "2026-01-02", "to": "2026-01-01"}), 1000).unwrap_err();
+        assert!(e.contains("from must not be after to"), "{e}");
+        // Caps say so instead of clamping silently.
+        let (lo, hi, trunc) = in_range(&bars, &json!({"count": 1000}), 10).unwrap();
+        assert_eq!(hi - lo, 10);
+        assert!(trunc);
+        let (csv, n, trunc) = range_csv(&bars, &json!({"count": 2}), 1000, Some("X 1H")).unwrap();
+        assert_eq!(n, 2);
+        assert!(!trunc);
+        assert!(csv.starts_with("time,open,high,low,close,volume\n"), "{csv}");
+        assert!(!csv.lines().any(|l| l.starts_with("# ")), "{csv}");
+        let (csv, _, trunc) = range_csv(&bars, &json!({"count": 1000}), 2, Some("X 1H")).unwrap();
+        assert!(trunc && csv.contains("# truncated: showing 2 bars"), "{csv}");
     }
 }

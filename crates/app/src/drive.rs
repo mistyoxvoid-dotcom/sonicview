@@ -5590,6 +5590,9 @@ mod formula_tests {
         let mut wrong = Vec::new();
         for s in &c.studies {
             let mut alone = sonicview_series::study::Instance::new(s.meta(), &s.inst.inputs);
+            if s.inst.wants_daily().is_some() {
+                alone.set_daily(c.daily.as_ref().map(|(_, d)| d.clone()));
+            }
             alone.recompute(&c.bars, &sess, c.tf);
             let got = &s.inst.out.plots;
             if got.len() != alone.out.plots.len() || got.iter().any(|p| p.len() != n) {

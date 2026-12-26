@@ -162,6 +162,39 @@ pub fn parse_time(v: &Value) -> Option<i64> {
         .map(|z| z.timestamp().as_millisecond())
 }
 
+/// A range's end: a date alone ("2026-12-26") means the end of that day (UTC).
+pub fn parse_end(v: &Value) -> Option<i64> {
+    let t = parse_time(v)?;
+    let s = v.as_str()?.trim();
+    if s.len() == 10 && s.parse::<jiff::civil::Date>().is_ok() {
+        return Some(t + 86_400_000 - 1);
+    }
+    Some(t)
+}
+
+/// A JSON argument as a finite number (`None` when absent or null), with a
+/// plain message instead of serde's.
+pub(super) fn num_arg(a: &Value, k: &str) -> Result<Option<f64>, String> {
+    match a.get(k) {
+        None | Some(Value::Null) => Ok(None),
+        Some(v) => v
+            .as_f64()
+            .or_else(|| v.as_str().and_then(|s| s.trim().parse().ok()))
+            .filter(|x: &f64| x.is_finite())
+            .map(Some)
+            .ok_or_else(|| format!("{k} must be a number.")),
+    }
+}
+
+/// An integer argument in `lo..=hi` (`None` when absent or null).
+pub(super) fn int_arg(a: &Value, k: &str, lo: i64, hi: i64) -> Result<Option<i64>, String> {
+    let Some(v) = num_arg(a, k)? else { return Ok(None) };
+    if v.fract() != 0.0 || v < lo as f64 || v > hi as f64 {
+        return Err(format!("{k} must be a whole number from {lo} to {hi}."));
+    }
+    Ok(Some(v as i64))
+}
+
 pub fn iso(ms: i64) -> String {
     jiff::Timestamp::from_millisecond(ms)
         .map(|t| t.to_string())
@@ -311,7 +344,11 @@ impl App {
                 Wait::Lab => {
                     if !self.lab_busy() {
                         self.agent_reveals(super::cursor::Scene::Lab);
-                        Some(self.lab_results())
+                        if let Some(e) = self.last_error() {
+                            Some(error(e))
+                        } else {
+                            Some(self.lab_results())
+                        }
                     } else if age > Duration::from_secs(600) {
                         Some(text(
                             "The Strategy Lab is still running. Call strategy_lab with action results later.",
@@ -540,6 +577,10 @@ impl App {
     // ------------------------------------------------------- chart_view
 
     pub(crate) fn tool_chart_view(&mut self, ctx: (u64, &str, &Value), a: &Value) -> Option<Value> {
+        // A glide still playing from the last call has a target view: land
+        // it first so this call reads/starts from where the chart is going,
+        // not from a mid-animation frame (CV-1).
+        self.chart.agent.land(&mut self.chart.view);
         // Going to a date, panning, zooming and back to the latest glide
         // there, as the user's own scroll would.
         let before = (self.chart.view.right, self.chart.view.bar_w);
@@ -777,8 +818,16 @@ impl App {
                 let mode = match norm(st(a, "mode")).as_str() {
                     "scale" | "overlay" => CompareMode::Scale,
                     "pane" => CompareMode::Pane,
-                    _ => CompareMode::Percent,
+                    "" | "percent" => CompareMode::Percent,
+                    other => {
+                        return Some(error(format!(
+                            "compare mode must be percent, scale or pane, not \"{other}\"."
+                        )));
+                    }
                 };
+                if st(a, "symbol").is_empty() {
+                    return Some(error("compare needs \"symbol\", e.g. BINANCE:SOLUSDT."));
+                }
                 return self.search_then(ctx, st(a, "symbol"), Then::Compare(mode));
             }
             "remove_compare" => {
@@ -1095,7 +1144,12 @@ impl App {
                 if !self.chart.replaying() {
                     return Some(error("Start a replay first."));
                 }
-                let n = num(a, "bars").unwrap_or(1.0).clamp(1.0, 1000.0) as usize;
+                let n = match num_arg(a, "bars") {
+                    Ok(None) => 1,
+                    Ok(Some(v)) if v.fract() == 0.0 && (1.0..=1000.0).contains(&v) => v as usize,
+                    Ok(Some(_)) => return Some(error("bars must be a whole number from 1 to 1000.")),
+                    Err(e) => return Some(error(e)),
+                };
                 if self.agent_anim && n > 1 {
                     let (chat, request, id) = ctx;
                     self.claude.waiting.push(Waiting {
@@ -1122,11 +1176,21 @@ impl App {
             "play" | "pause" => {
                 let play = st(a, "action") == "play";
                 let speed = st(a, "speed").to_string();
+                let want_speed = if speed.is_empty() {
+                    None
+                } else {
+                    match crate::chart::replay::speed_named(&speed) {
+                        Some(k) => Some(k),
+                        None => {
+                            return Some(error("speed must be one of: 10s, 3s, 1s, 0.3s, 0.1s, 0.03s."));
+                        }
+                    }
+                };
                 let Some(r) = self.chart.replay.as_mut().filter(|r| !r.selecting) else {
                     return Some(error("Start a replay first."));
                 };
                 r.playing = play;
-                if let Some(k) = crate::chart::replay::speed_named(&speed) {
+                if let Some(k) = want_speed {
                     r.speed = k;
                 }
                 self.egui_ctx.request_repaint();
@@ -1280,11 +1344,17 @@ impl App {
                 _ if self.watchlists.len() <= 1 => error("That's the only watchlist; it can't go."),
                 Some(k) if !name.is_empty() => {
                     let gone = self.watchlists.remove(k).name;
-                    // The list that was open stays open.
-                    if k < self.active_list {
-                        self.active_list -= 1;
-                    }
+                    // Deleting the open list goes back to the one before it
+                    // (the list that was open stays open otherwise).
+                    self.active_list = if k == self.active_list {
+                        k.saturating_sub(1)
+                    } else if k < self.active_list {
+                        self.active_list - 1
+                    } else {
+                        self.active_list
+                    };
                     self.active_list = self.active_list.min(self.watchlists.len() - 1);
+                    self.show_flagged(None);
                     self.save_watchlists();
                     text(format!("Deleted {gone}."))
                 }
@@ -1377,7 +1447,7 @@ impl App {
                 }
             },
         };
-        let (mut done, mut missed, mut steps) = (Vec::new(), Vec::new(), Vec::new());
+        let (mut done, mut same, mut missed, mut steps) = (Vec::new(), Vec::new(), Vec::new(), Vec::new());
         for n in names {
             let Some(s) = self.known_symbol(&n) else {
                 missed.push(n);
@@ -1388,8 +1458,10 @@ impl App {
                 if flag.is_some() && steps.len() < WATCH_SHOWN {
                     steps.push(Step::add(Spot::flag(&s.id)));
                 }
+                done.push(s.id);
+            } else {
+                same.push(s.id);
             }
-            done.push(s.id);
         }
         if self.agent_anim && self.layout.widget == Some(crate::shell::Widget::Watchlist) {
             self.agent_steps(chat, steps);
@@ -1402,12 +1474,21 @@ impl App {
             ),
         };
         if done.is_empty() {
-            return error(format!("Nothing was flagged.{missed}"));
+            let state = match flag {
+                Some(f) => format!("Already flagged {}: {}.", f.name().to_lowercase(), same.join(", ")),
+                None => format!("Not flagged (nothing to remove): {}.", same.join(", ")),
+            };
+            return error(format!("{state}{missed}"));
         }
         let how = flag.map_or("Not flagged any more".to_string(), |f| {
             format!("Flagged {}", f.name().to_lowercase())
         });
-        text(format!("{how}: {}.{missed}", done.join(", ")))
+        let unchanged = if same.is_empty() {
+            String::new()
+        } else {
+            format!(" Already so: {}.", same.join(", "))
+        };
+        text(format!("{how}: {}.{unchanged}{missed}", done.join(", ")))
     }
 
     /// The ids in list `k` a `remove` call names.
@@ -1464,12 +1545,14 @@ impl App {
         let mut new = None;
         match found {
             Some(s) => {
-                b.added.push(s.id.clone());
                 if let Some(w) = self.watchlists.iter_mut().find(|w| w.id == list_id)
                     && !w.items.iter().any(|i| matches!(i, Item::Symbol(x) if x.id == s.id))
                 {
                     new = Some(s.id.clone());
-                    w.items.push(Item::Symbol(s));
+                    w.items.push(Item::Symbol(s.clone()));
+                }
+                if new.is_some() {
+                    b.added.push(s.id.clone());
                 }
             }
             None => b.missed.push(query.to_string()),
@@ -1500,7 +1583,7 @@ impl App {
             .unwrap_or_default();
         let mut msg = format!("Added to {name}: {}.", b.added.join(", "));
         if b.added.is_empty() {
-            msg = format!("Nothing was added to {name}.");
+            msg = format!("Nothing new was added to {name}: already there or nothing matched.");
         }
         if !b.missed.is_empty() {
             msg.push_str(&format!(" No match for: {}.", b.missed.join(", ")));
@@ -1631,8 +1714,14 @@ impl App {
                     (Some(id), _) => Universe::Watchlist(id),
                     (None, Some(p)) => Universe::Preset(p.to_string()),
                     _ => {
+                        let lists: Vec<&str> = self.watchlists.iter().map(|w| w.name.as_str()).collect();
                         return Some(error(format!(
-                            "No watchlist or preset called \"{u}\". Presets: {}.",
+                            "No watchlist or preset called \"{u}\". Watchlists: {}; presets: {}.",
+                            if lists.is_empty() {
+                                "(none)".to_string()
+                            } else {
+                                lists.join(", ")
+                            },
                             crate::screener::presets()
                                 .iter()
                                 .map(|(n, _)| *n)
@@ -1744,7 +1833,14 @@ impl App {
                         op,
                         value: value.unwrap_or(0.0),
                         against,
-                        within: (num(f, "within").unwrap_or(1.0) as u32).clamp(1, crate::screener::MAX_WITHIN),
+                        within: match f.get("within") {
+                            None | Some(Value::Null) => 1,
+                            Some(_) => match int_arg(f, "within", 1, crate::screener::MAX_WITHIN as i64) {
+                                Ok(Some(n)) => n as u32,
+                                Ok(None) => 1,
+                                Err(e) => return Some(error(e)),
+                            },
+                        },
                         closed: flag(f, "closed").unwrap_or(false),
                     });
                 }
@@ -1816,26 +1912,47 @@ impl App {
 
     pub(crate) fn tool_strategy_settings(&mut self, a: &Value) -> Value {
         let f = st(a, "file");
-        let run = self
-            .scripts
-            .iter()
-            .find(|r| !f.is_empty() && (r.file == f || r.file.ends_with(f)))
-            .or_else(|| {
-                let uid = self.strategies.current().map(|r| r.uid);
-                self.scripts.iter().find(|r| r.uid.is_some() && r.uid == uid)
-            });
+        let run = if f.is_empty() {
+            let uid = self.strategies.current().map(|r| r.uid);
+            self.scripts.iter().find(|r| r.uid.is_some() && r.uid == uid)
+        } else {
+            self.scripts
+                .iter()
+                .find(|r| r.uid.is_some() && (r.file == f || r.file.ends_with(f)))
+        };
         let Some(run) = run else {
+            if !f.is_empty() {
+                let on: Vec<&str> = self
+                    .scripts
+                    .iter()
+                    .filter(|r| r.uid.is_some())
+                    .map(|r| r.file.as_str())
+                    .collect();
+                return error(if on.is_empty() {
+                    format!("There's no strategy \"{f}\" on the chart: no strategy is on the chart.")
+                } else {
+                    format!(
+                        "There's no strategy \"{f}\" on the chart. Strategies on the chart: {}.",
+                        on.join(", ")
+                    )
+                });
+            }
             return error("There's no strategy on the chart. Add a strategy script first.");
         };
         let (file, props) = (run.file.clone(), run.props.clone());
         if flag(a, "reset") == Some(true) {
             self.set_strategy_overrides(&file, json!({}));
         } else if let Some(set) = a.get("set").and_then(Value::as_object) {
+            if let Err(e) = check_strategy_set(set) {
+                return error(e);
+            }
             let mut over = self.strategy_overrides(&file);
             for (k, v) in set {
                 over[k] = v.clone();
             }
             self.set_strategy_overrides(&file, over);
+        } else if a.get("set").is_some_and(|v| !v.is_null() && !v.is_object()) {
+            return error("set is an object of strategy settings, e.g. {\"initial_capital\": 10000}.");
         }
         let over = self.strategy_overrides(&file);
         let p = sonicview_engine::Props::from_json(
@@ -1919,24 +2036,58 @@ impl App {
         let r = match st(a, "action") {
             "order" => {
                 let symbol = resolve(self, st(a, "symbol"));
-                let buy = !matches!(norm(st(a, "side")).as_str(), "sell" | "short");
-                let Some(qty) = num(a, "qty") else {
-                    return error("order needs \"qty\".");
+                let buy = match norm(st(a, "side")).as_str() {
+                    "" | "buy" | "long" => true,
+                    "sell" | "short" => false,
+                    other => return error(format!("side must be buy or sell, not \"{other}\".")),
                 };
-                let price = num(a, "price").unwrap_or(0.0);
+                let qty = match num_arg(a, "qty") {
+                    Ok(Some(v)) if v > 0.0 => v,
+                    Ok(Some(_)) => return error("qty must be above zero."),
+                    Ok(None) => return error("order needs \"qty\"."),
+                    Err(e) => return error(e),
+                };
+                let price = match num_arg(a, "price") {
+                    Ok(Some(v)) if v > 0.0 => v,
+                    Ok(Some(_)) => return error("price must be above zero."),
+                    Ok(None) => 0.0,
+                    Err(e) => return error(e),
+                };
                 let kind = match norm(st(a, "type")).as_str() {
                     "" | "market" => Kind::Market,
-                    "limit" => Kind::Limit(price),
-                    "stop" => Kind::Stop(price),
-                    "stoplimit" => Kind::StopLimit {
-                        stop: price,
-                        limit: num(a, "limit").unwrap_or(0.0),
-                        armed: false,
-                    },
-                    "trailing" | "trailingstop" => Kind::Trailing {
-                        offset: num(a, "offset").unwrap_or(0.0),
-                        best: 0.0,
-                    },
+                    "limit" => {
+                        if price <= 0.0 {
+                            return error("A limit order needs \"price\" above zero.");
+                        }
+                        Kind::Limit(price)
+                    }
+                    "stop" => {
+                        if price <= 0.0 {
+                            return error("A stop order needs \"price\" above zero.");
+                        }
+                        Kind::Stop(price)
+                    }
+                    "stoplimit" => {
+                        let limit = match num_arg(a, "limit") {
+                            Ok(Some(v)) if v > 0.0 => v,
+                            _ => return error("A stop-limit order needs \"limit\" above zero."),
+                        };
+                        if price <= 0.0 {
+                            return error("A stop-limit order needs \"price\" (its stop) above zero.");
+                        }
+                        Kind::StopLimit {
+                            stop: price,
+                            limit,
+                            armed: false,
+                        }
+                    }
+                    "trailing" | "trailingstop" => {
+                        let offset = match num_arg(a, "offset") {
+                            Ok(Some(v)) if v > 0.0 => v,
+                            _ => return error("A trailing order needs \"offset\" above zero."),
+                        };
+                        Kind::Trailing { offset, best: 0.0 }
+                    }
                     other => return error(format!("No order type \"{other}\".")),
                 };
                 let last = self.last_price(&symbol);
@@ -1971,6 +2122,7 @@ impl App {
                 _ => Err("No working order with that order_id.".into()),
             },
             "modify" => match (num(a, "order_id"), num(a, "price")) {
+                (Some(_), Some(p)) if !(p.is_finite() && p > 0.0) => Err("price must be above zero.".into()),
                 (Some(o), Some(p)) => self
                     .paper
                     .account
@@ -2022,13 +2174,31 @@ impl App {
                 if !(capital > 0.0 && capital.is_finite()) {
                     return error("capital has to be above zero.");
                 }
+                let commission = match num_arg(a, "commission") {
+                    Ok(None) => acc.commission_pct,
+                    Ok(Some(v)) if (0.0..=100.0).contains(&v) => v,
+                    Ok(Some(_)) => return error("commission must be from 0 to 100 (%)."),
+                    Err(e) => return error(e),
+                };
+                let slippage = match num_arg(a, "slippage") {
+                    Ok(None) => acc.slippage_pct,
+                    Ok(Some(v)) if (0.0..=10.0).contains(&v) => v,
+                    Ok(Some(_)) => return error("slippage must be from 0 to 10 (%)."),
+                    Err(e) => return error(e),
+                };
+                let leverage = match num_arg(a, "leverage") {
+                    Ok(None) => acc.leverage,
+                    Ok(Some(v)) if (1.0..=100.0).contains(&v) => v,
+                    Ok(Some(_)) => return error("leverage must be from 1 to 100."),
+                    Err(e) => return error(e),
+                };
                 let form = crate::dialogs::paper_account::PaperAccountForm {
                     new,
                     name: name.clone(),
                     capital,
-                    commission: num(a, "commission").unwrap_or(acc.commission_pct).clamp(0.0, 100.0),
-                    slippage: num(a, "slippage").unwrap_or(acc.slippage_pct).clamp(0.0, 10.0),
-                    leverage: num(a, "leverage").unwrap_or(acc.leverage).clamp(1.0, 100.0),
+                    commission,
+                    slippage,
+                    leverage,
                     currency,
                     currency_locked: !new && traded,
                 };
@@ -2388,6 +2558,67 @@ mod tests {
         assert_eq!(PanelSize::parse("2000"), None);
         assert_eq!(PanelSize::parse("huge"), None);
     }
+}
+
+/// Checks a strategy settings patch before any of it is stored: known keys
+/// only, whole numbers/enums where the engine takes them, sensible ranges.
+fn check_strategy_set(set: &serde_json::Map<String, Value>) -> Result<(), String> {
+    let number = |k: &str, lo: f64, hi: f64| -> Result<(), String> {
+        let v = set[k]
+            .as_f64()
+            .or_else(|| set[k].as_str().and_then(|s| s.trim().parse().ok()));
+        match v {
+            Some(n) if n.is_finite() && n >= lo && n <= hi => Ok(()),
+            _ => Err(format!("{k} must be a number from {lo} to {hi}.")),
+        }
+    };
+    let whole = |k: &str, lo: f64, hi: f64| -> Result<(), String> {
+        let v = set[k]
+            .as_f64()
+            .or_else(|| set[k].as_str().and_then(|s| s.trim().parse().ok()));
+        match v {
+            Some(n) if n.is_finite() && n.fract() == 0.0 && n >= lo && n <= hi => Ok(()),
+            _ => Err(format!("{k} must be a whole number from {lo} to {hi}.")),
+        }
+    };
+    let one_of = |k: &str, ok: &[&str]| -> Result<(), String> {
+        match set[k].as_str() {
+            Some(s) if ok.iter().any(|x| x.eq_ignore_ascii_case(s)) => Ok(()),
+            _ => Err(format!("{k} must be one of: {}.", ok.join(", "))),
+        }
+    };
+    let boolean = |k: &str| -> Result<(), String> {
+        if set[k].is_boolean() {
+            Ok(())
+        } else {
+            Err(format!("{k} must be true or false."))
+        }
+    };
+    for k in set.keys() {
+        match k.as_str() {
+            "initial_capital" => number(k, 0.000_001, 1e15)?,
+            "default_qty_type" => one_of(k, &["fixed", "cash", "percent_of_equity"])?,
+            "default_qty_value" => number(k, 0.000_001, 1e15)?,
+            "pyramiding" => whole(k, 0.0, 100_000.0)?,
+            "commission_type" => one_of(k, &["percent", "cash_per_contract", "cash_per_order"])?,
+            "commission_value" => number(k, 0.0, 1e9)?,
+            "slippage" => whole(k, 0.0, 1_000_000.0)?,
+            "process_orders_on_close"
+            | "calc_on_order_fills"
+            | "calc_on_every_tick"
+            | "fill_orders_on_standard_ohlc"
+            | "use_bar_magnifier" => boolean(k)?,
+            "margin_long" | "margin_short" => number(k, 0.0, 10_000.0)?,
+            "close_entries_rule" => one_of(k, &["FIFO", "ANY"])?,
+            "backtest_fill_limits_assumption" => whole(k, 0.0, 1_000_000.0)?,
+            "margin_calls" => one_of(k, &["maintenance", "strict"])?,
+            other => {
+                let known = "initial_capital, default_qty_type, default_qty_value, pyramiding, commission_type, commission_value, slippage, process_orders_on_close, calc_on_order_fills, calc_on_every_tick, margin_long, margin_short, close_entries_rule, backtest_fill_limits_assumption, fill_orders_on_standard_ohlc, use_bar_magnifier, margin_calls";
+                return Err(format!("Unknown strategy setting \"{other}\". It takes: {known}."));
+            }
+        }
+    }
+    Ok(())
 }
 
 #[cfg(test)]
@@ -3229,7 +3460,9 @@ mod drive_tests {
         ));
         assert!(r.contains("\"left_out\":true"), "{r}");
         assert!(d.app.indices.defs[0].ready());
-        assert_eq!(d.app.indices.defs[0].segments[0].members.len(), 1);
+        // The history stays; a new segment from today carries the new members.
+        assert!(d.app.indices.defs[0].segments.len() >= 2);
+        assert_eq!(d.app.indices.defs[0].segments.last().unwrap().members.len(), 1);
         let r = call(
             &mut d,
             "custom_index",
@@ -3241,7 +3474,7 @@ mod drive_tests {
             "custom_index",
             json!({"action": "include", "name": "Big Tech", "symbols": ["NVDA"]}),
         ));
-        assert_eq!(d.app.indices.defs[0].segments[0].members.len(), 2);
+        assert_eq!(d.app.indices.defs[0].segments.last().unwrap().members.len(), 2);
         let r = ok(&call(
             &mut d,
             "custom_index",

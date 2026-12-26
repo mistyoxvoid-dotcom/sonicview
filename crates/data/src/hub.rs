@@ -1601,12 +1601,12 @@ impl Session {
                 self.publish();
             }
         }
-        if !c.dividends.is_empty() || !c.splits.is_empty() || !c.earnings.is_empty() {
-            self.out.send(Event::Corporate {
-                chart: self.chart,
-                corporate: c,
-            });
-        }
+        // Always say the answer came, even when there's nothing: the
+        // Calendar can then say "none" instead of "not loaded yet".
+        self.out.send(Event::Corporate {
+            chart: self.chart,
+            corporate: c,
+        });
     }
 
     fn main(&mut self) {
@@ -2570,6 +2570,17 @@ fn browse(known: &[Symbol], f: &SearchFilter) -> Vec<Symbol> {
     list.into_iter().take(BROWSE).map(|(_, s)| s).collect()
 }
 
+/// Whether a search hit is one the user (or the agent) can actually open:
+/// raw Yahoo futures/contracts (`YAHOO:BTC=F`, `YAHOO:2YY=F`, `YAHOO:ESZ26.CME`)
+/// have no resolver in `symbol_info`/`get_bars`/`open_symbol`, so leave them
+/// out of results rather than offering dead ids.
+fn searchable(s: &Symbol, f: &SearchFilter) -> bool {
+    if !f.admits(s) {
+        return false;
+    }
+    !(s.exchange() == "YAHOO" && (s.ticker().contains('=') || s.ticker().contains('.')))
+}
+
 fn search_worker(dir: PathBuf, demo: bool, rx: Receiver<(u64, String, SearchFilter)>, out: Out) {
     let cache = Cache::open(&dir).ok();
     // The symbol lists refresh on their own threads (`lists`), so a search
@@ -2685,7 +2696,7 @@ fn search_worker(dir: PathBuf, demo: bool, rx: Receiver<(u64, String, SearchFilt
         });
     };
     let sorted = |mut hits: Vec<(u32, Symbol)>, f: &SearchFilter| -> Vec<Symbol> {
-        hits.retain(|(_, s)| f.admits(s));
+        hits.retain(|(_, s)| searchable(s, f));
         hits.sort_by(|a, b| {
             a.0.cmp(&b.0)
                 .then(is_delisted(&a.1.id).cmp(&is_delisted(&b.1.id)))
@@ -4045,5 +4056,22 @@ mod tests {
         let kept = cache.last(&sym.id, tf, 1_000_000).unwrap();
         assert_eq!(kept.len(), want.len(), "the cache kept its old bars, none twice");
         let _ = std::fs::remove_dir_all(&dir);
+    }
+    #[test]
+    fn search_does_not_offer_unresolvable_yahoo_futures() {
+        let f = sonicview_core::SearchFilter::default();
+        let yahoo = |t: &str| sonicview_core::Symbol::bare(&format!("YAHOO:{t}"));
+        assert!(!super::searchable(&yahoo("BTC=F"), &f));
+        assert!(!super::searchable(&yahoo("2YY=F"), &f));
+        assert!(!super::searchable(&yahoo("ESZ26.CME"), &f));
+        assert!(super::searchable(&yahoo("AAPL"), &f));
+        assert!(super::searchable(&sonicview_core::Symbol::bare("NASDAQ:AAPL"), &f));
+        // Mapped front-month futures (COMEX:GC1!) are resolvable and stay.
+        let g = sonicview_core::commodities()
+            .into_iter()
+            .chain(sonicview_core::futures())
+            .find(|c| c.exchange() == "COMEX")
+            .unwrap();
+        assert!(super::searchable(&g, &f));
     }
 }

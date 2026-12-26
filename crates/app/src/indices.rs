@@ -98,6 +98,9 @@ pub struct Segment {
     pub anchors: Vec<f64>,
     /// When it was worked out (ms): rebalance dates after this are due.
     pub made: i64,
+    /// Added when a member listed later (not a scheduled rebalance).
+    #[serde(default)]
+    pub joined: bool,
 }
 
 impl Segment {
@@ -799,6 +802,7 @@ fn chain(
         anchor_time: base_time,
         anchors: p0,
         made: now,
+        joined: false,
     }];
     // Later listings, oldest first; stocks that list on one day join together.
     let mut joins: Vec<i64> = firsts.iter().copied().filter(|t| *t > t0).collect();
@@ -826,6 +830,7 @@ fn chain(
             anchor_time: anchor,
             anchors: prices,
             made: now,
+            joined: true,
         });
         members = next;
     }
@@ -884,6 +889,34 @@ fn settle(
             def.equal_fallback = fb;
             def.pending = false;
             changed = true;
+            // An equal-weight index is weighted equally as of when it is
+            // made/edited (chain-linking on later listing dates otherwise
+            // leaves years of price drift): a new segment at the latest
+            // close, at the same level, sets the N weights equal today.
+            if def.weighting == Weighting::Equal
+                && let Some(&t) = times.last()
+            {
+                let level = level_at(&def.segments, bars, t);
+                let prices: Vec<f64> = ids.iter().map(|id| close_at(bars[id], t)).collect();
+                if level.is_finite()
+                    && level > 0.0
+                    && let Some((units, fb2)) = units_for(&prices, &shares, Weighting::Equal, level)
+                {
+                    while def.segments.len() > 1 && def.segments.last().is_some_and(|s| s.from >= t) {
+                        def.segments.pop();
+                    }
+                    def.segments.push(Segment {
+                        from: t,
+                        members: ids.clone(),
+                        units,
+                        anchor_time: t,
+                        anchors: prices,
+                        made: now,
+                        joined: false,
+                    });
+                    def.equal_fallback |= fb2;
+                }
+            }
         }
         return changed;
     }
@@ -922,6 +955,7 @@ fn settle(
         anchor_time: anchor,
         anchors: prices,
         made: now,
+        joined: false,
     });
     def.equal_fallback = fb;
     def.pending = false;
@@ -2821,7 +2855,11 @@ impl App {
         } else {
             d.off.retain(|x| x != id);
         }
-        d.rebuild();
+        // Keep the history and chain-link a new segment at the latest close,
+        // so the level is unbroken and the new weights apply from today.
+        if d.ready() {
+            d.pending = true;
+        }
         self.save_indices();
         self.indices_want();
         self.indices_settle();
@@ -2863,7 +2901,7 @@ pub(crate) fn method_note(def: &IndexDef) -> String {
         s.push_str(nt!("Weighted equally for now: a member has no share count."));
     }
     if let Some(last) = def.segments.last() {
-        if last.from != i64::MIN {
+        if last.from != i64::MIN && !last.joined {
             s.push('\n');
             s.push_str(&msg!("Last rebalanced {}.", date(last.from)));
         }
@@ -3950,7 +3988,6 @@ impl App {
         }
         self.indices.compare = false;
         self.indices.open = Some(ticker.clone());
-        self.indices.chart_when_ready = Some(ticker);
         self.save_indices();
         self.layout.tab = Some(crate::shell::Tab::Indices);
         self.indices_want();
@@ -3959,11 +3996,51 @@ impl App {
     }
 
     pub(crate) fn delete_index(&mut self, ticker: &str) {
+        let name = self
+            .indices
+            .by_ticker(ticker)
+            .map(|d| d.name.clone())
+            .unwrap_or_else(|| ticker.to_string());
         self.indices.defs.retain(|d| d.ticker != ticker);
         if self.indices.open.as_deref() == Some(ticker) {
             self.indices.open = self.indices.defs.first().map(|d| d.ticker.clone());
         }
         self.save_indices();
+        // A chart showing this index goes back to what it showed before
+        // (or a safe default), never left on a symbol that no longer exists.
+        let dead = format!("{}{ticker}", sonicview_data::expr::CUSTOM);
+        let fallback = self
+            .chart
+            .symbol_before_custom
+            .clone()
+            .filter(|s| !s.id.starts_with(sonicview_data::expr::CUSTOM))
+            .unwrap_or_else(|| {
+                sonicview_core::starter_watchlist()
+                    .into_iter()
+                    .next()
+                    .unwrap_or_else(|| Symbol::bare("BINANCE:BTCUSDT"))
+            });
+        let on_dead = |s: &Symbol| s.id == dead;
+        if on_dead(&self.chart.symbol) {
+            self.chart.symbol_before_custom = None;
+            self.open_symbol(fallback.clone());
+            self.notify(
+                crate::icons::ph::INFO,
+                nt!("Index deleted"),
+                &msg!("{name} was on the chart; showing {}.", fallback.id),
+                None,
+            );
+        }
+        // Charts in hidden slots too.
+        for i in 0..self.slots.len() {
+            let hit = self.slots[i].as_ref().is_some_and(|s| on_dead(&s.chart.symbol));
+            if hit {
+                self.with_slot(i, |a| {
+                    a.chart.symbol_before_custom = None;
+                    a.open_symbol(fallback.clone());
+                });
+            }
+        }
         self.subscribe_quotes();
     }
 }
@@ -4237,6 +4314,7 @@ mod tests {
             // Set when the price was 200, before a 2:1 split.
             anchors: vec![200.0],
             made: 0,
+            joined: false,
         };
         assert!(adjust_for_splits(&mut seg, &map));
         assert_eq!(seg.units[0], 10.0);
@@ -4302,6 +4380,49 @@ mod tests {
         let area: f32 = tiles.iter().map(|t| t.area()).sum();
         assert!((area - r.area()).abs() < 1.0);
         assert!(tiles.iter().all(|t| r.expand(0.01).contains_rect(*t)));
+    }
+    #[test]
+    fn equal_weight_is_rebalanced_today_and_member_changes_keep_history() {
+        let a = bars(&[100.0, 110.0, 120.0, 130.0, 140.0]);
+        let b = bars(&[50.0, 60.0, 70.0, 80.0, 90.0]);
+        let map: HashMap<String, &[Bar]> = [("A".to_string(), a.as_slice()), ("B".to_string(), b.as_slice())]
+            .into_iter()
+            .collect();
+        let funds = HashMap::new();
+        let none = BTreeSet::new();
+        let mut d = def(&["A", "B"], Weighting::Equal);
+        assert!(settle(&mut d, &map, &funds, &none, 0));
+        // The latest segment is equal-weighted as of the latest close.
+        let last = d.segments.last().unwrap().clone();
+        assert_eq!(last.from, 4 * DAY);
+        assert_eq!(last.anchor_time, 4 * DAY);
+        let w = |id: &str| last.units[last.members.iter().position(|x| x == id).unwrap()] * close_at(map[id], 4 * DAY);
+        assert!((w("A") - w("B")).abs() < 1e-9);
+        // Excluding B (pending, as toggle_member does) keeps the old history
+        // and the level at the last close the old weights valued.
+        let old_at = level_at(&d.segments, &map, 3 * DAY);
+        let first = d.segments[0].clone();
+        d.off = vec!["B".into()];
+        d.pending = true;
+        assert!(settle(&mut d, &map, &funds, &none, 0));
+        assert_eq!(d.segments[0], first);
+        assert_eq!(d.segments.len(), 2);
+        assert_eq!(d.segments.last().unwrap().members, ["A"]);
+        assert!((level_at(&d.segments, &map, 3 * DAY) - old_at).abs() < 1e-9);
+        // Chain-join segments (not scheduled rebalances) are marked `joined`.
+        let mut young = bars(&[0.0, 0.0, 50.0, 55.0, 60.0]);
+        young.retain(|x| x.time >= 2 * DAY);
+        let map2: HashMap<String, &[Bar]> = [("A".to_string(), a.as_slice()), ("Y".to_string(), young.as_slice())]
+            .into_iter()
+            .collect();
+        let mut d2 = def(&["A", "Y"], Weighting::FreeFloat);
+        let fa = fund(40.0, 10.0);
+        let fy = fund(20.0, 10.0);
+        let fs: HashMap<String, Option<&Fundamentals>> = [("A".to_string(), Some(&fa)), ("Y".to_string(), Some(&fy))]
+            .into_iter()
+            .collect();
+        assert!(settle(&mut d2, &map2, &fs, &none, 0));
+        assert!(d2.segments.iter().any(|s| s.joined));
     }
 }
 

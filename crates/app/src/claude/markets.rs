@@ -44,6 +44,19 @@ pub(super) fn round(v: f64) -> Value {
     }
 }
 
+/// A price rounded to sensible decimals: two for prices of a dollar or
+/// more, more for sub-dollar coins so they don't all read as 0.
+fn round_price(v: f64) -> Value {
+    if !v.is_finite() {
+        return Value::Null;
+    }
+    let mag = v.abs().max(1e-15).log10().floor();
+    // Keep four significant figures (at least two decimals).
+    let decimals = ((3.0 - mag).clamp(2.0, 14.0)) as i32;
+    let k = 10f64.powi(decimals);
+    json!((v * k).round() / k)
+}
+
 fn weighting(s: &str) -> Option<Weighting> {
     match norm(s).as_str() {
         "freefloat" | "freefloatmarketcap" | "float" => Some(Weighting::FreeFloat),
@@ -69,8 +82,19 @@ impl App {
     // ------------------------------------------------------ seasonality
 
     pub(crate) fn tool_seasonality(&mut self, (chat, request, id): (u64, &str, &Value), a: &Value) -> Option<Value> {
-        let year = |k: &str| a.get(k).and_then(Value::as_i64).map(|y| y as i16);
-        let (from, to) = (year("from_year"), year("to_year"));
+        let year = |k: &str| match a.get(k) {
+            None | Some(Value::Null) => Ok(None),
+            Some(_) => super::control::int_arg(a, k, 1800, 2200).map(|o| o.map(|y| y as i16)),
+        };
+        let (from, to) = match (year("from_year"), year("to_year")) {
+            (Ok(f), Ok(t)) => (f, t),
+            (Err(e), _) | (_, Err(e)) => return Some(error(e)),
+        };
+        if let (Some(f), Some(t)) = (from, to)
+            && f > t
+        {
+            return Some(error("from_year must not be after to_year."));
+        }
         match self.seasonal_report(from, to) {
             Some(r) => Some(seasonal_answer(r)),
             None => {
@@ -556,7 +580,14 @@ impl App {
         {
             return self.overview_chart(b, a, sector.as_deref(), c, period);
         }
-        let top = a.get("top").and_then(Value::as_u64).unwrap_or(10).clamp(1, 50) as usize;
+        let top = match a.get("top") {
+            None | Some(Value::Null) => 10,
+            Some(_) => match super::control::int_arg(a, "top", 1, 50) {
+                Ok(Some(n)) => n as usize,
+                Ok(None) => 10,
+                Err(e) => return error(e),
+            },
+        };
         let groups = sectors(b, sector.as_deref());
         let total: f64 = groups.iter().map(|g| g.1).sum();
         let row = |m: &sonicview_data::overview::Member| {
@@ -564,15 +595,16 @@ impl App {
                 "symbol": m.symbol.id,
                 "name": m.name,
                 "sector": m.sector,
-                "price": round(m.price),
+                "price": round_price(m.price),
                 "change_pct": round(m.change(period)),
+                // Crypto is sized by 24h volume, not market cap (see sized_by).
                 "market_cap": if m.cap.is_finite() { json!(m.cap.round()) } else { Value::Null },
                 // Pre-market or after hours (US): the price and change
                 // from the last regular close; price and change_pct stay
                 // on the regular session.
                 "extended_hours": m.ext.filter(|e| e.fresh(jiff::Timestamp::now().as_millisecond())).map_or(Value::Null, |e| json!({
                     "session": e.session.label(),
-                    "price": round(e.price),
+                    "price": round_price(e.price),
                     "change_pct": round(e.change()),
                 })),
             })
@@ -604,8 +636,16 @@ impl App {
             "sector": sector,
             "sized_by": match b.sizing {
                 Sizing::MarketCap => "market cap",
-                Sizing::Volume => "24h volume (market caps didn't load)",
+                // Crypto's normal sizing (Binance 24h quote volume), not a
+                // fallback: market_cap carries that volume.
+                Sizing::Volume => "24h volume",
                 Sizing::Equal => "equal (market caps didn't load)",
+            },
+            "sizing_degraded": b.sizing == Sizing::Equal,
+            "size_note": if b.sizing == Sizing::Volume {
+                "Crypto tiles are sized by 24h volume; the market_cap field holds that volume."
+            } else {
+                ""
             },
             "currency": b.currency,
             "members": all.len(),

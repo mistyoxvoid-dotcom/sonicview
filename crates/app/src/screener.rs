@@ -1117,7 +1117,8 @@ impl App {
         let meta = self.col_meta(col);
         let base = match (&col.script, meta) {
             (ScreenScript::Builtin(_, _), Some(m)) => tr(m.short).to_string(),
-            (ScreenScript::Pine(f, _), _) => f.trim_end_matches(".pine").rsplit('/').next().unwrap_or(f).to_string(),
+            (ScreenScript::Pine(_, _), Some(m)) => tr(m.short).to_string(),
+            (ScreenScript::Pine(f, _), None) => f.trim_end_matches(".pine").rsplit('/').next().unwrap_or(f).to_string(),
             (ScreenScript::Builtin(id, _), None) => id.clone(),
             (ScreenScript::None, _) => tr("Script").to_string(),
         };

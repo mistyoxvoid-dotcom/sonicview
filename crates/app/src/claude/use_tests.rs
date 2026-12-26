@@ -266,7 +266,11 @@ fn it_makes_every_kind_of_alert() {
             .unwrap()
             .clone()
     };
-    ok(&mut d, "alerts", json!({"action": "create", "change_pct": -5}));
+    ok(
+        &mut d,
+        "alerts",
+        json!({"action": "create", "change_pct": 5, "op": "down"}),
+    );
     let a = last(&d);
     assert!(
         matches!(
@@ -776,8 +780,9 @@ fn it_reads_and_writes_data_for_analysts() {
 
     // Another interval of the chart's symbol, without touching the chart.
     let csv = ok(&mut d, "get_bars", json!({"timeframe": "1W", "count": 5}));
-    assert!(csv.starts_with(&format!("# {chart} 1W\ntime,open")), "{csv}");
-    assert_eq!(csv.lines().count(), 7, "{csv}");
+    // Uniform CSV: no symbol comment line, on or off the chart.
+    assert!(csv.starts_with("time,open"), "{csv}");
+    assert_eq!(csv.lines().count(), 6, "{csv}");
     assert_eq!((d.app.chart.symbol.id.clone(), d.app.chart.tf), (chart.clone(), tf));
     // Another symbol.
     let csv = ok(
@@ -785,7 +790,7 @@ fn it_reads_and_writes_data_for_analysts() {
         "get_bars",
         json!({"symbol": "ETHUSDT", "timeframe": "60", "count": 3}),
     );
-    assert!(csv.contains("ETHUSDT") && csv.lines().count() == 5, "{csv}");
+    assert!(csv.starts_with("time,open") && csv.lines().count() == 4, "{csv}");
     assert_eq!(d.app.chart.symbol.id, chart);
     fails(&mut d, "get_bars", json!({"timeframe": "sometimes"}));
 

@@ -3436,6 +3436,9 @@ msgstr "Dia do Movimento de Independência"
 msgid "Index"
 msgstr "Índice"
 
+msgid "Index deleted"
+msgstr ""
+
 msgid "India"
 msgstr "Índia"
 
@@ -4934,6 +4937,10 @@ msgstr "Não conecta? Seu outro dispositivo precisa alcançar este. O Windows pe
 #, message
 msgid "Not enough bars: each step needs {0} in-sample bars and some after them, and there are {1}."
 msgstr "Barras insuficientes: cada etapa precisa de {0} barras da amostra e algumas depois, e há {1}."
+
+#, message
+msgid "Not enough bars: in_sample + out_sample needs {0} bars ({1} + {2}), and there are {3}."
+msgstr ""
 
 #, message
 msgid "Not enough buying power for this order."
@@ -9056,6 +9063,10 @@ msgstr "mais {0}"
 msgid "{0} more trades"
 msgstr "Mais {0} operações"
 
+#, message
+msgid "{0} no longer exists; showing BINANCE:BTCUSDT."
+msgstr ""
+
 msgid "{0} per contract"
 msgstr "{0} por contrato"
 
@@ -9256,6 +9267,10 @@ msgstr "{name} parou inesperadamente. Envie sua mensagem de novo para continuar 
 #, message
 msgid "{name} stopped: {err}"
 msgstr "{name} parou: {err}"
+
+#, message
+msgid "{name} was on the chart; showing {0}."
+msgstr ""
 
 #, message
 msgid "{name} wasn't added to the chart: it has an error."

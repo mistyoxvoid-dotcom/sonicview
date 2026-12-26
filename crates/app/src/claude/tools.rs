@@ -392,7 +392,7 @@ pub fn specs() -> Value {
         ),
         tool(
             "open_panel",
-            "Opens a bottom-panel tab so the user sees it, and sets how tall that panel and how wide the side panel (the one on the right: the watchlist, this chat, …) are: screener, seasonality, indices, editor, report (Strategy Report), lab (Strategy Lab), paper, alerts (log); none closes the panel. side opens a panel on the right: watchlist, alerts, object_tree, data_window, hotlists, order_flow, calendar, news, notifications or agent (this chat); none closes it. It takes this chat's place (the user gets back with the agent button on the right edge), so open one only when they ask to see it; to read what's in it, use its tool.",
+            "Opens a bottom-panel tab so the user sees it, and sets how tall that panel and how wide the side panel (the one on the right: the watchlist, this chat, …) are: screener, seasonality, indices, editor, report (Strategy Report), lab (Strategy Lab), paper; none closes the panel. side opens a panel on the right: watchlist, alerts, object_tree, data_window, hotlists, order_flow, calendar, news, notifications or agent (this chat); none closes it. It takes this chat's place (the user gets back with the agent button on the right edge), so open one only when they ask to see it; to read what's in it, use its tool.",
             json!({
                 "tab": s("The tab. Left out with a size: the tab that's open (or was last)."),
                 "size": s("How tall the panel is: small, half (the chart and the panel share the window, e.g. to show the chart and the report at once), large, max (the panel alone, no chart), or the panel's share in percent, like 40. Left out: as it is."),
@@ -563,9 +563,7 @@ impl App {
                 if let Some(r) = self.bars_elsewhere((chat, request, id), a) {
                     return r;
                 }
-                let n = a.get("count").and_then(Value::as_u64).unwrap_or(100).clamp(1, 1000) as usize;
                 let from = a.get("from").and_then(super::control::parse_time);
-                let to = a.get("to").and_then(super::control::parse_time);
                 if self
                     .wait_for_history((chat, request, id), from.unwrap_or(i64::MAX), name, a)
                     .is_some()
@@ -573,32 +571,13 @@ impl App {
                     return None;
                 }
                 let bars = &self.chart.bars;
-                let hi = to.map_or(bars.len(), |t| bars.partition_point(|b| b.time <= t));
-                let lo = match from {
-                    Some(f) => bars.partition_point(|b| b.time < f).min(hi),
-                    None => hi.saturating_sub(n),
-                };
-                // At most `count` bars, from the start of the range.
-                let hi = hi.min(lo + n);
-                let mut csv = String::from("time,open,high,low,close,volume\n");
-                for b in &bars[lo..hi] {
-                    csv.push_str(&format!(
-                        "{},{},{},{},{},{}\n",
-                        super::control::iso(b.time),
-                        b.open,
-                        b.high,
-                        b.low,
-                        b.close,
-                        b.volume
-                    ));
-                }
                 if bars.is_empty() {
                     return Some(error("The chart has no bars yet."));
                 }
-                if from.is_some_and(|f| bars[0].time > f) {
-                    csv.push_str(&format!("# history starts at {}\n", super::control::iso(bars[0].time)));
+                match super::analyst::range_csv(bars, a, 1000, None) {
+                    Ok((csv, _, _)) => text(csv),
+                    Err(e) => error(e),
                 }
-                text(csv)
             }
             "search_symbols" | "open_symbol" => {
                 let open = name == "open_symbol";
@@ -687,6 +666,11 @@ impl App {
             }
             "add_indicator" => {
                 let q = s("id").to_lowercase();
+                if q.trim().is_empty() {
+                    return Some(error(
+                        "Which indicator? Give \"name\" (or \"id\"), e.g. \"RSI\", or \"file\" for a script.",
+                    ));
+                }
                 let all = sonicview_series::builtins::all();
                 let m = sonicview_series::builtins::by_id(&q)
                     .or_else(|| all.iter().find(|m| m.name.to_lowercase() == q))
@@ -974,25 +958,29 @@ impl App {
             .iter()
             .map(|st| {
                 let n = c.bars.len();
-                let values: serde_json::Map<String, Value> = st
-                    .meta()
-                    .plots
-                    .iter()
-                    .enumerate()
-                    .filter(|(_, p)| !p.style.colors_only())
-                    .filter_map(|(i, p)| {
-                        let v = st.inst.out.plots.get(i)?.get(n.checked_sub(1)?)?;
-                        Some((
-                            p.title.to_string(),
-                            if v.is_finite() {
-                                json!(crate::format::price(*v, prec.max(2)))
-                            } else {
-                                Value::Null
-                            },
-                        ))
-                    })
-                    .collect();
                 let run = self.scripts.iter().find(|r| r.uid == Some(st.uid));
+                let failed = run.and_then(|r| r.error.as_ref()).is_some();
+                let values: serde_json::Map<String, Value> = if failed {
+                    serde_json::Map::new()
+                } else {
+                    st.meta()
+                        .plots
+                        .iter()
+                        .enumerate()
+                        .filter(|(_, p)| !p.style.colors_only())
+                        .filter_map(|(i, p)| {
+                            let v = st.inst.out.plots.get(i)?.get(n.checked_sub(1)?)?;
+                            Some((
+                                p.title.to_string(),
+                                if v.is_finite() {
+                                    json!(crate::format::price(*v, prec.max(2)))
+                                } else {
+                                    Value::Null
+                                },
+                            ))
+                        })
+                        .collect()
+                };
                 json!({
                     "title": st.title(true),
                     "script_file": run.map(|r| r.file.clone()),

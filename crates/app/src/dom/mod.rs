@@ -101,6 +101,9 @@ pub struct Dom {
     /// hovered bid, in the throwaway workspace a still runs in.
     still_sample: bool,
     note: Option<(String, Instant)>,
+    /// The agent has read this feed: keep it running while the symbol stays
+    /// (the trade tape and `since` must persist between calls).
+    pub(crate) held: bool,
 }
 
 /// The columns of the DOM tab.
@@ -130,7 +133,10 @@ impl Dom {
 impl App {
     /// Every frame: the feed stops a moment after the panel closes.
     pub(crate) fn dom_tick(&mut self) {
-        if self.dom.feed.is_some() && self.dom.seen.is_none_or(|t| t.elapsed() > Duration::from_secs(3)) {
+        if self.dom.feed.is_some()
+            && !self.dom.held
+            && self.dom.seen.is_none_or(|t| t.elapsed() > Duration::from_secs(3))
+        {
             self.dom.feed = None;
             self.dom.trade = false;
         }
@@ -176,6 +182,7 @@ impl App {
             ));
             self.dom.anchor = [None, None];
             self.dom.press = None;
+            self.dom.held = false;
         }
         let feed = self.dom.feed.as_ref().expect("started above");
         if self.demo {
@@ -1817,5 +1824,25 @@ mod tests {
         );
         assert_eq!(big_cut([1.0, 1.0, 2.0].into_iter()), f64::INFINITY, "too few to judge");
         assert_eq!(big_cut([1.0, 1.0, 2.0, 3.0, 9.0].into_iter()), 6.0);
+    }
+    #[test]
+    fn an_agent_order_flow_read_keeps_the_feed_alive_between_calls() {
+        let mut d = crate::drive::Driver::new("dom-held");
+        let _ = d.app.dom_feed();
+        assert!(d.app.dom.feed.is_some());
+        d.app.dom.held = true;
+        // Even after the panel's idle timeout, the held feed stays and its
+        // trade tape/since carry over to the next agent read.
+        d.app.dom.seen = Some(Instant::now() - Duration::from_secs(10));
+        d.app.dom_tick();
+        assert!(d.app.dom.feed.is_some(), "held feed was dropped");
+        // A new symbol resets it.
+        d.app.open_symbol(sonicview_core::Symbol::bare("ETHUSDT"));
+        let _ = d.app.dom_feed();
+        assert!(!d.app.dom.held);
+        // Not held: the idle timeout drops it as before.
+        d.app.dom.seen = Some(Instant::now() - Duration::from_secs(10));
+        d.app.dom_tick();
+        assert!(d.app.dom.feed.is_none());
     }
 }

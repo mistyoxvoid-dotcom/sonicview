@@ -1,6 +1,6 @@
 //! The agent's `news` tool: the News panel's headlines, for any symbol.
 
-use super::control::{Wait, Waiting, iso, num, st};
+use super::control::{Wait, Waiting, iso, st};
 use super::tools::{Then, error, pretty};
 use crate::app::App;
 use serde_json::{Value, json};
@@ -17,7 +17,14 @@ pub const NEWS_WAIT: Duration = Duration::from_secs(45);
 impl App {
     pub(crate) fn tool_news(&mut self, ctx: (u64, &str, &Value), a: &Value) -> Option<Value> {
         let want = st(a, "symbol");
-        let top = num(a, "count").unwrap_or(15.0).clamp(1.0, 50.0) as usize;
+        let top = match a.get("count") {
+            None | Some(Value::Null) => 15,
+            Some(_) => match super::control::int_arg(a, "count", 1, 50) {
+                Ok(Some(n)) => n as usize,
+                Ok(None) => 15,
+                Err(e) => return Some(error(e)),
+            },
+        };
         let s = &self.chart.symbol;
         if want.is_empty() || s.id.eq_ignore_ascii_case(want) || s.ticker().eq_ignore_ascii_case(want) {
             if s.id.is_empty() {

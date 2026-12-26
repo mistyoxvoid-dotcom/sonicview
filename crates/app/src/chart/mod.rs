@@ -295,6 +295,8 @@ pub struct Chart {
     /// undo finds it by this).
     pub key: u64,
     pub symbol: Symbol,
+    /// The symbol shown before a `CUSTOM:*` index (restored if it's deleted).
+    pub symbol_before_custom: Option<Symbol>,
     pub tf: Timeframe,
     pub bars: Vec<Bar>,
     sessions: Vec<bool>,
@@ -698,6 +700,7 @@ impl Chart {
             built_for: String::new(),
             compares: Vec::new(),
             replay: None,
+            symbol_before_custom: None,
             symbol,
             tf,
             bars: Vec::new(),

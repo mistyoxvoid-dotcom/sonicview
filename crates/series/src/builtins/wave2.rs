@@ -712,6 +712,12 @@ struct Adr {
 }
 
 impl Study for Adr {
+    fn wants_daily(&self) -> Option<usize> {
+        // The symbol's own daily bars: intraday charts get the previous
+        // completed days' ranges even before their first session ends.
+        Some(self.n + 20)
+    }
+
     fn step(&mut self, c: &Ctx, o: &mut Out) {
         let b = c.bar;
         if !c.tf.is_intraday() {
@@ -719,8 +725,22 @@ impl Study for Adr {
             o.values[0] = self.ranges.update(b.high - b.low);
             return;
         }
-        // Intraday: the previous completed days, as request.security with
-        // lookahead off gives on history.
+        // Intraday: the previous completed days, from the daily bars when
+        // the chart lends them (numeric from the first 1m bar of a day).
+        if let Some(d) = c.daily {
+            let day_start = (d.day)(b.time);
+            let done = d.bars.partition_point(|x| x.time < day_start);
+            if done >= self.n {
+                let range: f64 = d.bars[done - self.n..done].iter().map(|x| x.high - x.low).sum();
+                let v = range / self.n as f64;
+                if v.is_finite() {
+                    o.values[0] = v;
+                    return;
+                }
+            }
+        }
+        // Otherwise load the previous completed days from the chart bars,
+        // as request.security with lookahead off gives on history.
         if c.new_session || c.index == 0 {
             if let Some((h, l)) = self.day.take() {
                 self.value = self.ranges.update(h - l);

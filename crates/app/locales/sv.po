@@ -3436,6 +3436,9 @@ msgstr "Självständighetsrörelsens dag"
 msgid "Index"
 msgstr "Index"
 
+msgid "Index deleted"
+msgstr ""
+
 msgid "India"
 msgstr "Indien"
 
@@ -4934,6 +4937,10 @@ msgstr "Ingen anslutning? Din andra enhet måste nå den här. Windows ber om lo
 #, message
 msgid "Not enough bars: each step needs {0} in-sample bars and some after them, and there are {1}."
 msgstr "För få staplar: varje steg kräver {0} staplar inom urvalet och några efter dem, och det finns {1}."
+
+#, message
+msgid "Not enough bars: in_sample + out_sample needs {0} bars ({1} + {2}), and there are {3}."
+msgstr ""
 
 #, message
 msgid "Not enough buying power for this order."
@@ -9056,6 +9063,10 @@ msgstr "{0} till"
 msgid "{0} more trades"
 msgstr "{0} affärer till"
 
+#, message
+msgid "{0} no longer exists; showing BINANCE:BTCUSDT."
+msgstr ""
+
 msgid "{0} per contract"
 msgstr "{0} per kontrakt"
 
@@ -9256,6 +9267,10 @@ msgstr "{name} avslutades oväntat. Skicka meddelandet igen för att fortsätta 
 #, message
 msgid "{name} stopped: {err}"
 msgstr "{name} avslutades: {err}"
+
+#, message
+msgid "{name} was on the chart; showing {0}."
+msgstr ""
 
 #, message
 msgid "{name} wasn't added to the chart: it has an error."

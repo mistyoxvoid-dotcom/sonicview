@@ -92,6 +92,18 @@ fn max_dd(curve: &[f64]) -> f64 {
 }
 
 pub fn walk_forward(w: &WalkSetup, bars: &[Bar], run: &impl Runner, progress: &Progress) -> Result<WalkResult, String> {
+    if w.in_sample == 0 || w.out_sample == 0 {
+        return Err("in_sample and out_sample must each be at least 1 bar.".into());
+    }
+    if bars.len() < w.in_sample + w.out_sample {
+        return Err(format!(
+            "Not enough bars: in_sample + out_sample needs {} bars ({} + {}), and there are {}.",
+            w.in_sample + w.out_sample,
+            w.in_sample,
+            w.out_sample,
+            bars.len()
+        ));
+    }
     let wins = windows(bars.len(), w);
     if wins.is_empty() {
         return Err(format!(

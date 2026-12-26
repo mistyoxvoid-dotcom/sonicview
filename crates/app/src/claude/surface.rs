@@ -156,7 +156,7 @@ const PUBLIC: &[Public] = &[
     },
     Public {
         name: "open_panel",
-        short: "Shows or sizes a panel: a bottom tab (screener, editor, report, lab, paper, alerts, …; a file in the editor) or a side one (watchlist, news, calendar, order flow, …).",
+        short: "Shows or sizes a panel: a bottom tab (screener, editor, report, lab, paper, …; a file in the editor) or a side one (watchlist, news, calendar, order flow, …).",
         from: &["open_panel", "open_in_editor"],
     },
     Public {

@@ -6481,6 +6481,8 @@ mod bench;
 #[cfg(test)]
 mod lean_tests;
 #[cfg(test)]
+mod qa_tests;
+#[cfg(test)]
 mod use_tests;
 
 /// Writes a stand-in agent CLI and makes it runnable. A child process

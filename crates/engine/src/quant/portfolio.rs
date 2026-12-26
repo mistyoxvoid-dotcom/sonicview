@@ -5,7 +5,7 @@
 
 use super::Summary;
 use crate::Broker;
-use crate::report::{excursions, monthly_returns_at, sharpe_sortino};
+use crate::report::excursions;
 use serde::{Deserialize, Serialize};
 use sonicview_core::Bar;
 
@@ -126,8 +126,7 @@ pub fn combine(legs: &[Leg]) -> PortfolioResult {
             dd_pct = dd_pct.max((peak - v) / peak * 100.0);
         }
     }
-    let rets = monthly_returns_at(times.iter().copied(), &total);
-    let (sharpe, sortino) = sharpe_sortino(&rets);
+    let (sharpe, sortino) = crate::report::risk_ratios(&times, &total);
     let days = match (times.first(), times.last()) {
         (Some(a), Some(b)) => (b - a) as f64 / 86_400_000.0,
         _ => 0.0,

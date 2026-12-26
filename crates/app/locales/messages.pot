@@ -3436,6 +3436,9 @@ msgstr ""
 msgid "Index"
 msgstr ""
 
+msgid "Index deleted"
+msgstr ""
+
 msgid "India"
 msgstr ""
 
@@ -4933,6 +4936,10 @@ msgstr ""
 
 #, message
 msgid "Not enough bars: each step needs {0} in-sample bars and some after them, and there are {1}."
+msgstr ""
+
+#, message
+msgid "Not enough bars: in_sample + out_sample needs {0} bars ({1} + {2}), and there are {3}."
 msgstr ""
 
 #, message
@@ -9056,6 +9063,10 @@ msgstr ""
 msgid "{0} more trades"
 msgstr ""
 
+#, message
+msgid "{0} no longer exists; showing BINANCE:BTCUSDT."
+msgstr ""
+
 msgid "{0} per contract"
 msgstr ""
 
@@ -9255,6 +9266,10 @@ msgstr ""
 
 #, message
 msgid "{name} stopped: {err}"
+msgstr ""
+
+#, message
+msgid "{name} was on the chart; showing {0}."
 msgstr ""
 
 #, message

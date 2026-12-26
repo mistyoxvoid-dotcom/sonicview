@@ -3436,6 +3436,9 @@ msgstr "三一独立运动纪念日"
 msgid "Index"
 msgstr "指数"
 
+msgid "Index deleted"
+msgstr ""
+
 msgid "India"
 msgstr "印度"
 
@@ -4934,6 +4937,10 @@ msgstr "连不上？另一台设备必须能访问这台设备。Windows 会请�
 #, message
 msgid "Not enough bars: each step needs {0} in-sample bars and some after them, and there are {1}."
 msgstr "K 线不足：每一步需要 {0} 根样本内 K 线及其后若干根，目前只有 {1} 根。"
+
+#, message
+msgid "Not enough bars: in_sample + out_sample needs {0} bars ({1} + {2}), and there are {3}."
+msgstr ""
 
 #, message
 msgid "Not enough buying power for this order."
@@ -9056,6 +9063,10 @@ msgstr "另外 {0} 个"
 msgid "{0} more trades"
 msgstr "另有 {0} 笔交易"
 
+#, message
+msgid "{0} no longer exists; showing BINANCE:BTCUSDT."
+msgstr ""
+
 msgid "{0} per contract"
 msgstr "每张合约 {0}"
 
@@ -9256,6 +9267,10 @@ msgstr "{name} 意外停止。重新发送消息即可继续。"
 #, message
 msgid "{name} stopped: {err}"
 msgstr "{name} 已停止：{err}"
+
+#, message
+msgid "{name} was on the chart; showing {0}."
+msgstr ""
 
 #, message
 msgid "{name} wasn't added to the chart: it has an error."

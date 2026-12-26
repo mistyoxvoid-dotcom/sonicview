@@ -132,10 +132,11 @@ pub fn monte_carlo(trades: &[Trade], initial_capital: f64, s: &McSetup) -> Resul
         return Err("Monte Carlo needs at least two closed trades.".into());
     }
     let pnls: Vec<f64> = trades.iter().map(|t| t.pnl).collect();
-    let runs = s.runs.clamp(10, 100_000);
+    let runs = s.runs.clamp(1, 100_000);
     let n = pnls.len();
-    // Curves for the bands are kept for as many runs as fit in ~40 MB.
-    let keep = (5_000_000 / (n + 1)).clamp(100, runs);
+    // Curves for the bands are kept for as many runs as fit in ~40 MB
+    // (and never more than the runs asked for; below 100, all of them).
+    let keep = (5_000_000 / (n + 1)).max(100).min(runs);
     let paths: Vec<Path> = (0..runs)
         .into_par_iter()
         .map(|k| {
@@ -241,5 +242,19 @@ mod tests {
         assert!((r.net_profit.p50 - 133.0).abs() < 40.0, "{}", r.net_profit.p50);
         assert!(r.prob_loss > 0.0 && r.prob_loss < 50.0);
         assert!(monte_carlo(&trades[..1], 1000.0, &s).is_err());
+    }
+    #[test]
+    fn small_run_counts_do_not_panic_or_waste_curves() {
+        let trades: Vec<Trade> = [50.0, -20.0, 30.0, -40.0, 10.0].iter().map(|p| trade(*p)).collect();
+        for runs in [1usize, 2, 5, 99, 100] {
+            let s = McSetup {
+                runs,
+                ..McSetup::default()
+            };
+            let r = monte_carlo(&trades, 1000.0, &s).expect("runs");
+            assert_eq!(r.runs, runs);
+            assert_eq!(r.bands.len(), trades.len() + 1);
+            assert!(r.net_profit.p5.is_finite() && r.net_profit.p95.is_finite());
+        }
     }
 }

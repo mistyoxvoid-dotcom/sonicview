@@ -359,12 +359,40 @@ impl App {
             }
             "reset" => {
                 let own = ThemeColors::of(&self.theme_now());
+                let d = ChartStyle::default();
                 self.restyle(scope, &|s| {
                     s.set_colors(own.clone());
-                    (s.show_body, s.show_borders, s.show_wick) = (true, true, true);
-                    (s.show_grid_vert, s.show_grid_horz) = (true, true);
+                    // Every look toggle and line style goes back to its
+                    // default too (watermark, countdown, labels, alerts,
+                    // grid, gradient, crosshair…), not only the bar colours.
+                    (s.show_body, s.show_borders, s.show_wick) = (d.show_body, d.show_borders, d.show_wick);
+                    s.color_on_prev_close = d.color_on_prev_close;
+                    s.show_title = d.show_title;
+                    s.show_ohlc = d.show_ohlc;
+                    s.show_bar_change = d.show_bar_change;
+                    s.show_volume = d.show_volume;
+                    s.show_study_titles = d.show_study_titles;
+                    s.show_study_inputs = d.show_study_inputs;
+                    s.show_study_values = d.show_study_values;
+                    s.last_price_line = d.last_price_line;
+                    s.last_price_label = d.last_price_label;
+                    s.countdown = d.countdown;
+                    s.ext_price_label = d.ext_price_label;
+                    s.ext_price_line = d.ext_price_line;
+                    s.study_labels = d.study_labels;
+                    s.high_low_labels = d.high_low_labels;
+                    s.price_only = d.price_only;
+                    s.alert_tags = d.alert_tags;
+                    s.alert_lines = d.alert_lines;
+                    s.alert_width = d.alert_width;
+                    s.alert_style = d.alert_style;
+                    (s.show_grid_vert, s.show_grid_horz) = (d.show_grid_vert, d.show_grid_horz);
+                    s.gradient = d.gradient;
+                    s.crosshair_style = d.crosshair_style;
+                    s.scale_font = d.scale_font;
+                    s.watermark = d.watermark;
                 });
-                text(format!("The theme's own colours are back on {}.", scope.on()))
+                text(format!("The theme's own colours and look are back on {}.", scope.on()))
             }
             "theme" => {
                 let (name, up) = (st(a, "name"), norm(st(a, "up_colour")));
@@ -489,6 +517,13 @@ impl App {
         }
         let kind = match kind_of(a) {
             Ok(k) => k,
+            Err(_e) if action == "star" && st(a, "kind").is_empty() => {
+                let name = st(a, "name");
+                [TemplateKind::Indicators, TemplateKind::Chart, TemplateKind::Screener]
+                    .into_iter()
+                    .find(|k| self.template_named(*k, name).is_some())
+                    .unwrap_or(TemplateKind::Indicators)
+            }
             Err(e) => return Some(error(e)),
         };
         let (name, what) = (st(a, "name"), kind_name(kind));

@@ -7,7 +7,7 @@
 //! Not covered: workspaces, saved layouts, paper orders, the Strategy Lab
 //! and files. Where the chart is scrolled to isn't a change.
 
-use super::control::{flag, num, st};
+use super::control::{flag, st};
 use super::tools::{error, pretty, text};
 use crate::app::App;
 use crate::chart::draw::Drawing;
@@ -436,7 +436,11 @@ impl App {
             return pretty(&json!({"newest_first": list}));
         }
         let force = flag(a, "force") == Some(true);
-        let steps = num(a, "steps").unwrap_or(1.0).clamp(1.0, MOST as f64) as usize;
+        let steps = match super::control::int_arg(a, "steps", 1, MOST as i64) {
+            Ok(Some(n)) => n as usize,
+            Ok(None) => 1,
+            Err(e) => return error(e),
+        };
         let mut done: Vec<String> = Vec::new();
         for _ in 0..steps {
             let Some(i) = self.claude.undo.iter().rposition(|u| u.chat == chat) else {

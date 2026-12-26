@@ -178,6 +178,17 @@ impl Show {
         self.slide.is_some()
     }
 
+    /// Lands a running glide/zoom on its target now: a tool that reads or
+    /// starts from the view sees the destination, not a mid-animation frame.
+    pub fn land(&mut self, view: &mut super::View) {
+        if let Some((_, to, _)) = self.slide.take() {
+            view.right = to;
+        }
+        if let Some((_, w1)) = self.zoom.take() {
+            view.bar_w = w1;
+        }
+    }
+
     /// The agent is adding a study: the ones already there (`uids`) stay
     /// as they are, a new one draws in.
     pub fn expect_studies(&mut self, uids: Vec<u64>) {

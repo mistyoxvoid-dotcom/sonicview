@@ -170,6 +170,9 @@ pub struct Lab {
     autorun: bool,
     /// Height of the results area (charts size to it).
     view_h: f32,
+    /// The last background run failed with this; cleared when a run starts
+    /// and on success, so the agent gets the error rather than old results.
+    err: Option<String>,
 }
 
 /// A symbol's bars and its strategy run, or why it couldn't run.
@@ -543,8 +546,10 @@ impl App {
         });
         if spawned.is_err() {
             self.lab.status = nt!("Couldn't start the run.").into();
+            self.lab.err = Some(self.lab.status.clone());
             return;
         }
+        self.lab.err = None;
         self.lab.job = Some(Job {
             progress,
             rx,
@@ -771,8 +776,12 @@ impl App {
             format!("{secs:.0} s")
         };
         let stopped = if cancelled { "Stopped. " } else { "" };
+        if let Done::Opt(Err(e)) | Done::Walk(Err(e)) | Done::Mc(Err(e)) | Done::Port(Err(e)) = &done {
+            self.lab.err = Some(e.clone());
+        }
         self.lab.status = match done {
             Done::Opt(Ok((s, o))) => {
+                self.lab.err = None;
                 let msg = format!("{stopped}{}", msg!("{} runs in {took}.", o.trials.len()));
                 let uid = self.lab.pending_uid;
                 if s.params.len() >= 2 {
@@ -782,16 +791,19 @@ impl App {
                 msg
             }
             Done::Walk(Ok((s, r))) => {
+                self.lab.err = None;
                 let msg = format!("{stopped}{}", msg!("{} windows in {took}.", r.windows.len()));
                 self.lab.walk = Some((s, r));
                 msg
             }
             Done::Mc(Ok(r)) => {
+                self.lab.err = None;
                 let msg = msg!("{} runs in {took}.", r.runs);
                 self.lab.mc = Some(r);
                 msg
             }
             Done::Port(Ok((r, errors))) => {
+                self.lab.err = None;
                 let msg = if errors.is_empty() {
                     msg!("{} symbols in {took}.", r.legs.len())
                 } else {
@@ -857,6 +869,11 @@ impl App {
         self.lab.job.is_some() || self.lab.fetch.is_some()
     }
 
+    /// The last background run's error, if it failed.
+    pub(crate) fn last_error(&self) -> Option<String> {
+        self.lab.err.clone()
+    }
+
     pub(crate) fn lab_stop(&mut self) {
         if let Some(j) = &self.lab.job {
             j.progress.cancel.store(true, Ordering::Relaxed);
@@ -916,7 +933,10 @@ impl App {
             s.anchored = v;
         }
         if let Some(v) = n("mc_runs") {
-            s.mc.runs = v.clamp(10.0, 100_000.0) as usize;
+            if !(v.is_finite() && v.fract() == 0.0 && (1.0..=100_000.0).contains(&v)) {
+                return Err("mc_runs must be a whole number from 1 to 100000.".into());
+            }
+            s.mc.runs = v as usize;
         }
         match norm(&st("mc_method")).as_str() {
             "" => {}
@@ -1042,6 +1062,7 @@ impl App {
                         "in_sample": [crate::claude::control::iso(w.in_time.0), crate::claude::control::iso(w.in_time.1)],
                         "out_of_sample": [crate::claude::control::iso(w.out_time.0), crate::claude::control::iso(w.out_time.1)],
                         "best_inputs": w.values.as_ref().map(|v| titled(s, v)),
+                        "no_trades_in_window": w.values.is_none(),
                         "out_net": w.out_net,
                         "out_trades": w.out_trades,
                     })).collect::<Vec<_>>(),

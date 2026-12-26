@@ -78,7 +78,73 @@ fn chart_value(key: &str, v: &Value) -> Result<Value, String> {
         "dotted" => Ok(json!("Dotted")),
         _ => Err(format!("{key} is solid, dashed or dotted.")),
     };
+    let whole = |lo: i64, hi: i64| -> Result<Value, String> {
+        let n = match v {
+            Value::Number(n) => n.as_f64(),
+            Value::String(t) => t.trim().parse::<f64>().ok(),
+            _ => None,
+        }
+        .filter(|n| n.is_finite() && n.fract() == 0.0 && *n >= lo as f64 && *n <= hi as f64)
+        .ok_or_else(|| format!("{key} must be a whole number from {lo} to {hi}."))?;
+        Ok(json!(n as i64))
+    };
+    let nullable_whole =
+        |lo: i64, hi: i64| -> Result<Value, String> { if v.is_null() { Ok(Value::Null) } else { whole(lo, hi) } };
+    let boolean = |v: &Value| -> Result<Value, String> {
+        v.as_bool()
+            .map(Value::Bool)
+            .ok_or_else(|| format!("{key} must be true or false."))
+    };
     Ok(match key {
+        "precision" => nullable_whole(0, 8)?,
+        "baseline_level" => whole(0, 100)?,
+        "top_margin" | "bottom_margin" => whole(0, 50)?,
+        "right_margin" => whole(0, 500)?,
+        "line_width" | "alert_width" => whole(1, 4)?,
+        "scale_font" => whole(6, 48)?,
+        "atr_length" => whole(1, 500)?,
+        "pnf_reversal" | "line_break" => whole(1, 255)?,
+        "imbalance" => whole(1, 1000)?,
+        "row_ticks" => nullable_whole(1, 10_000)?,
+        "box_size" => {
+            if v.is_null() {
+                Value::Null
+            } else {
+                let n = v.as_f64().filter(|n| n.is_finite() && *n > 0.0 && *n <= 1e9);
+                json!(n.ok_or_else(|| format!("{key} must be a number above 0 (or null)."))?)
+            }
+        }
+        k if [
+            "show_body",
+            "show_borders",
+            "show_wick",
+            "color_on_prev_close",
+            "show_title",
+            "show_ohlc",
+            "show_bar_change",
+            "show_volume",
+            "show_study_titles",
+            "show_study_inputs",
+            "show_study_values",
+            "last_price_line",
+            "last_price_label",
+            "countdown",
+            "ext_price_label",
+            "ext_price_line",
+            "study_labels",
+            "high_low_labels",
+            "price_only",
+            "alert_tags",
+            "alert_lines",
+            "gradient",
+            "show_grid_vert",
+            "show_grid_horz",
+            "watermark",
+        ]
+        .contains(&k) =>
+        {
+            boolean(v)?
+        }
         "alert_style" | "crosshair_style" => style(v.as_str().unwrap_or(""))?,
         "timezone" => {
             let s = v.as_str().unwrap_or("").trim();
@@ -126,9 +192,9 @@ fn patched(style: &ChartStyle, patch: &Map<String, Value>) -> Result<ChartStyle,
         }
         v[k] = chart_value(k, val)?;
     }
-    serde_json::from_value(v).map_err(|e| {
+    serde_json::from_value(v).map_err(|_| {
         let what = patch.keys().cloned().collect::<Vec<_>>().join(", ");
-        format!("Couldn't set {what}: {e}. help settings lists what each takes.")
+        format!("Couldn't set {what}: one of the values is the wrong type or out of range. help settings lists what each takes.")
     })
 }
 
@@ -188,6 +254,17 @@ impl App {
         let Some(patch) = a.get("chart").and_then(Value::as_object) else {
             return;
         };
+        // The cursor's press is only a preview of a call that will succeed:
+        // validate the whole call (chart and app) first, so an invalid call
+        // never half-applies chart settings on its way to being refused.
+        if let Some(app) = a.get("app")
+            && self.check_app_settings(app).is_err()
+        {
+            return;
+        }
+        if Scope::of(a).is_err() || patched(&self.chart.style, patch).is_err() {
+            return;
+        }
         let here: Map<String, Value> = patch
             .iter()
             .filter(|(k, _)| self.setting_spot(k) == Some(spot))
@@ -204,6 +281,12 @@ impl App {
             "" | "get" => json_text(&self.settings_now()),
             "set" => {
                 let mut done = Vec::new();
+                // Validate both halves before changing anything.
+                if let Some(x) = a.get("app")
+                    && let Err(e) = self.check_app_settings(x)
+                {
+                    return error(e);
+                }
                 if let Some(c) = a.get("chart") {
                     match self.set_chart_settings(c, a) {
                         Ok(s) => done.push(s),
@@ -316,6 +399,73 @@ impl App {
         Ok(said)
     }
 
+    /// The whole `app` patch checked before anything is written.
+    fn check_app_settings(&self, x: &Value) -> Result<(), String> {
+        let Some(o) = x.as_object() else {
+            return Err("app is an object, e.g. {\"symbol_logos\": false}.".into());
+        };
+        let known = ["symbol_logos", "large_numbers", "alert_sound", "when_closed"];
+        if let Some(k) = o.keys().find(|k| !known.contains(&k.as_str())) {
+            return Err(format!(
+                "app has no \"{k}\". It takes: {}. The rest of Settings (shortcuts, providers, agents, folders, language, the proxy, …) is the user's to change.",
+                known.join(", ")
+            ));
+        }
+        if let Some(v) = o.get("symbol_logos")
+            && v.as_bool().is_none()
+        {
+            return Err("symbol_logos is true or false.".into());
+        }
+        if let Some(v) = o.get("large_numbers") {
+            let m = v
+                .as_object()
+                .ok_or("large_numbers is {us|india|crypto: millions or lakhs}.")?;
+            for (k, n) in m {
+                if !Market::ALL.into_iter().any(|x| x.key() == norm(k)) {
+                    return Err(format!("large_numbers has no market \"{k}\": us, india or crypto."));
+                }
+                if !matches!(
+                    norm(n.as_str().unwrap_or("")).as_str(),
+                    "millions" | "billions" | "intl" | "international" | "lakhs" | "crores" | "indian"
+                ) {
+                    return Err("large_numbers takes millions or lakhs.".into());
+                }
+            }
+        }
+        if let Some(v) = o.get("alert_sound") {
+            let obj = v.as_object().ok_or("alert_sound is {tone?, repeat?, volume?}.")?;
+            if let Some(t) = obj.get("tone")
+                && Tone::from_key(&norm(t.as_str().unwrap_or(""))).is_none()
+            {
+                let all: Vec<&str> = Tone::ALL.iter().map(|t| t.key()).collect();
+                return Err(format!("tone is one of {}.", all.join(", ")));
+            }
+            if let Some(r) = obj.get("repeat") {
+                let ok = r.as_u64().is_some_and(|n| matches!(n, 1 | 2 | 3 | 5 | 10))
+                    || matches!(
+                        norm(r.as_str().unwrap_or("")).as_str(),
+                        "untilstopped" | "until" | "forever" | "once"
+                    );
+                if !ok {
+                    return Err("repeat is until_stopped or 1, 2, 3, 5 or 10 times.".into());
+                }
+            }
+            if let Some(vol) = obj.get("volume") {
+                let n = vol.as_f64().filter(|n| n.is_finite() && (0.0..=100.0).contains(n));
+                if n.is_none() {
+                    return Err("volume must be from 0 to 100.".into());
+                }
+            }
+        }
+        if let Some(v) = o.get("when_closed") {
+            let want = norm(v.as_str().unwrap_or(""));
+            if !CLOSED.iter().any(|c| norm(c) == want) {
+                return Err(format!("when_closed is {}.", CLOSED.join(", ")));
+            }
+        }
+        Ok(())
+    }
+
     fn set_app_settings(&mut self, x: &Value) -> Result<Vec<String>, String> {
         let Some(o) = x.as_object() else {
             return Err("app is an object, e.g. {\"symbol_logos\": false}.".into());
@@ -371,8 +521,12 @@ impl App {
                 };
                 self.save_value(sound::REPEAT_KEY, &spec.repeat.code().to_string());
             }
-            if let Some(vol) = v.get("volume").and_then(Value::as_f64) {
-                spec.volume = (vol / 100.0).clamp(0.0, 1.0) as f32;
+            if let Some(vol) = v.get("volume") {
+                let vol = vol
+                    .as_f64()
+                    .filter(|n| n.is_finite() && (0.0..=100.0).contains(n))
+                    .ok_or("volume must be from 0 to 100.")?;
+                spec.volume = (vol / 100.0) as f32;
                 self.save_value(sound::VOLUME_KEY, &format!("{:.2}", spec.volume));
             }
             done.push(format!(

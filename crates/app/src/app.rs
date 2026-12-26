@@ -1375,8 +1375,31 @@ impl App {
         }
     }
 
-    pub fn open_symbol(&mut self, symbol: Symbol) {
+    pub fn open_symbol(&mut self, mut symbol: Symbol) {
         crate::diag::crumb(format!("symbol {}", symbol.id));
+        // A custom index that no longer exists: fall back to a safe symbol
+        // instead of a chart stuck on a dead id.
+        if let Some(t) = symbol.id.strip_prefix(sonicview_data::expr::CUSTOM)
+            && self.indices.by_ticker(t).is_none()
+        {
+            self.notify(
+                crate::icons::ph::INFO,
+                nt!("Index deleted"),
+                &msg!("{} no longer exists; showing BINANCE:BTCUSDT.", symbol.id),
+                None,
+            );
+            symbol = sonicview_core::starter_watchlist()
+                .into_iter()
+                .next()
+                .unwrap_or_else(|| Symbol::bare("BINANCE:BTCUSDT"));
+        }
+        if symbol.id.starts_with(sonicview_data::expr::CUSTOM) {
+            if !self.chart.symbol.id.starts_with(sonicview_data::expr::CUSTOM) {
+                self.chart.symbol_before_custom = Some(self.chart.symbol.clone());
+            }
+        } else {
+            self.chart.symbol_before_custom = None;
+        }
         self.save_drawings(true);
         let tf = self.chart.tf;
         self.chart.reset_series(symbol, tf);

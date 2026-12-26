@@ -3436,6 +3436,9 @@ msgstr "独立運動記念日"
 msgid "Index"
 msgstr "指数"
 
+msgid "Index deleted"
+msgstr ""
+
 msgid "India"
 msgstr "インド"
 
@@ -4934,6 +4937,10 @@ msgstr "つながりませんか? もう一方のデバイスからこのデバ�
 #, message
 msgid "Not enough bars: each step needs {0} in-sample bars and some after them, and there are {1}."
 msgstr "足が足りません。各ステップにはインサンプル{0}本とその後の数本が必要ですが、{1}本しかありません。"
+
+#, message
+msgid "Not enough bars: in_sample + out_sample needs {0} bars ({1} + {2}), and there are {3}."
+msgstr ""
 
 #, message
 msgid "Not enough buying power for this order."
@@ -9056,6 +9063,10 @@ msgstr "他 {0} 件"
 msgid "{0} more trades"
 msgstr "他 {0} 件のトレード"
 
+#, message
+msgid "{0} no longer exists; showing BINANCE:BTCUSDT."
+msgstr ""
+
 msgid "{0} per contract"
 msgstr "1枚あたり {0}"
 
@@ -9256,6 +9267,10 @@ msgstr "{name}が予期せず停止しました。もう一度メッセージを
 #, message
 msgid "{name} stopped: {err}"
 msgstr "{name}が停止しました: {err}"
+
+#, message
+msgid "{name} was on the chart; showing {0}."
+msgstr ""
 
 #, message
 msgid "{name} wasn't added to the chart: it has an error."

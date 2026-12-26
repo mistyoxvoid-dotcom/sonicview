@@ -47,7 +47,14 @@ impl App {
     // ------------------------------------------------------------ calendar
 
     pub(crate) fn tool_calendar(&mut self, a: &Value) -> Value {
-        let days = a.get("days").and_then(Value::as_i64).unwrap_or(120).clamp(1, 365);
+        let days = match a.get("days") {
+            None | Some(Value::Null) => 120,
+            Some(_) => match super::control::int_arg(a, "days", 1, 365) {
+                Ok(Some(n)) => n,
+                Ok(None) => 120,
+                Err(e) => return error(e),
+            },
+        };
         let today = jiff::Zoned::now().date();
         let here = match Market::of(&self.chart.symbol) {
             Market::Exchange(v) => Some(v),
@@ -174,7 +181,7 @@ impl App {
                 out["corporate"] = json!(match self.chart.symbol.kind {
                     sonicview_core::AssetKind::Crypto | sonicview_core::AssetKind::Forex =>
                         "None for this market (no dividends, splits or earnings).",
-                    _ => "Not loaded for this symbol yet (or it has none). Try again in a moment.",
+                    _ => "No dividends, splits or earnings for this symbol.",
                 });
             }
         }
@@ -200,6 +207,7 @@ impl App {
             return Some(error("Actions: book, delta, traded, trades or open."));
         }
         let snap = self.dom_feed();
+        self.dom.held = true;
         if flow_ready(&snap) {
             return Some(self.order_flow_answer(a));
         }
@@ -216,7 +224,9 @@ impl App {
     /// Whether a waiting read can be answered now (the book is in, or it
     /// never will be). Keeps the feed running meanwhile.
     pub(crate) fn order_flow_settled(&mut self) -> bool {
-        flow_ready(&self.dom_feed())
+        let ready = flow_ready(&self.dom_feed());
+        self.dom.held = true;
+        ready
     }
 
     /// The answer to an `order_flow` read, from the feed as it is now.
@@ -238,8 +248,30 @@ impl App {
             _ => {}
         }
         let action = a.get("action").and_then(Value::as_str).unwrap_or("book").to_lowercase();
-        let n = a.get("levels").and_then(Value::as_u64).unwrap_or(20).clamp(1, 100) as usize;
-        let (g, choices) = self.dom_grid(&s, a.get("group").and_then(Value::as_f64));
+        let n = match a.get("levels") {
+            None | Some(Value::Null) => 20,
+            Some(_) => match super::control::int_arg(a, "levels", 1, 100) {
+                Ok(Some(x)) => x as usize,
+                Ok(None) => 20,
+                Err(e) => return error(e),
+            },
+        };
+        let want_group = match super::control::num_arg(a, "group") {
+            Ok(x) => x,
+            Err(e) => return error(e),
+        };
+        let (_, choices) = self.dom_grid(&s, None);
+        if let Some(w) = want_group {
+            let fits = choices.iter().any(|c| (c - w).abs() <= c.abs().max(1e-12) * 1e-7);
+            if !fits {
+                let list: Vec<String> = choices.iter().map(|c| format!("{c}")).collect();
+                return error(format!(
+                    "group {w} isn't one of this symbol's group_choices: {}.",
+                    list.join(", ")
+                ));
+            }
+        }
+        let (g, choices) = self.dom_grid(&s, want_group);
         let now = jiff::Timestamp::now().as_millisecond();
         let mut out = json!({
             "symbol": self.chart.symbol.id,
@@ -326,7 +358,14 @@ impl App {
             }
             _ => {
                 // The tape, a second at a time (the feed keeps 300 s).
-                let secs = a.get("seconds").and_then(Value::as_i64).unwrap_or(60).clamp(1, 300);
+                let secs = match a.get("seconds") {
+                    None | Some(Value::Null) => 60,
+                    Some(_) => match super::control::int_arg(a, "seconds", 1, 300) {
+                        Ok(Some(n)) => n,
+                        Ok(None) => 60,
+                        Err(e) => return error(e),
+                    },
+                };
                 let latest = s.slices.last().map_or(0, |x| x.sec);
                 let mut list = Vec::new();
                 let (mut tb, mut ts) = (0.0, 0.0);

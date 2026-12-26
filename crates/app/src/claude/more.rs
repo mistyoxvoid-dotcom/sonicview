@@ -15,11 +15,39 @@ use sonicview_series::Rgba;
 use sonicview_series::study::LineStyle;
 
 pub(super) fn hex(c: Rgba) -> String {
-    format!("#{:06X}", c.0 >> 8)
+    if c.a() == 0xFF {
+        format!("#{:06X}", c.0 >> 8)
+    } else {
+        format!("#{:08X}", c.0)
+    }
 }
 
+/// A colour argument, strictly: `#RRGGBB`, `#RRGGBBAA` or one of the names
+/// `parse_color` knows. `None` for anything else (so bad input errors
+/// instead of silently turning blue).
 fn colour(v: &Value) -> Option<Rgba> {
-    v.as_str().map(crate::scripting::parse_color)
+    let s = v.as_str()?.trim();
+    if let Some(h) = s.strip_prefix('#') {
+        if h.len() == 6 && h.chars().all(|c| c.is_ascii_hexdigit()) {
+            return Some(Rgba::hex(u32::from_str_radix(h, 16).ok()?));
+        }
+        if h.len() == 8 && h.chars().all(|c| c.is_ascii_hexdigit()) {
+            return Some(Rgba(u32::from_str_radix(h, 16).ok()?));
+        }
+        return None;
+    }
+    match s.to_ascii_lowercase().as_str() {
+        "red" => Some(Rgba::hex(0xF23645)),
+        "green" => Some(Rgba::hex(0x089981)),
+        "orange" => Some(Rgba::hex(0xFF9800)),
+        "purple" => Some(Rgba::hex(0x9C27B0)),
+        "yellow" => Some(Rgba::hex(0xFFEB3B)),
+        "gray" | "grey" => Some(Rgba::hex(0x787B86)),
+        "white" => Some(Rgba::hex(0xFFFFFF)),
+        "black" => Some(Rgba::hex(0x363A45)),
+        "blue" => Some(Rgba::hex(0x2962FF)),
+        _ => None,
+    }
 }
 
 /// Sets the parts of a drawing's look that `d` names (the same names `add`
@@ -27,6 +55,16 @@ fn colour(v: &Value) -> Option<Rgba> {
 /// profile's up volume); `fill` the second colour (a box's fill, a
 /// position's stop, a profile's down volume).
 pub fn style_from(tool: Tool, d: &Value, style: &mut DrawStyle) -> Result<(), String> {
+    for k in ["color", "fill", "stop_color", "down_color", "target_color", "up_color"] {
+        if let Some(v) = d.get(k)
+            && !v.is_null()
+            && colour(v).is_none()
+        {
+            return Err(format!(
+                "\"{k}\" isn't a colour: use #RRGGBB, #RRGGBBAA or red, green, orange, purple, yellow, gray, white, black or blue."
+            ));
+        }
+    }
     if let Some(c) = d.get("color").and_then(colour) {
         style.color = c;
         // A box's fill follows its colour, see-through, unless one is given.
@@ -48,10 +86,16 @@ pub fn style_from(tool: Tool, d: &Value, style: &mut DrawStyle) -> Result<(), St
         }
     }
     if let Some(w) = num(d, "width") {
-        style.width = w.clamp(1.0, 4.0) as u8;
+        if !(w.is_finite() && (1.0..=4.0).contains(&w)) {
+            return Err("width must be from 1 to 4.".into());
+        }
+        style.width = w.round() as u8;
     }
     if let Some(f) = num(d, "font_size") {
-        style.font = f.clamp(8.0, 120.0) as u8;
+        if !(f.is_finite() && (8.0..=120.0).contains(&f)) {
+            return Err("font_size must be from 8 to 120.".into());
+        }
+        style.font = f.round() as u8;
     }
     match norm(st(d, "line_style")).as_str() {
         "dashed" => style.line = LineStyle::Dashed,
@@ -103,7 +147,9 @@ pub fn style_from(tool: Tool, d: &Value, style: &mut DrawStyle) -> Result<(), St
         if tool != Tool::RegressionTrend {
             return Err("deviation is for regression_trend.".into());
         }
-        let v = v.clamp(0.0, 10.0);
+        if !(v.is_finite() && (0.0..=10.0).contains(&v)) {
+            return Err("deviation must be from 0 to 10.".into());
+        }
         style.deviation = (v != 2.0).then_some(v);
     }
     if let Some(a) = num(d, "angle") {
@@ -253,17 +299,21 @@ pub fn style_json(d: &Drawing) -> Value {
     if matches!(d.tool, Tool::LongPosition | Tool::ShortPosition) && d.pts.len() >= 3 {
         let z = s.sizing.unwrap_or_default();
         let (e, t, stop) = (d.pts[0].p, d.pts[1].p, d.pts[2].p);
+        // Long: risk = entry - stop, reward = target - entry. Short the
+        // other way round (negative when the target is on the wrong side).
+        let long = d.tool == Tool::LongPosition;
+        let (risk_px, reward_px) = if long { (e - stop, t - e) } else { (stop - e, e - t) };
         let mut size = json!({
             "account": z.account,
             "risk": z.risk,
             "risk_unit": if z.risk_pct { "percent" } else { "amount" },
             "lot": z.lot,
-            "risk_reward": if (e - stop).abs() > 0.0 { ((t - e) / (e - stop)).abs() } else { 0.0 },
+            "risk_reward": if risk_px.abs() > 0.0 { reward_px / risk_px } else { 0.0 },
         });
         if let Some((q, risk)) = z.qty(e, stop) {
             size["qty"] = json!(q);
             size["risk_amount"] = json!(risk);
-            size["reward_amount"] = json!(q * (t - e).abs());
+            size["reward_amount"] = json!(q * reward_px);
         }
         out["sizing"] = size;
     }
@@ -557,11 +607,21 @@ impl App {
                 if let Some(v) = flag(a, "scale") {
                     s.alert_tags = v;
                 }
-                if let Some(c) = a.get("color").and_then(colour) {
-                    s.alert_color = c;
+                if let Some(v) = a.get("color").filter(|v| !v.is_null()) {
+                    match colour(v) {
+                        Some(c) => s.alert_color = c,
+                        None => {
+                            return Some(error(
+                                "color isn't a colour: use #RRGGBB, #RRGGBBAA or a name like blue.",
+                            ));
+                        }
+                    }
                 }
                 if let Some(w) = num(a, "width") {
-                    s.alert_width = w.clamp(1.0, 4.0) as u8;
+                    if !(w.is_finite() && (1.0..=4.0).contains(&w)) {
+                        return Some(error("width must be from 1 to 4."));
+                    }
+                    s.alert_width = w.round() as u8;
                 }
                 match norm(st(a, "line_style")).as_str() {
                     "dashed" => s.alert_style = LineStyle::Dashed,
@@ -586,18 +646,44 @@ impl App {
     /// The alert an `alerts` create call asks for.
     pub(super) fn alert_from(&self, a: &Value) -> Result<Alert, String> {
         let said = norm(st(a, "op"));
-        let op = match said.as_str() {
-            "crossingup" | "crossesup" | "up" => Op::CrossingUp,
-            "crossingdown" | "crossesdown" | "down" => Op::CrossingDown,
-            "greaterthan" | "above" | "gt" => Op::GreaterThan,
-            "lessthan" | "below" | "lt" => Op::LessThan,
-            _ => Op::Crossing,
+        let pct_alert = num(a, "change_pct").is_some();
+        if pct_alert
+            && !matches!(
+                said.as_str(),
+                "" | "either" | "upordown" | "eitherway" | "up" | "rises" | "down" | "falls" | "drops"
+            )
+        {
+            return Err(format!(
+                "op \"{}\" isn't valid for a change_pct alert: use up, down or either.",
+                st(a, "op")
+            ));
+        }
+        let op = if pct_alert {
+            Op::Crossing
+        } else {
+            match said.as_str() {
+                "" | "crossing" | "crosses" => Op::Crossing,
+                "crossingup" | "crossesup" | "up" => Op::CrossingUp,
+                "crossingdown" | "crossesdown" | "down" => Op::CrossingDown,
+                "greaterthan" | "above" | "gt" => Op::GreaterThan,
+                "lessthan" | "below" | "lt" => Op::LessThan,
+                other => {
+                    return Err(format!(
+                        "op \"{other}\" isn't valid: use crossing, crossing_up, crossing_down, greater_than or less_than."
+                    ));
+                }
+            }
         };
         let mut freq = match norm(st(a, "freq")).as_str() {
+            "" | "once" => Freq::Once,
             "onceperbar" => Freq::OncePerBar,
             "onceperbarclose" => Freq::OncePerBarClose,
             "everytime" => Freq::EveryTime,
-            _ => Freq::Once,
+            other => {
+                return Err(format!(
+                    "freq \"{other}\" isn't valid: use once, once_per_bar, once_per_bar_close or every_time."
+                ));
+            }
         };
         let mut tf = match st(a, "timeframe") {
             "" => self.chart.tf.label(),
@@ -609,23 +695,35 @@ impl App {
         // A watchlist alert runs on symbols no chart shows.
         let mut anywhere = true;
         let condition = if let Some(pct) = num(a, "change_pct") {
-            if !(pct.is_finite() && pct != 0.0) {
-                return Err("change_pct is the move in %, like 5.".into());
+            if !(pct.is_finite() && pct > 0.0) {
+                return Err("change_pct must be a positive move in %, like 5.".into());
             }
             let dir = match said.as_str() {
-                _ if pct < 0.0 => Dir::Down,
-                "down" | "falls" | "drops" | "below" | "lessthan" | "crossingdown" => Dir::Down,
-                "up" | "rises" | "above" | "greaterthan" | "crossingup" => Dir::Up,
-                _ => Dir::Either,
+                "" | "either" | "upordown" | "eitherway" => Dir::Either,
+                "up" | "rises" => Dir::Up,
+                "down" | "falls" | "drops" => Dir::Down,
+                other => {
+                    return Err(format!(
+                        "op \"{other}\" isn't valid for a change_pct alert: use up, down or either."
+                    ));
+                }
             };
             // The day's change, as the watchlist's, unless told otherwise.
             if st(a, "timeframe").is_empty() {
                 tf = "1D".into();
             }
+            let bars = match a.get("bars") {
+                None | Some(Value::Null) => 1,
+                Some(_) => match super::control::int_arg(a, "bars", 1, 500) {
+                    Ok(Some(n)) => n as u32,
+                    Ok(None) => 1,
+                    Err(e) => return Err(e),
+                },
+            };
             Condition::Move {
                 dir,
                 pct: pct.abs(),
-                bars: num(a, "bars").unwrap_or(1.0).clamp(1.0, 500.0) as u32,
+                bars,
             }
         } else if let Some(id) = num(a, "drawing") {
             let Some(d) = self.chart.drawings.iter().find(|d| d.id == id as u64) else {
@@ -670,11 +768,20 @@ impl App {
                 }
                 let k = k.unwrap_or(0);
                 let p = m.plots.get(k).ok_or(format!("{} has no plots to alert on.", m.short))?;
+                // Don't repeat the study's name when the plot already has it
+                // ("RSI RSI" → "RSI").
+                let short = norm(m.short);
+                let plot = norm(p.title);
+                let title = if plot.is_empty() || plot.starts_with(&short) {
+                    p.title.to_string()
+                } else {
+                    format!("{} {}", m.short, p.title)
+                };
                 Condition::Plot {
                     uid,
                     study: m.short.to_string(),
                     plot: k,
-                    title: format!("{} {}", m.short, p.title),
+                    title,
                     op,
                     value,
                 }
@@ -705,11 +812,12 @@ impl App {
             }
         } else {
             anywhere = false;
-            Condition::Price {
-                op,
-                value: value
-                    .ok_or("Say what to watch: \"value\" (a price), \"change_pct\", \"drawing\" or \"indicator\".")?,
+            let v =
+                value.ok_or("Say what to watch: \"value\" (a price), \"change_pct\", \"drawing\" or \"indicator\".")?;
+            if !(v.is_finite() && v > 0.0) {
+                return Err("value must be a price above zero.".into());
             }
+            Condition::Price { op, value: v }
         };
         let (wl, symbol) = (st(a, "watchlist"), st(a, "symbol"));
         let mut list = None;
@@ -740,7 +848,56 @@ impl App {
         } else {
             let id = match self.known_symbol(symbol) {
                 Some(s) => s.id,
-                None if symbol.contains(':') => symbol.to_uppercase(),
+                None if symbol.contains(':') => {
+                    let prefix = symbol.split_once(':').map(|(x, _)| x).unwrap_or("").to_uppercase();
+                    let known = [
+                        "BINANCE",
+                        "BYBIT",
+                        "OKX",
+                        "COINBASE",
+                        "KRAKEN",
+                        "BITFINEX",
+                        "GEMINI",
+                        "HYPERLIQUID",
+                        "NASDAQ",
+                        "NYSE",
+                        "AMEX",
+                        "ARCA",
+                        "BATS",
+                        "NSE",
+                        "BSE",
+                        "BMFBOVESPA",
+                        "FX",
+                        "OANDA",
+                        "IBKR",
+                        "YAHOO",
+                        "SP",
+                        "TVC",
+                        "DJ",
+                        "CBOE",
+                        "XETR",
+                        "SIX",
+                        "SSE",
+                        "TWSE",
+                        "ASX",
+                        "TSX",
+                        "COMEX",
+                        "NYMEX",
+                        "CBOT",
+                        "CME",
+                        "CME_MINI",
+                        "CBOT_MINI",
+                        "ICEUS",
+                        "ICEEUR",
+                        "NYFED",
+                    ];
+                    if !known.contains(&prefix.as_str()) {
+                        return Err(format!(
+                            "Unknown symbol \"{symbol}\": search for it first (search_symbols) and use its full id."
+                        ));
+                    }
+                    symbol.to_uppercase()
+                }
                 None => {
                     return Err(format!(
                         "Which {symbol}? Give its full id, like NASDAQ:AAPL (see search_symbols)."
@@ -752,7 +909,13 @@ impl App {
             }
             id
         };
-        let expires = num(a, "expires_days").filter(|d| *d > 0.0);
+        let expires = match a.get("expires_days") {
+            None | Some(Value::Null) => None,
+            Some(_) => match num(a, "expires_days") {
+                Some(d) if d.is_finite() && d > 0.0 => Some(d),
+                _ => return Err("expires_days must be a number above zero.".into()),
+            },
+        };
         let mut alert = Alert {
             name: st(a, "name").to_string(),
             symbol,
@@ -777,6 +940,9 @@ impl App {
                     return Some(error("move needs \"id\" and \"price\"."));
                 };
                 let id = id as i64;
+                if !(price.is_finite() && price > 0.0) {
+                    return Some(error("price must be above zero."));
+                }
                 let price_alert = self.alerts.list.iter().any(|(x, _)| {
                     x.id == id && matches!(x.condition, sonicview_engine::alerts::Condition::Price { .. })
                 });
@@ -869,8 +1035,12 @@ impl App {
             },
             "move" => match (pick("number"), pick("to")) {
                 (Some(i), Some(to)) => {
-                    self.move_workspace(i, to);
-                    text(format!("Moved it to place {}.", to + 1))
+                    if i == to {
+                        text(format!("Already in place {}.", to + 1))
+                    } else {
+                        self.move_workspace(i, to);
+                        text(format!("Moved it to place {}.", to + 1))
+                    }
                 }
                 _ => out_of_range(),
             },
@@ -880,7 +1050,7 @@ impl App {
                         let charts = if i == self.ws.current {
                             self.chart_count()
                         } else {
-                            self.ws.list[i].saved.as_ref().map_or(1, |s| s.charts.len())
+                            self.ws.list[i].saved.as_ref().map_or(1, |s| s.grid.count())
                         };
                         let main = if i == self.ws.current {
                             let c = if self.active == 0 {
