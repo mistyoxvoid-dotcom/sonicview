@@ -138,6 +138,12 @@ impl App {
             return;
         }
         let (src, key) = (d.text.clone(), d.key.clone());
+        self.debug_source(src, key);
+    }
+
+    /// Runs `src` (script `key`) in the debugger without changing which
+    /// file the Editor has open: tooling may inspect any script.
+    pub(crate) fn debug_source(&mut self, src: String, key: String) {
         if let Some((stop, _)) = self.editor.debug.job.take() {
             stop.store(true, Ordering::Relaxed);
         }

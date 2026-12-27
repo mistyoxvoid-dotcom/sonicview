@@ -36,6 +36,13 @@ fn fails(d: &mut Driver, name: &str, args: Value) -> String {
     t
 }
 
+/// A custom index reply may start with a note line ("Saved.", "Saved. No
+/// match for: …") before the JSON board.
+fn index_board_reply(text: &str) -> Value {
+    let json = text.split_once('\n').map_or(text, |(_, j)| j);
+    serde_json::from_str(json).unwrap_or_else(|e| panic!("index reply wasn't JSON ({e}): {text}"))
+}
+
 fn start(name: &str) -> Driver {
     let mut d = Driver::new(name);
     d.wait(|a| a.chart.bars.len() > 80);
@@ -74,19 +81,19 @@ fn qa_custom_index_create_and_edit_keep_the_chart_and_delete_restores_it() {
 }
 
 #[test]
-fn qa_index_member_toggle_keeps_history_and_does_not_reset_the_level() {
+fn qa_index_member_toggle_rebuilds_consistently_and_keeps_old_toggle_rules() {
     let mut d = start("qa-ci2");
-    ok(
+    let r = ok(
         &mut d,
         "custom_index",
         json!({"action": "create", "name": "QA Eq", "symbols": ["AAPL", "NVDA"], "weighting": "equal"}),
     );
-    let def = d.app.indices.defs.iter().find(|x| x.name == "QA Eq").unwrap();
-    assert!(def.ready());
-    assert_eq!(def.segments[0].from, i64::MIN);
-    assert_eq!(def.segments[0].members.len(), 2);
-    // CI-2: unticking a member chain-links a new segment; history stays and
-    // the old segment still has both original members.
+    let board = index_board_reply(&r);
+    assert!(board["value"].as_f64().is_some_and(|x| x > 0.0), "{r}");
+    assert!(d.app.indices.defs.iter().any(|x| x.name == "QA Eq" && x.ready()));
+    // CI-2/CI-4: unticking a member rebuilds the history for the new
+    // composition (no stale 2-member history, value/day match the board),
+    // and the last member can't be unticked.
     ok(
         &mut d,
         "custom_index",
@@ -94,15 +101,16 @@ fn qa_index_member_toggle_keeps_history_and_does_not_reset_the_level() {
     );
     let def = d.app.indices.defs.iter().find(|x| x.name == "QA Eq").unwrap();
     assert!(def.ready());
-    assert_eq!(
-        def.segments[0].members.len(),
-        2,
-        "history was rebuilt from the listing date"
-    );
-    assert!(def.segments.len() >= 2, "no new segment was linked for the new weights");
+    assert_eq!(def.segments[0].members.len(), 1, "not rebuilt for the new composition");
     let last = &def.segments.last().unwrap().members;
     assert_eq!(last.len(), 1);
     assert!(last[0].contains("AAPL"), "{last:?}");
+    let e = raw(
+        &mut d,
+        "custom_index",
+        json!({"action": "exclude", "name": "QA Eq", "symbols": ["AAPL"]}),
+    );
+    assert!(e["isError"].as_bool().unwrap_or(false), "the last member stays");
     let r = ok(&mut d, "custom_index", json!({"action": "get", "name": "QA Eq"}));
     let v: Value = serde_json::from_str(&r).unwrap();
     assert!(v["value"].as_f64().is_some_and(|x| x > 0.0), "{r}");
@@ -1440,6 +1448,64 @@ fn qa_ind2_adr_reports_loading_then_becomes_numeric() {
             .is_some_and(|v| v > 0.0),
         "{st}"
     );
+
+    // Re-add cycle: with the daily history already on the chart, an
+    // immediate values call must still never return blank rows — either a
+    // loading error or numeric rows; after a moment numeric.
+    ok(&mut d, "remove_from_chart", json!({"name": "ADR 14"}));
+    for round in 0..2 {
+        ok(&mut d, "add_indicator", json!({"id": "adr"}));
+        let immediate = raw(
+            &mut d,
+            "indicator",
+            json!({"action": "values", "name": "ADR 14", "count": 3}),
+        );
+        let t = immediate["content"][0]["text"].as_str().unwrap_or("");
+        if immediate["isError"].as_bool().unwrap_or(false) {
+            assert!(
+                t.to_lowercase().contains("loading"),
+                "round {round}: unexpected error: {t}"
+            );
+        } else {
+            let rows: Vec<&str> = t.lines().skip(1).collect();
+            assert_eq!(rows.len(), 3, "round {round}: {t}");
+            assert!(
+                rows.iter().all(|l| l
+                    .split(',')
+                    .nth(1)
+                    .and_then(|v| v.parse::<f64>().ok())
+                    .is_some_and(|v| v > 0.0)),
+                "round {round}: blank rows: {t}"
+            );
+        }
+        d.wait(|a| {
+            a.chart.studies.iter().find(|s| s.meta().id == "adr").is_some_and(|s| {
+                s.inst
+                    .out
+                    .plots
+                    .first()
+                    .and_then(|p| p.last())
+                    .is_some_and(|v| v.is_finite() && *v > 0.0)
+                    && a.study_loading_note(s).is_none()
+            })
+        });
+        let csv = ok(
+            &mut d,
+            "indicator",
+            json!({"action": "values", "name": "ADR 14", "count": 3}),
+        );
+        assert!(
+            csv.lines().skip(1).all(|l| l
+                .split(',')
+                .nth(1)
+                .and_then(|v| v.parse::<f64>().ok())
+                .is_some_and(|v| v > 0.0)),
+            "round {round}: {csv}"
+        );
+        if round == 0 {
+            ok(&mut d, "remove_from_chart", json!({"name": "ADR 14"}));
+        }
+    }
 }
 
 /// Live check for SYM-2: AAPL on a real feed returns actual dividends,
@@ -1466,4 +1532,301 @@ fn live_calendar_shows_aapl_corporate_actions() {
     assert!(earnings.iter().any(|e| e["upcoming"] == true), "{cal}");
     assert!(cal.get("corporate_unavailable").is_none(), "{cal}");
     assert!(cal.get("corporate").is_none(), "{cal}");
+}
+
+// ------------------------------------------------- follow-up #3: CI-3/CI-4/EDIT-1
+
+fn check_index_board(b: &Value, label: &str) {
+    let members = b["members"]
+        .as_array()
+        .unwrap_or_else(|| panic!("{label}: no members in {b}"));
+    let (mut ws, mut acc) = (0.0, 0.0);
+    for m in members {
+        if m.get("left_out").is_some() {
+            continue;
+        }
+        let w = m["weight_pct"].as_f64().unwrap_or(0.0);
+        let ch = m["day_change_pct"].as_f64();
+        if w > 0.0 {
+            ws += w;
+            if let Some(ch) = ch.filter(|c| c.is_finite()) {
+                acc += w * ch;
+            }
+        }
+    }
+    assert!((ws - 100.0).abs() < 0.05, "{label}: weights sum {ws} in {b}");
+    let day = b["day_change_pct"].as_f64().unwrap_or(f64::NAN);
+    assert!(
+        (day - acc / ws).abs() <= 0.02,
+        "{label}: day_change {day} != weighted member average {} in {b}",
+        acc / ws
+    );
+    assert!(
+        b["value"].as_f64().is_some_and(|v| v.is_finite() && v > 0.0),
+        "{label}: bad value in {b}"
+    );
+}
+
+fn same_value(a: f64, b: f64) -> bool {
+    (a - b).abs() <= 0.02_f64.max(a.abs().max(b.abs()) * 1e-9)
+}
+
+#[test]
+fn qa_ci4_edit_exclude_include_rebalance_recompute_value_and_day() {
+    let mut d = start("qa-ci4");
+    let r = ok(
+        &mut d,
+        "custom_index",
+        json!({"action": "create", "name": "QA Y", "symbols": ["NASDAQ:AAPL", "NASDAQ:MSFT"], "weighting": "equal"}),
+    );
+    let b0 = index_board_reply(&r);
+    check_index_board(&b0, "create");
+    let v0 = b0["value"].as_f64().unwrap();
+
+    // edit add through the lookups path: reply waits for the full rebuild.
+    let r = ok(
+        &mut d,
+        "custom_index",
+        json!({"action": "edit", "name": "QA Y", "add": ["NASDAQ:NVDA"]}),
+    );
+    let b1 = index_board_reply(&r);
+    assert_eq!(b1["members"].as_array().unwrap().len(), 3, "{r}");
+    check_index_board(&b1, "edit add");
+    let v1 = b1["value"].as_f64().unwrap();
+    assert!(!same_value(v1, v0), "edit left the stale 2-member value {v0} in {r}");
+    let fresh = index_board_reply(&ok(
+        &mut d,
+        "custom_index",
+        json!({"action": "create", "name": "QA Y Fresh", "symbols": ["NASDAQ:AAPL", "NASDAQ:MSFT", "NASDAQ:NVDA"], "weighting": "equal"}),
+    ));
+    assert!(
+        same_value(v1, fresh["value"].as_f64().unwrap()),
+        "edit rebuilt to {} but fresh create is {}",
+        v1,
+        fresh["value"]
+    );
+    // get / list / compare all agree with the edit reply.
+    let g: Value = serde_json::from_str(&ok(&mut d, "custom_index", json!({"action": "get", "name": "QA Y"}))).unwrap();
+    assert!(same_value(g["value"].as_f64().unwrap(), v1), "{g}");
+    assert_eq!(g["day_change_pct"], b1["day_change_pct"], "{g}");
+    let list: Value = data(&mut d, "custom_index", json!({"action": "list"}));
+    let row = list.as_array().unwrap().iter().find(|x| x["name"] == "QA Y").unwrap();
+    assert!(same_value(row["value"].as_f64().unwrap(), v1), "{list}");
+    let cmp: Value = data(&mut d, "custom_index", json!({"action": "compare"}));
+    let row = cmp.as_array().unwrap().iter().find(|x| x["name"] == "QA Y").unwrap();
+    assert!(same_value(row["value"].as_f64().unwrap(), v1), "{cmp}");
+    assert_eq!(row["day_change_pct"], b1["day_change_pct"], "{cmp}");
+
+    // exclude → include → rebalance stay consistent and weighted.
+    let r = ok(
+        &mut d,
+        "custom_index",
+        json!({"action": "exclude", "name": "QA Y", "symbols": ["NASDAQ:NVDA"]}),
+    );
+    let b2 = index_board_reply(&r);
+    check_index_board(&b2, "exclude");
+    assert!(same_value(b2["value"].as_f64().unwrap(), v0), "{r} vs {v0}");
+    let r = ok(
+        &mut d,
+        "custom_index",
+        json!({"action": "include", "name": "QA Y", "symbols": ["NASDAQ:NVDA"]}),
+    );
+    let b3 = index_board_reply(&r);
+    check_index_board(&b3, "include");
+    assert!(same_value(b3["value"].as_f64().unwrap(), v1), "{r} vs {v1}");
+    let r = ok(&mut d, "custom_index", json!({"action": "rebalance", "name": "QA Y"}));
+    let b4 = index_board_reply(&r);
+    check_index_board(&b4, "rebalance");
+    let g: Value = serde_json::from_str(&ok(&mut d, "custom_index", json!({"action": "get", "name": "QA Y"}))).unwrap();
+    assert!(
+        same_value(g["value"].as_f64().unwrap(), b4["value"].as_f64().unwrap()),
+        "{g} vs {r}"
+    );
+    assert_eq!(g["day_change_pct"], b4["day_change_pct"], "{g}");
+
+    // A stale live quote from the old weights must not leak into the reply:
+    // changing membership drops it, so the rebuilt board value is shown.
+    let r = ok(
+        &mut d,
+        "custom_index",
+        json!({"action": "create", "name": "QA Quote", "symbols": ["NASDAQ:AAPL", "NASDAQ:MSFT"], "weighting": "equal"}),
+    );
+    let _ = r;
+    let ticker = d
+        .app
+        .indices
+        .by_ticker("QAQUOTE")
+        .or_else(|| d.app.indices.by_ticker("QA_QUOTE"))
+        .map(|x| x.ticker.clone())
+        .unwrap_or_else(|| {
+            d.app
+                .indices
+                .defs
+                .iter()
+                .find(|x| x.name == "QA Quote")
+                .unwrap()
+                .ticker
+                .clone()
+        });
+    let key = format!("CUSTOM:{ticker}");
+    d.app.quotes.insert(key.clone(), (999_999_999.0, 1.0));
+    let was_demo = d.app.demo;
+    d.app.demo = false;
+    let resp = d
+        .app
+        .tool_custom_index(
+            (1, "r", &json!(1)),
+            &json!({"action": "exclude", "name": "QA Quote", "symbols": ["NASDAQ:MSFT"]}),
+        )
+        .expect("settled exclude answers now");
+    d.app.demo = was_demo;
+    let text = resp["content"][0]["text"].as_str().unwrap();
+    let b = index_board_reply(text);
+    let v = b["value"].as_f64().unwrap();
+    assert!(v < 10_000_000.0, "stale live quote survived the edit: {v}");
+    assert!(
+        same_value(
+            v,
+            data(&mut d, "custom_index", json!({"action": "get", "name": "QA Quote"}))["value"]
+                .as_f64()
+                .unwrap()
+        ),
+        "{b}"
+    );
+}
+
+#[test]
+fn qa_edit1_script_tooling_keeps_editor_open_file() {
+    let mut d = start("qa-edit1");
+    let dir = d.app.scripts_dir();
+    std::fs::create_dir_all(dir.join("_qa3")).unwrap();
+    std::fs::write(
+        dir.join("_qa3/ind.pine"),
+        "//@version=6\nindicator(\"QA Script\")\nplot(close)\n",
+    )
+    .unwrap();
+    std::fs::write(
+        dir.join("_qa3/dbg.pine"),
+        "//@version=6\nindicator(\"QA Dbg\")\nx = close\nplot(x)\n",
+    )
+    .unwrap();
+    std::fs::write(dir.join("_qa3/ind.ts"), "indicator(\"QA TS\")\nplot(close)\n").unwrap();
+    std::fs::write(
+        dir.join("_qa3/keep.pine"),
+        "//@version=6\nindicator(\"Keep\")\nplot(close)\n",
+    )
+    .unwrap();
+
+    // With no file open, script tooling leaves the Editor alone.
+    let opening = |d: &mut Driver| -> Option<String> {
+        let r = raw(d, "get_chart", json!({}));
+        serde_json::from_str::<Value>(r["content"][0]["text"].as_str().unwrap()).unwrap()["editor_file"]
+            .as_str()
+            .map(str::to_string)
+    };
+    assert_eq!(opening(&mut d), None);
+    let _ = raw(&mut d, "check_script", json!({"file": "_qa3/ind.pine"}));
+    let _ = raw(&mut d, "check_script", json!({"file": "_qa3/dbg.pine"}));
+    let _ = raw(&mut d, "check_script", json!({"file": "_qa3/ind.ts"}));
+    assert_eq!(opening(&mut d), None, "check_script opened the Editor");
+    ok(&mut d, "debug_script", json!({"file": "_qa3/dbg.pine", "count": 2}));
+    assert_eq!(opening(&mut d), None, "debug_script opened the Editor");
+    let indicator = |d: &mut Driver, a: Value| -> String {
+        let (name, args) = super::surface::route("indicator", &a);
+        let r = raw(d, &name, args);
+        let t = r["content"][0]["text"].as_str().unwrap_or("").to_string();
+        assert!(!r["isError"].as_bool().unwrap_or(false), "indicator failed: {t}");
+        t
+    };
+    indicator(&mut d, json!({"action": "add", "file": "_qa3/ind.pine"}));
+    d.wait(|a| a.scripts.iter().any(|r| r.file == "_qa3/ind.pine" && r.uid.is_some()));
+    assert_eq!(opening(&mut d), None, "indicator add opened the Editor");
+    indicator(&mut d, json!({"action": "remove", "name": "_qa3/ind.pine"}));
+    assert_eq!(opening(&mut d), None, "indicator remove opened the Editor");
+
+    // With a file open, none of them changes it either; only opening a file
+    // in the Editor does.
+    let (name, args) = super::surface::route("open_panel", &json!({"tab": "editor", "file": "_qa3/keep.pine"}));
+    ok(&mut d, &name, args);
+    assert_eq!(opening(&mut d), Some("_qa3/keep.pine".into()));
+    let _ = raw(&mut d, "check_script", json!({"file": "_qa3/ind.pine"}));
+    let _ = raw(&mut d, "check_script", json!({"file": "_qa3/ind.ts"}));
+    ok(&mut d, "debug_script", json!({"file": "_qa3/dbg.pine", "count": 2}));
+    indicator(&mut d, json!({"action": "add", "file": "_qa3/ind.pine"}));
+    d.wait(|a| a.scripts.iter().any(|r| r.file == "_qa3/ind.pine" && r.uid.is_some()));
+    indicator(&mut d, json!({"action": "remove", "name": "_qa3/ind.pine"}));
+    assert_eq!(
+        opening(&mut d),
+        Some("_qa3/keep.pine".into()),
+        "script tooling switched the Editor file"
+    );
+}
+
+/// Live verification for CI-3/CI-4 on real Yahoo data: equal-weight
+/// late-listing baskets no longer explode, edits rebuild and agree, and
+/// free-float is untouched.
+#[test]
+#[ignore = "live network: fetches US stock history and fundamentals"]
+fn live_ci3_ci4_equal_indices() {
+    let mut d = Driver::live("qa-live-ci3");
+    let board = |d: &mut Driver, a: Value| -> Value {
+        let r = ok(d, "custom_index", a);
+        index_board_reply(&r)
+    };
+    let b = board(
+        &mut d,
+        json!({"action": "create", "name": "QA MS NV", "symbols": ["NASDAQ:MSFT", "NASDAQ:NVDA"], "weighting": "equal"}),
+    );
+    let v = b["value"].as_f64().unwrap();
+    println!("MSFT+NVDA equal = {v}");
+    assert!((2e6..=4e6).contains(&v), "{b}");
+    check_index_board(&b, "live MSFT+NVDA");
+
+    let b = board(
+        &mut d,
+        json!({"action": "create", "name": "QA MS AM", "symbols": ["NASDAQ:MSFT", "NASDAQ:AMZN"], "weighting": "equal"}),
+    );
+    let v = b["value"].as_f64().unwrap();
+    println!("MSFT+AMZN equal = {v}");
+    assert!((2e6..=4e6).contains(&v), "{b}");
+
+    let b2 = board(
+        &mut d,
+        json!({"action": "create", "name": "QA Y", "symbols": ["NASDAQ:AAPL", "NASDAQ:MSFT"], "weighting": "equal"}),
+    );
+    let v0 = b2["value"].as_f64().unwrap();
+    println!("AAPL+MSFT equal = {v0}");
+    assert!((1.0e6..=1.5e6).contains(&v0), "{b2}");
+    check_index_board(&b2, "live 2-member");
+
+    let b3 = board(
+        &mut d,
+        json!({"action": "edit", "name": "QA Y", "add": ["NASDAQ:NVDA"]}),
+    );
+    let v1 = b3["value"].as_f64().unwrap();
+    println!("AAPL+MSFT+NVDA equal after edit = {v1}");
+    assert!((1.5e6..=3e6).contains(&v1), "{b3}");
+    check_index_board(&b3, "live edit");
+    assert!((v1 - v0).abs() > 1000.0, "edit stayed stale {v0}");
+    let fresh = board(
+        &mut d,
+        json!({"action": "create", "name": "QA Y Fresh", "symbols": ["NASDAQ:AAPL", "NASDAQ:MSFT", "NASDAQ:NVDA"], "weighting": "equal"}),
+    );
+    assert!(
+        (fresh["value"].as_f64().unwrap() - v1).abs() <= v1.abs() * 0.002,
+        "edit {v1} vs fresh {}",
+        fresh["value"]
+    );
+    let get: Value =
+        serde_json::from_str(&ok(&mut d, "custom_index", json!({"action": "get", "name": "QA Y"}))).unwrap();
+    println!("get after edit = {} day {}", get["value"], get["day_change_pct"]);
+    assert!((get["value"].as_f64().unwrap() - v1).abs() <= v1.abs() * 0.002, "{get}");
+
+    let b = board(
+        &mut d,
+        json!({"action": "create", "name": "QA FF", "symbols": ["NASDAQ:AAPL", "NASDAQ:MSFT", "NASDAQ:NVDA"], "weighting": "free_float"}),
+    );
+    let vf = b["value"].as_f64().unwrap();
+    println!("AAPL+MSFT+NVDA free_float = {vf}");
+    assert!((1.2e6..=2.2e6).contains(&vf), "{b}");
 }

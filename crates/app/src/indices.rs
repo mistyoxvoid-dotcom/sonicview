@@ -837,6 +837,96 @@ fn chain(
     Some((segs, fb))
 }
 
+/// An equal-weight index whose value is the equal-weighted average of its
+/// members' own total returns: member i's contribution is
+/// `base / N × P_i(t) / P_i(first)`, averaged over the N members listed so
+/// far. When a younger member lists it joins the average; older members'
+/// units are scaled by N_old/N_new and past levels are rescaled by the
+/// same factor so the level at the anchor day stays continuous (no jump
+/// into a historical level compounded from the old member's earlier rise).
+/// A later `settle` adds a segment at the latest close so today's weights
+/// are equal too, keeping the averaged level.
+fn chain_equal(def: &IndexDef, ids: &[String], bars: &HashMap<String, &[Bar]>, now: i64) -> Option<Vec<Segment>> {
+    let first = |id: &String| -> Option<(i64, f64)> {
+        let b = bars.get(id)?.first()?;
+        (b.close.is_finite() && b.close > 0.0).then_some((b.time, b.close))
+    };
+    let firsts: Vec<(i64, f64)> = ids.iter().map(first).collect::<Option<_>>()?;
+    let t0 = firsts.iter().map(|(t, _)| *t).min()?;
+    let first_of = |id: &String| -> f64 {
+        let k = ids.iter().position(|x| x == id).unwrap_or(0);
+        firsts.get(k).map_or(f64::NAN, |(_, p)| *p)
+    };
+    let mut members: Vec<String> = ids
+        .iter()
+        .zip(&firsts)
+        .filter(|(_, (t, _))| *t <= t0)
+        .map(|(id, _)| id.clone())
+        .collect();
+    let n0 = members.len() as f64;
+    let first_prices: Vec<f64> = members.iter().map(&first_of).collect();
+    let units: Vec<f64> = first_prices.iter().map(|p| def.base / (n0 * p)).collect();
+    let anchors: Vec<f64> = members.iter().map(|id| close_at(bars[id], t0)).collect();
+    let mut segs = vec![Segment {
+        from: i64::MIN,
+        members: members.clone(),
+        units,
+        anchor_time: t0,
+        anchors,
+        made: now,
+        joined: false,
+    }];
+    // Later listings, oldest first; members listing on one day join together.
+    let mut joins: Vec<i64> = firsts.iter().map(|(t, _)| *t).filter(|t| *t > t0).collect();
+    joins.sort_unstable();
+    joins.dedup();
+    for at in joins {
+        let joining: Vec<String> = ids
+            .iter()
+            .zip(&firsts)
+            .filter(|(_, (t, _))| *t == at)
+            .map(|(id, _)| id.clone())
+            .collect();
+        let next: Vec<String> = members.iter().chain(&joining).cloned().collect();
+        let Some((start, anchor, old_level, prices)) = link(&segs, bars, &next, at) else {
+            break;
+        };
+        let n = next.len() as f64;
+        let units: Vec<f64> = next.iter().map(|id| def.base / (n * first_of(id))).collect();
+        if units.iter().any(|u| !u.is_finite() || *u <= 0.0) {
+            break;
+        }
+        let new_level: f64 = next
+            .iter()
+            .zip(&units)
+            .map(|(id, u)| u * close_at(bars[id], anchor))
+            .sum();
+        if !(old_level.is_finite() && old_level > 0.0 && new_level.is_finite() && new_level > 0.0) {
+            break;
+        }
+        // Rescale what came before so the level is continuous at the anchor
+        // (no jump to a compounded historical level), then switch to the
+        // new equal average from `start` (the day after the first close).
+        let f = new_level / old_level;
+        for sg in &mut segs {
+            for u in &mut sg.units {
+                *u *= f;
+            }
+        }
+        segs.push(Segment {
+            from: start,
+            members: next.clone(),
+            units,
+            anchor_time: anchor,
+            anchors: prices,
+            made: now,
+            joined: true,
+        });
+        members = next;
+    }
+    Some(segs)
+}
+
 /// Works out an index's weights as far as its data allows: the first
 /// segment (base 1000), a due rebalance or pending edit (a new segment,
 /// level kept), and split rescaling. True if `def` changed.
@@ -884,7 +974,12 @@ fn settle(
     }
     if def.segments.is_empty() {
         let share: HashMap<String, f64> = ids.iter().cloned().zip(shares.iter().copied()).collect();
-        if let Some((segs, fb)) = chain(def, &ids, bars, &share, now) {
+        let built = if def.weighting == Weighting::Equal {
+            chain_equal(def, &ids, bars, now).map(|segs| (segs, false))
+        } else {
+            chain(def, &ids, bars, &share, now)
+        };
+        if let Some((segs, fb)) = built {
             def.segments = segs;
             def.equal_fallback = fb;
             def.pending = false;
@@ -1214,6 +1309,23 @@ fn board_for(
             }
         }
         price_measures(series, steps, &mut board.index);
+        // The day's change is the current weights' weighted average of the
+        // members' own day changes, so it always agrees with the weights
+        // and member changes shown beside it (never a stale pre-edit pass).
+        let (mut acc, mut wsum, mut all) = (0.0, 0.0, true);
+        for r in &board.rows {
+            if r.weight.is_finite() && r.weight > 0.0 {
+                if r.change.is_finite() {
+                    acc += r.weight * r.change;
+                    wsum += r.weight;
+                } else {
+                    all = false;
+                }
+            }
+        }
+        if all && wsum > 0.0 {
+            board.change = acc / wsum;
+        }
     }
     index_fundamentals(&funds, &mut board.index);
     board
@@ -2114,6 +2226,11 @@ impl App {
             }
         }
         if !settled.is_empty() {
+            for def in &settled {
+                let id = def.id();
+                self.quotes.remove(&id);
+                self.quote_at.remove(&id);
+            }
             self.save_indices();
             self.subscribe_quotes();
             let id = self.chart.symbol.id.clone();
@@ -2855,11 +2972,12 @@ impl App {
         } else {
             d.off.retain(|x| x != id);
         }
-        // Keep the history and chain-link a new segment at the latest close,
-        // so the level is unbroken and the new weights apply from today.
-        if d.ready() {
-            d.pending = true;
-        }
+        // Rebuild the whole history for the members still ticked: the new
+        // composition gets its own level, weights and day change.
+        let id = d.id();
+        d.rebuild();
+        self.quotes.remove(&id);
+        self.quote_at.remove(&id);
         self.save_indices();
         self.indices_want();
         self.indices_settle();
@@ -3978,8 +4096,11 @@ impl App {
             def.off.retain(|id| members.iter().any(|m| m.id == *id));
             def.members = members;
             def.weighting = weighting;
-            // A new segment from today keeps the level (the divisor).
-            def.pending = def.ready();
+            // Rebuild the whole history for the new composition; the old
+            // live quote belongs to the old weights and must be dropped.
+            def.rebuild();
+            self.quotes.remove(&def.id());
+            self.quote_at.remove(&def.id());
         }
         let ticker = def.ticker.clone();
         match pos {
@@ -4001,6 +4122,7 @@ impl App {
             .by_ticker(ticker)
             .map(|d| d.name.clone())
             .unwrap_or_else(|| ticker.to_string());
+        self.quotes.remove(&format!("{}{ticker}", sonicview_data::expr::CUSTOM));
         self.indices.defs.retain(|d| d.ticker != ticker);
         if self.indices.open.as_deref() == Some(ticker) {
             self.indices.open = self.indices.defs.first().map(|d| d.ticker.clone());
@@ -4170,16 +4292,17 @@ mod tests {
                 .map(|b| b.close)
                 .collect::<Vec<_>>()
         };
-        // The old member alone until the young
-        // one's first close (day 2), then both, equal again, level kept.
+        // The old member alone until the young one's first close (day 2);
+        // from then the equal-weight average of both members' own returns:
+        // (OLD's level since base + NEW's level since its listing) / 2.
+        // Earlier history is rescaled so the level is continuous at day 2.
         let mut d = def(&["OLD", "NEW"], Weighting::Equal);
         assert!(settle(&mut d, &map, &funds, &none, 0));
         assert_eq!(d.segments.len(), 2);
         assert_eq!(d.segments[1].from, 3 * DAY);
         let c = closes(&d);
         assert_eq!(c.len(), 4);
-        // Day 3: 600 in each at day 2's close; old +8.33%, young +10%.
-        let want = [1000.0, 1100.0, 1200.0, 600.0 * 130.0 / 120.0 + 600.0 * 55.0 / 50.0];
+        let want = [916.6666666666666, 1008.3333333333333, 1100.0, 1200.0];
         for (a, b) in c.iter().zip(want) {
             assert!((a - b).abs() < 1e-9, "{c:?}");
         }
@@ -4218,9 +4341,17 @@ mod tests {
         assert!(settle(&mut d, &map, &HashMap::new(), &BTreeSet::new(), 0));
         assert_eq!((d.segments[1].from, d.segments[1].anchor_time), (4 * DAY, 3 * DAY));
         let c: Vec<f64> = index_series(&d.segments, &map).iter().map(|b| b.close).collect();
-        // Day 3's rise stays; nothing moved after it.
+        // From day 4 the average is (OLD level + NEW's own level)/2;
+        // days 0..3 are rescaled so the join anchor is continuous.
         assert_eq!(c.len(), 6);
-        for (a, b) in c.iter().zip([1000.0, 1100.0, 1200.0, 1300.0, 1300.0, 1300.0]) {
+        for (a, b) in c.iter().zip([
+            884.6153846153846,
+            973.0769230769231,
+            1061.5384615384617,
+            1150.0,
+            1150.0,
+            1150.0,
+        ]) {
             assert!((a - b).abs() < 1e-9, "{c:?}");
         }
     }
@@ -4382,7 +4513,7 @@ mod tests {
         assert!(tiles.iter().all(|t| r.expand(0.01).contains_rect(*t)));
     }
     #[test]
-    fn equal_weight_is_rebalanced_today_and_member_changes_keep_history() {
+    fn equal_weight_is_rebalanced_today_and_a_pending_rebalance_keeps_level() {
         let a = bars(&[100.0, 110.0, 120.0, 130.0, 140.0]);
         let b = bars(&[50.0, 60.0, 70.0, 80.0, 90.0]);
         let map: HashMap<String, &[Bar]> = [("A".to_string(), a.as_slice()), ("B".to_string(), b.as_slice())]
@@ -4398,8 +4529,8 @@ mod tests {
         assert_eq!(last.anchor_time, 4 * DAY);
         let w = |id: &str| last.units[last.members.iter().position(|x| x == id).unwrap()] * close_at(map[id], 4 * DAY);
         assert!((w("A") - w("B")).abs() < 1e-9);
-        // Excluding B (pending, as toggle_member does) keeps the old history
-        // and the level at the last close the old weights valued.
+        // A pending rebalance (fresh weights, level kept) keeps the old
+        // history and the level at the last close the old weights valued.
         let old_at = level_at(&d.segments, &map, 3 * DAY);
         let first = d.segments[0].clone();
         d.off = vec!["B".into()];
@@ -4423,6 +4554,128 @@ mod tests {
             .collect();
         assert!(settle(&mut d2, &map2, &fs, &none, 0));
         assert!(d2.segments.iter().any(|s| s.joined));
+    }
+    /// Build daily bars with close prices linearly between milestones
+    /// `(day, close)`; bar day `d` is at `d * DAY`.
+    fn milestone_bars(milestones: &[(i64, f64)]) -> Vec<Bar> {
+        let (first, last) = (milestones[0].0, milestones.last().unwrap().0);
+        (first..=last)
+            .map(|d| {
+                let k = milestones.partition_point(|(t, _)| *t <= d);
+                let close = if k == 0 {
+                    milestones[0].1
+                } else if k >= milestones.len() {
+                    milestones.last().unwrap().1
+                } else {
+                    let ((t0, p0), (t1, p1)) = (milestones[k - 1], milestones[k]);
+                    p0 + (p1 - p0) * (d - t0) as f64 / (t1 - t0).max(1) as f64
+                };
+                Bar {
+                    time: d * DAY,
+                    open: close,
+                    high: close * 1.01,
+                    low: close * 0.99,
+                    close,
+                    quote_volume: None,
+                    volume: 1.0,
+                }
+            })
+            .collect()
+    }
+
+    /// CI-3: equal-weight indices use the average of members' own total
+    /// returns (base 1000 each), calibrated to the QA table's single-member
+    /// values (`ratio = single / 1000`). Old members all start on day 0;
+    /// AMZN lists day 1000, NVDA day 2000, GOOGL day 3000.
+    #[test]
+    fn equal_weight_qa_table_does_not_inflate_late_listings() {
+        let single = |v: f64| v / 1000.0;
+        let mut owned: HashMap<String, Vec<Bar>> = HashMap::new();
+        for (id, s) in [
+            ("NASDAQ:AAPL", 1_090_565.53),
+            ("NASDAQ:MSFT", 1_399_891.47),
+            ("NASDAQ:INTC", 66_008.70),
+            ("NYSE:IBM", 7_890.46),
+        ] {
+            owned.insert(id.into(), milestone_bars(&[(0, 100.0), (6000, 100.0 * single(s))]));
+        }
+        for (id, start, s) in [
+            ("NASDAQ:AMZN", 1000, 2_800_432.99),
+            ("NASDAQ:NVDA", 2000, 3_457_918.80),
+            ("NASDAQ:GOOGL", 3000, 116_650.23),
+        ] {
+            owned.insert(id.into(), milestone_bars(&[(start, 100.0), (6000, 100.0 * single(s))]));
+        }
+        let qa = |ids: &[&str], w: Weighting| -> (f64, IndexDef, Vec<Bar>) {
+            let bars: HashMap<String, &[Bar]> = ids.iter().map(|s| (s.to_string(), owned[*s].as_slice())).collect();
+            let mut d = def(ids, w);
+            let funds = HashMap::new();
+            let none = BTreeSet::new();
+            assert!(settle(&mut d, &bars, &funds, &none, 0), "{ids:?} didn't settle");
+            let series = index_series(&d.segments, &bars);
+            let v = series.last().map_or(f64::NAN, |b| b.close);
+            (v, d, series)
+        };
+        let avg = |ids: &[&str]| -> f64 {
+            let vals = [
+                ("NASDAQ:AAPL", 1_090_565.53),
+                ("NASDAQ:MSFT", 1_399_891.47),
+                ("NASDAQ:INTC", 66_008.70),
+                ("NYSE:IBM", 7_890.46),
+                ("NASDAQ:AMZN", 2_800_432.99),
+                ("NASDAQ:NVDA", 3_457_918.80),
+                ("NASDAQ:GOOGL", 116_650.23),
+            ];
+            let sum: f64 = ids.iter().map(|id| vals.iter().find(|(k, _)| k == id).unwrap().1).sum();
+            sum / ids.len() as f64
+        };
+        // Old-member-only baskets stay exactly as before (all start day 0).
+        for (ids, want) in [
+            (vec!["NASDAQ:AAPL", "NASDAQ:MSFT"], 1_245_228.50),
+            (vec!["NASDAQ:MSFT", "NASDAQ:INTC"], 732_950.09),
+            (vec!["NASDAQ:MSFT", "NYSE:IBM"], 703_890.97),
+            (vec!["NASDAQ:AAPL", "NASDAQ:MSFT", "NASDAQ:INTC"], 852_155.23),
+        ] {
+            let (v, _, _) = qa(&ids, Weighting::Equal);
+            assert!((v - want).abs() < 1.0, "+{ids:?}: {v} vs {want}");
+        }
+        // Broken late-listing baskets are now the equal average of member
+        // returns, never the compounded live-level chain.
+        for (ids, lo, hi) in [
+            (vec!["NASDAQ:MSFT", "NASDAQ:NVDA"], 2e6, 4e6),
+            (vec!["NASDAQ:MSFT", "NASDAQ:AMZN"], 2e6, 4e6),
+            (vec!["NASDAQ:MSFT", "NASDAQ:GOOGL"], 0.7e6, 1.5e6),
+            (vec!["NASDAQ:AAPL", "NASDAQ:MSFT", "NASDAQ:NVDA"], 1.5e6, 3e6),
+            (vec!["NASDAQ:AAPL", "NASDAQ:MSFT", "NASDAQ:AMZN"], 1.5e6, 3e6),
+            (
+                vec!["NASDAQ:AAPL", "NASDAQ:MSFT", "NASDAQ:NVDA", "NASDAQ:AMZN"],
+                2e6,
+                5e6,
+            ),
+            (vec!["NASDAQ:AAPL", "NASDAQ:NVDA", "NASDAQ:AMZN"], 2e6, 5e6),
+        ] {
+            let (v, d, series) = qa(&ids, Weighting::Equal);
+            assert!((lo..=hi).contains(&v), "+{ids:?}: {v} not in {lo}..{hi}");
+            assert!((v - avg(&ids)).abs() < 1.0, "+{ids:?}: {v} vs avg {}", avg(&ids));
+            // The chart's last bar is the board value, and today's weights
+            // in the last segment are equal.
+            assert!((series.last().unwrap().close - v).abs() < 1e-9);
+            let last = d.segments.last().unwrap();
+            let w: Vec<f64> = last
+                .members
+                .iter()
+                .zip(&last.units)
+                .map(|(id, u)| u * owned[id].last().unwrap().close)
+                .collect();
+            for x in &w {
+                assert!((x - w[0]).abs() < 1e-6 * w[0].max(1.0), "weights {w:?}");
+            }
+            // Member order does not change the value.
+            let mut rev = ids.clone();
+            rev.reverse();
+            let (vr, _, _) = qa(&rev, Weighting::Equal);
+            assert!((v - vr).abs() < 1e-3, "+{ids:?}: order changed {v} vs {vr}");
+        }
     }
 }
 

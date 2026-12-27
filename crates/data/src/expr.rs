@@ -389,11 +389,21 @@ pub fn is_custom(id: &str) -> bool {
     id.starts_with(CUSTOM)
 }
 
+/// Bumped every time the custom indices' formulas change, so the quote
+/// worker knows to re-parse them even when the symbol list is unchanged.
+static CUSTOMS_GEN: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(0);
+
 /// Replaces every custom index (id → segments).
 pub fn set_customs(all: impl IntoIterator<Item = (String, Segments)>) {
     if let Ok(mut m) = customs().write() {
         *m = all.into_iter().collect();
+        CUSTOMS_GEN.fetch_add(1, std::sync::atomic::Ordering::Release);
     }
+}
+
+/// How many times the custom index formulas have been replaced.
+pub fn customs_gen() -> u64 {
+    CUSTOMS_GEN.load(std::sync::atomic::Ordering::Acquire)
 }
 
 /// A custom index's segments.

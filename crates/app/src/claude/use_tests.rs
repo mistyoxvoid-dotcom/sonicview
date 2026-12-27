@@ -861,12 +861,15 @@ fn it_reads_and_writes_data_for_analysts() {
     );
     assert!(r.lines().any(|l| l == "time,run"), "{r}");
 
-    // By any name of the same file, it's the one tab; never one outside.
+    // Debugging a file never changes what the Editor has open (no tab is
+    // opened for it either); any spelling of the path works.
+    let opened = d.app.editor.doc().map(|x| x.key.clone());
     let full = dir.join("dbg.pine").to_string_lossy().into_owned();
     for f in [full.as_str(), "./dbg.pine", ".\\dbg.pine"] {
         ok(&mut d, "debug_script", json!({"file": f, "count": 1}));
     }
-    assert_eq!(d.app.editor.docs.iter().filter(|x| x.key.contains("dbg")).count(), 1);
+    assert_eq!(d.app.editor.doc().map(|x| x.key.clone()), opened);
+    assert!(d.app.editor.docs.iter().all(|x| !x.key.contains("dbg")));
     let out = dir.parent().unwrap().join("outside.pine");
     std::fs::write(&out, "//@version=6\nindicator(\"Out\")\nplot(close)\n").unwrap();
     for f in [out.to_string_lossy().as_ref(), "../outside.pine", "..\\outside.pine"] {

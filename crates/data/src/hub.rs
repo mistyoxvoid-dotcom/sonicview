@@ -1999,14 +1999,27 @@ fn quote_worker(demo: bool, dir: PathBuf, cmds: Receiver<QuoteCmd>, out: Out) {
     let polled: List = Default::default();
     let mut polling = false;
     let mut current: Vec<String> = Vec::new();
+    let mut current_gen = 0u64;
     let mut set = |symbols: Vec<Symbol>| {
         let symbols = carry_on(&dir, demo, symbols, &out);
         let ids: Vec<String> = symbols.iter().map(|s| s.id.clone()).collect();
+        let ver = crate::expr::customs_gen();
+        if ids == current && ver == current_gen {
+            return;
+        }
+        let (exprs, plain) = quote_legs(symbols);
+        // Same symbols, new index formulas (edit/rebalance): re-parse the
+        // expressions and send fresh quotes from the legs already known.
         if ids == current {
+            current_gen = ver;
+            let mut q = lock(&q);
+            q.exprs = exprs;
+            let legs: Vec<String> = q.exprs.iter().flat_map(|(_, _, l)| l.clone()).collect();
+            q.formulas(&legs);
             return;
         }
         current = ids;
-        let (exprs, plain) = quote_legs(symbols);
+        current_gen = ver;
         {
             let mut q = lock(&q);
             q.wanted = Some(plain.iter().map(|s| s.id.clone()).collect());
@@ -2600,6 +2613,27 @@ fn searchable(s: &Symbol, f: &SearchFilter) -> bool {
     !(s.exchange() == "YAHOO" && (s.ticker().contains('=') || s.ticker().contains('.')))
 }
 
+/// Sorts known symbols by id and collapses duplicates, keeping the first
+/// record but filling a missing lot step/tick from any duplicate (the
+/// fetched exchange lists carry these; the static starter list doesn't).
+fn merge_known(mut known: Vec<Symbol>) -> Vec<Symbol> {
+    known.sort_by(|a, b| a.id.cmp(&b.id));
+    let mut out: Vec<Symbol> = Vec::with_capacity(known.len());
+    for s in known {
+        if let Some(prev) = out.last_mut().filter(|p| p.id == s.id) {
+            if !(prev.min_qty.is_finite() && prev.min_qty > 0.0) && s.min_qty > 0.0 {
+                prev.min_qty = s.min_qty;
+            }
+            if !(prev.tick_size.is_finite() && prev.tick_size > 0.0) && s.tick_size > 0.0 {
+                prev.tick_size = s.tick_size;
+            }
+        } else {
+            out.push(s);
+        }
+    }
+    out
+}
+
 fn search_worker(dir: PathBuf, demo: bool, rx: Receiver<(u64, String, SearchFilter)>, out: Out) {
     let cache = Cache::open(&dir).ok();
     // The symbol lists refresh on their own threads (`lists`), so a search
@@ -2615,19 +2649,20 @@ fn search_worker(dir: PathBuf, demo: bool, rx: Receiver<(u64, String, SearchFilt
     // Coins asked of Binance that it didn't have, and when.
     let mut missed: HashMap<String, std::time::Instant> = HashMap::new();
     let load = |cache: &Option<Cache>| {
-        let mut known: Vec<Symbol> = sonicview_core::starter_watchlist();
+        // The fetched symbol lists carry each pair's lot step and tick size;
+        // the static starter list (lot 0) must not shadow them.
+        let mut known: Vec<Symbol> = Vec::new();
+        if let Some(c) = cache {
+            known.extend(c.symbols().unwrap_or_default());
+        }
+        known.extend(sonicview_core::starter_watchlist());
         known.extend(sonicview_core::commodities());
         known.extend(sonicview_core::spot_commodities());
         known.extend(sonicview_core::futures());
         known.extend(sonicview_core::indices());
         known.extend(sonicview_core::b3::symbols());
         known.extend(crate::overview::listed_stocks());
-        if let Some(c) = cache {
-            known.extend(c.symbols().unwrap_or_default());
-        }
-        known.sort_by(|a, b| a.id.cmp(&b.id));
-        known.dedup_by(|a, b| a.id == b.id);
-        known
+        merge_known(known)
     };
     let mut known = load(&cache);
     // Pairs exchanges stopped trading: matched by search, never browsed,
@@ -4113,5 +4148,50 @@ mod tests {
         let again = shared_corporate("TEST:PARTIAL", CORPORATE_FOR + 1, || (fail(), false));
         assert_eq!(again.dividends, vec![(1, 0.5)]);
         assert_eq!(again.unavailable.as_deref(), Some("Yahoo is down"));
+    }
+    #[test]
+    fn known_symbols_keep_fetched_lot_steps_over_the_starter_list() {
+        let starter = Symbol {
+            id: "BINANCE:ETHUSDT".into(),
+            description: "Ethereum / TetherUS".into(),
+            kind: sonicview_core::AssetKind::Crypto,
+            currency: "USDT".into(),
+            tick_size: 0.01,
+            min_qty: 0.0,
+            timezone: "UTC".into(),
+        };
+        let fetched = Symbol {
+            min_qty: 0.0001,
+            ..starter.clone()
+        };
+        for input in [vec![starter.clone(), fetched.clone()], vec![fetched.clone(), starter]] {
+            let merged = super::merge_known(input);
+            assert_eq!(merged.len(), 1);
+            assert_eq!(merged[0].min_qty, 0.0001);
+        }
+    }
+    #[test]
+    fn customs_generation_tracks_formula_changes() {
+        let before = crate::expr::customs_gen();
+        crate::expr::set_customs([(
+            "CUSTOM:QA_GEN".to_string(),
+            vec![(i64::MIN, "1*NASDAQ:AAPL".to_string())],
+        )]);
+        let version = crate::expr::customs_gen();
+        assert!(version > before);
+        assert_eq!(
+            crate::expr::custom_formula("CUSTOM:QA_GEN").as_deref(),
+            Some("1*NASDAQ:AAPL")
+        );
+        crate::expr::set_customs([(
+            "CUSTOM:QA_GEN".to_string(),
+            vec![(i64::MIN, "2*NASDAQ:AAPL".to_string())],
+        )]);
+        assert!(crate::expr::customs_gen() > version);
+        assert_eq!(
+            crate::expr::custom_formula("CUSTOM:QA_GEN").as_deref(),
+            Some("2*NASDAQ:AAPL")
+        );
+        crate::expr::set_customs(Vec::new());
     }
 }

@@ -225,7 +225,24 @@ impl App {
             .as_ref()
             .filter(|(id, _)| *id == self.chart.symbol.id)
             .is_some_and(|(_, d)| !d.bars.is_empty());
-        (!have).then_some("its daily history is loading")
+        if !have {
+            return Some("its daily history is loading");
+        }
+        if self.chart.computing(sv.uid) {
+            return Some("its values are still computing");
+        }
+        // Daily-loaded but re-added/computing: never serve blank rows.
+        if !self.chart.bars.is_empty()
+            && !sv
+                .inst
+                .out
+                .plots
+                .iter()
+                .any(|p| p.last().is_some_and(|v| v.is_finite()))
+        {
+            return Some("its values are still loading");
+        }
+        None
     }
 
     fn indicator_title(&self, uid: u64) -> String {

@@ -752,9 +752,15 @@ asked again at once.
   members whose prices start by t0 (the oldest first bar), and each
   other member joins in a new segment from the first
   common day after its first close (weights set at that close, level
-  kept). `IndexDef::off` (tick box) leaves a member out. Any toggle =
-  `IndexDef::rebuild` (segments cleared, rebuilt by `settle`), so past
-  rebalances are rebuilt with today's shares. While any index has no
+  kept). Equal weight uses the average of members' own total returns
+  (each base 1000 from its first close): joins rescale past levels to the
+  new average so the level stays continuous without compounding an old
+  member's earlier rise, and a final segment at the latest close makes
+  today's weights equal. `IndexDef::off` (tick box) leaves a member out.
+  Any toggle or membership/weighting edit = `IndexDef::rebuild` (segments
+  cleared, rebuilt by `settle`), so past weights are rebuilt for the new
+  composition; the old live quote is dropped and the hub re-parses the
+  new formulas (`expr::customs_gen`). While any index has no
   segments, `poll` fetches members even with the tab shut (else its chart
   says "no longer exists"). Board: History column (`span_label`, "+"
   when `BARS` = 10,000 cut it short). Agent: `custom_index`

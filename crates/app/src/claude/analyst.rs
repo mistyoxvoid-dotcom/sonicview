@@ -558,23 +558,28 @@ impl App {
     /// bars and answers with its variables, bar by bar.
     pub(crate) fn tool_debug(&mut self, (chat, request, id): (u64, &str, &Value), a: &Value) -> Option<Value> {
         let file = self.script_arg(a);
-        if !file.is_empty() {
-            let open = self.editor.doc().is_some_and(|d| d.key == file);
-            if !open {
-                let Some(file) = self.script_at(&file) else {
-                    return Some(error(format!("No script {file} in the scripts folder.")));
-                };
-                self.open_in_editor(&file);
+        let (src, key) = if !file.is_empty() {
+            let Some(key) = self.script_at(&file) else {
+                return Some(error(format!("No script {file} in the scripts folder.")));
+            };
+            if crate::scripting::Lang::of(&key) != Some(crate::scripting::Lang::Pine) {
+                return Some(error("The debugger runs Pine scripts only."));
             }
-        }
-        let Some(doc) = self.editor.doc() else {
-            return Some(error("No script is open in the Editor: give file."));
+            let Ok(src) = std::fs::read_to_string(self.scripts_dir().join(&key)) else {
+                return Some(error(format!("Couldn't read {key} from the scripts folder.")));
+            };
+            (src, key)
+        } else {
+            let Some(doc) = self.editor.doc() else {
+                return Some(error("No script is open in the Editor: give file."));
+            };
+            if doc.lang != crate::scripting::Lang::Pine {
+                return Some(error("The debugger runs Pine scripts only."));
+            }
+            (doc.text.clone(), doc.key.clone())
         };
-        if doc.lang != crate::scripting::Lang::Pine {
-            return Some(error("The debugger runs Pine scripts only."));
-        }
-        let key = doc.key.clone();
-        self.debug_script();
+        // Never change the Editor's open file just to debug another script.
+        self.debug_source(src, key.clone());
         self.claude.waiting.push(Waiting {
             chat,
             request: request.to_string(),

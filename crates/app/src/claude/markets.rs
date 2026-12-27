@@ -380,12 +380,25 @@ impl App {
                 if job.members.is_empty() {
                     return Some(error("An index needs at least one member."));
                 }
-                self.upsert_index(job.editing.as_deref(), &job.name, job.members, job.weighting);
-                let mut msg = format!("{} is saved; the weights update once the data is in.", job.name);
+                let ticker = self.upsert_index(job.editing.as_deref(), &job.name, job.members, job.weighting);
+                // Wait for the rebuilt history/weights and answer with the
+                // updated board, not the pre-edit numbers.
+                let mut r = self.wait_index(ctx, &ticker, false);
                 if !missing.is_empty() {
-                    msg.push_str(&format!(" Not a member: {}.", missing.join(", ")));
+                    let note = format!("Not a member: {}.", missing.join(", "));
+                    if let Some(Waiting {
+                        wait: Wait::Index { note: n, .. },
+                        ..
+                    }) = self.claude.waiting.last_mut()
+                    {
+                        *n = note;
+                    } else if let Some(v) = r.as_mut()
+                        && let Some(t) = v["content"][0]["text"].as_str()
+                    {
+                        v["content"][0]["text"] = json!(format!("{note}\n{t}"));
+                    }
                 }
-                text(msg)
+                return r;
             }
             "include" | "exclude" => {
                 let Some(d) = def else {
