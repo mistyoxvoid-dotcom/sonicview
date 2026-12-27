@@ -590,6 +590,44 @@ impl App {
         self.save_watchlists();
     }
 
+    /// Opens watchlist `k` and remembers the one that was open before it.
+    pub(crate) fn activate_watchlist(&mut self, k: usize) {
+        if k >= self.watchlists.len() || k == self.active_list {
+            return;
+        }
+        self.prev_list = Some(self.watchlists[self.active_list].id);
+        self.active_list = k;
+    }
+
+    /// Deletes watchlist `k`. If it was the open one, the previously open
+    /// list comes back (when it still exists), else the first; returns the
+    /// deleted list's name (or None when it can't be deleted).
+    pub(crate) fn delete_watchlist(&mut self, k: usize) -> Option<String> {
+        if self.watchlists.len() <= 1 || k >= self.watchlists.len() {
+            return None;
+        }
+        let was_active = k == self.active_list;
+        let gone_id = self.watchlists[k].id;
+        let name = self.watchlists.remove(k).name;
+        if was_active {
+            let back = self
+                .prev_list
+                .and_then(|id| self.watchlists.iter().position(|w| w.id == id));
+            self.active_list = back.unwrap_or(0);
+            self.prev_list = None;
+        } else if k < self.active_list {
+            self.active_list -= 1;
+        }
+        self.active_list = self.active_list.min(self.watchlists.len().saturating_sub(1));
+        if self
+            .prev_list
+            .is_some_and(|id| id == gone_id || !self.watchlists.iter().any(|w| w.id == id))
+        {
+            self.prev_list = None;
+        }
+        Some(name)
+    }
+
     /// Moves list `from` to place `to` (a dragged tab, or Move left/right
     /// on its menu); the open one stays open. Saved with the new order.
     pub(crate) fn move_watchlist(&mut self, from: usize, to: usize) {
@@ -618,7 +656,7 @@ impl App {
             name: name.clone(),
             items: symbols.into_iter().map(Item::Symbol).collect(),
         });
-        self.active_list = self.watchlists.len() - 1;
+        self.activate_watchlist(self.watchlists.len() - 1);
         self.save_watchlists();
         // Straight into naming it.
         ctx.data_mut(|d| d.insert_temp(state_id("rename"), Some(name)));
@@ -752,9 +790,7 @@ impl App {
             self.save_watchlists();
             ui.data_mut(|d| d.insert_temp(state_id("section-rename"), Some((at, tr("New section").to_string()))));
         }
-        if delete && self.watchlists.len() > 1 {
-            self.watchlists.remove(self.active_list);
-            self.active_list = self.active_list.saturating_sub(1);
+        if delete && self.delete_watchlist(self.active_list).is_some() {
             self.save_watchlists();
         }
     }
@@ -816,7 +852,7 @@ impl App {
             });
         if let Some(k) = switch {
             self.flag_view = None;
-            self.active_list = k;
+            self.activate_watchlist(k);
             ui.data_mut(|d| d.insert_temp::<Option<String>>(state_id("rename"), None));
             self.save_watchlists();
             close = true;
@@ -972,7 +1008,7 @@ impl App {
         }
         if let Some(k) = switch {
             self.flag_view = None;
-            self.active_list = k;
+            self.activate_watchlist(k);
             ui.data_mut(|d| d.insert_temp::<Option<String>>(state_id("rename"), None));
             self.save_watchlists();
         }

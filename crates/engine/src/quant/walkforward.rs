@@ -57,7 +57,10 @@ pub struct WalkResult {
     pub out_trades: usize,
     pub out_percent_profitable: f64,
     pub out_max_drawdown: f64,
-    /// Out-of-sample profit per bar ÷ in-sample profit per bar, percent.
+    /// Out-of-sample net profit per bar ÷ the absolute in-sample net profit
+    /// per bar, percent. Using the absolute in-sample figure keeps it
+    /// numeric when the in-sample result is a loss; 0 when the in-sample
+    /// net is exactly zero. `NaN` only when there are no bars.
     pub efficiency: f64,
     /// Windows with a profitable out-of-sample run, percent.
     pub profitable_windows: f64,
@@ -79,6 +82,19 @@ pub fn windows(n: usize, w: &WalkSetup) -> Vec<(usize, usize, usize)> {
         start += w.out_sample;
     }
     out
+}
+
+/// Walk-forward efficiency: out-of-sample net profit per bar over the
+/// absolute in-sample net profit per bar, percent (see `WalkResult::efficiency`).
+fn efficiency(out_net: f64, out_bars: usize, in_profit: f64, in_bars: usize) -> f64 {
+    if in_bars == 0 || out_bars == 0 {
+        return f64::NAN;
+    }
+    let is_per_bar = (in_profit / in_bars as f64).abs();
+    if is_per_bar <= 0.0 {
+        return 0.0;
+    }
+    (out_net / out_bars as f64) / is_per_bar * 100.0
 }
 
 fn max_dd(curve: &[f64]) -> f64 {
@@ -201,11 +217,7 @@ pub fn walk_forward(w: &WalkSetup, bars: &[Bar], run: &impl Runner, progress: &P
         .chain(res.equity.iter().map(|e| e.1))
         .collect();
     res.out_max_drawdown = max_dd(&curve);
-    res.efficiency = if in_profit > 0.0 && in_bars > 0 && out_bars > 0 {
-        (res.out_net / out_bars as f64) / (in_profit / in_bars as f64) * 100.0
-    } else {
-        f64::NAN
-    };
+    res.efficiency = efficiency(res.out_net, out_bars, in_profit, in_bars);
     let traded: Vec<&Window> = res.windows.iter().filter(|w| w.values.is_some()).collect();
     res.profitable_windows = if traded.is_empty() {
         0.0
@@ -301,5 +313,21 @@ mod tests {
     fn too_few_bars_is_a_plain_error() {
         let e = walk_forward(&setup(false), &bars(200), &ma_cross, &Progress::default()).unwrap_err();
         assert!(e.starts_with("Not enough bars"), "{e}");
+    }
+    #[test]
+    fn efficiency_is_numeric_for_profitable_and_losing_in_sample() {
+        // Profitable in-sample (+100 over 100 bars): 10/bar; out 20/bar → 200%.
+        assert!((efficiency(200.0, 10, 100.0, 10) - 200.0).abs() < 1e-9);
+        // Losing in-sample (-100 over 10 bars): |−10|/bar; out +20/bar → 200%.
+        assert!((efficiency(200.0, 10, -100.0, 10) - 200.0).abs() < 1e-9);
+        // Losing in-sample, losing out-of-sample: ratio stays negative.
+        assert!((efficiency(-200.0, 10, -100.0, 10) + 200.0).abs() < 1e-9);
+        // Zero in-sample net is defined (0), not null; no bars stays NaN.
+        assert_eq!(efficiency(50.0, 10, 0.0, 10), 0.0);
+        assert!(efficiency(50.0, 10, 50.0, 0).is_nan());
+        // The integrated walk-forward result is always numeric on data.
+        let bars = bars(800);
+        let r = walk_forward(&setup(false), &bars, &ma_cross, &Progress::default()).expect("runs");
+        assert!(r.efficiency.is_finite(), "efficiency {}", r.efficiency);
     }
 }

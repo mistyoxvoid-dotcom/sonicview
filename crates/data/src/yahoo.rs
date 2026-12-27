@@ -464,6 +464,20 @@ pub struct Corporate {
     pub splits: Vec<(i64, f64)>,
     /// Earnings reports, oldest first (the last may be upcoming).
     pub earnings: Vec<crate::earnings::Earning>,
+    /// Why some or all of the data couldn't be fetched (None when every
+    /// source answered). An empty `Corporate` with this set means
+    /// "unavailable", not "genuinely none".
+    pub unavailable: Option<String>,
+}
+
+/// Whether a symbol has corporate actions we fetch (stocks and funds on
+/// the exchanges Yahoo/Nasdaq cover).
+pub fn corporate_applies(sym: &Symbol) -> bool {
+    matches!(sym.kind, AssetKind::Stock | AssetKind::Fund)
+        && matches!(
+            sym.exchange(),
+            "NASDAQ" | "NYSE" | "AMEX" | "NSE" | "BSE" | "YAHOO" | sonicview_core::b3::EXCHANGE
+        )
 }
 
 pub(crate) fn parse_events(v: &serde_json::Value) -> Corporate {

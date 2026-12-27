@@ -1816,6 +1816,9 @@ msgstr "Копировать тейк-профит"
 msgid "Copy this chart"
 msgstr "Копировать этот график"
 
+msgid "Corporate actions unavailable: {why}"
+msgstr ""
+
 msgid "Corpus Christi"
 msgstr "Праздник Тела Христова"
 
@@ -3891,6 +3894,9 @@ msgstr "Загружено {0} из {1}…"
 
 msgid "Loading commands"
 msgstr "Загрузка команд"
+
+msgid "Loading corporate actions…"
+msgstr ""
 
 msgid "Loading models"
 msgstr "Загрузка моделей"
@@ -7015,6 +7021,9 @@ msgstr "Сплошная"
 
 msgid "Some are on the chart. Deleting them takes them off the chart too."
 msgstr "Некоторые из них на графике. При удалении они исчезнут и с графика."
+
+msgid "Some corporate actions couldn't load: {why}"
+msgstr ""
 
 msgid "Some stocks showed a sudden drop or jump on 1 January where Yahoo had only partly adjusted for a split or bonus. Those charts are smooth again."
 msgstr "У некоторых акций 1 января был внезапный обвал или скачок там, где Yahoo лишь частично учёл сплит или бонусные акции. Теперь эти графики снова ровные."

@@ -1816,6 +1816,9 @@ msgstr "Copiar realizar lucro"
 msgid "Copy this chart"
 msgstr "Copiar este gráfico"
 
+msgid "Corporate actions unavailable: {why}"
+msgstr ""
+
 msgid "Corpus Christi"
 msgstr "Corpus Christi"
 
@@ -3891,6 +3894,9 @@ msgstr "{0} de {1} carregados…"
 
 msgid "Loading commands"
 msgstr "Carregando comandos"
+
+msgid "Loading corporate actions…"
+msgstr ""
 
 msgid "Loading models"
 msgstr "Carregando modelos"
@@ -7015,6 +7021,9 @@ msgstr "Contínua"
 
 msgid "Some are on the chart. Deleting them takes them off the chart too."
 msgstr "Alguns estão no gráfico. Excluí-los também os tira do gráfico."
+
+msgid "Some corporate actions couldn't load: {why}"
+msgstr ""
 
 msgid "Some stocks showed a sudden drop or jump on 1 January where Yahoo had only partly adjusted for a split or bonus. Those charts are smooth again."
 msgstr "Algumas ações mostravam uma queda ou alta súbita em 1º de janeiro, onde o Yahoo só tinha ajustado em parte um desdobramento ou bonificação. Esses gráficos voltaram a ser contínuos."

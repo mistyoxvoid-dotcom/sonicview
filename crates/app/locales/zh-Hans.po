@@ -1816,6 +1816,9 @@ msgstr "复制止盈价"
 msgid "Copy this chart"
 msgstr "复制已选图表"
 
+msgid "Corporate actions unavailable: {why}"
+msgstr ""
+
 msgid "Corpus Christi"
 msgstr "基督圣体节"
 
@@ -3891,6 +3894,9 @@ msgstr "已加载 {0}/{1}…"
 
 msgid "Loading commands"
 msgstr "正在加载命令"
+
+msgid "Loading corporate actions…"
+msgstr ""
 
 msgid "Loading models"
 msgstr "正在加载模型"
@@ -7015,6 +7021,9 @@ msgstr "实线"
 
 msgid "Some are on the chart. Deleting them takes them off the chart too."
 msgstr "其中一些在图表上。删除后也会从图表上移除。"
+
+msgid "Some corporate actions couldn't load: {why}"
+msgstr ""
 
 msgid "Some stocks showed a sudden drop or jump on 1 January where Yahoo had only partly adjusted for a split or bonus. Those charts are smooth again."
 msgstr "部分股票在 1 月 1 日出现突然的下跌或跳涨，原因是 Yahoo 只对拆股或送股做了部分调整。这些图表现已恢复连贯。"

@@ -798,7 +798,7 @@ impl App {
             "undo" => self.tool_undo(chat, a),
             "open_panel" => self.tool_open_panel(a),
             "seasonality" => return self.tool_seasonality((chat, request, id), a),
-            "calendar" => self.tool_calendar(a),
+            "calendar" => return self.tool_calendar((chat, request, id), a),
             "order_flow" => return self.tool_order_flow((chat, request, id), a),
             "custom_index" => return self.tool_custom_index((chat, request, id), a),
             "market_overview" => return self.tool_overview((chat, request, id), a),
@@ -960,6 +960,7 @@ impl App {
                 let n = c.bars.len();
                 let run = self.scripts.iter().find(|r| r.uid == Some(st.uid));
                 let failed = run.and_then(|r| r.error.as_ref()).is_some();
+                let loading = self.study_loading_note(st);
                 let values: serde_json::Map<String, Value> = if failed {
                     serde_json::Map::new()
                 } else {
@@ -987,6 +988,8 @@ impl App {
                     "kind": run.map(|r| r.kind.clone()).filter(|k| !k.is_empty()).unwrap_or_else(|| "indicator".into()),
                     "visible": st.visible,
                     "latest_values": values,
+                    "loading": loading.is_some(),
+                    "loading_note": loading.unwrap_or(""),
                     "error": run.and_then(|r| r.error.clone()),
                 })
             })

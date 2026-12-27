@@ -884,6 +884,10 @@ fn qa_strategy_settings_validation_and_walkforward_with_sharpe_and_small_mc() {
         }),
     );
     let v: Value = serde_json::from_str(&r).unwrap();
+    assert!(
+        v["efficiency_pct"].as_f64().is_some_and(|x| x.is_finite()),
+        "walk-forward efficiency_pct must be numeric: {r}"
+    );
     let wins = v["windows"].as_array().expect("windows array");
     assert!(!wins.is_empty(), "{r}");
     assert!(
@@ -894,6 +898,28 @@ fn qa_strategy_settings_validation_and_walkforward_with_sharpe_and_small_mc() {
         assert!(w.get("no_trades_in_window").is_some(), "{w}");
         assert!(w["best_inputs"].is_object() || w["no_trades_in_window"] == true, "{w}");
     }
+    // The QA repro (default net-profit objective) also has numeric efficiency.
+    let r = ok(
+        &mut d,
+        "strategy_lab",
+        json!({
+            "action": "run", "mode": "walk_forward",
+            "params": [
+                {"input": "Fast", "from": 5, "to": 9, "step": 2},
+                {"input": "Slow", "from": 20, "to": 24, "step": 2}
+            ],
+            "in_sample": 1000, "out_sample": 200, "trials": 9
+        }),
+    );
+    let v: Value = serde_json::from_str(&r).unwrap();
+    assert!(v["efficiency_pct"].as_f64().is_some_and(|x| x.is_finite()), "{r}");
+    assert!(v["out_of_sample_trades"].as_u64().is_some_and(|n| n > 0), "{r}");
+    assert!(
+        v["windows"]
+            .as_array()
+            .is_some_and(|w| w.iter().any(|x| x["best_inputs"].is_object())),
+        "{r}"
+    );
     // Too long a window errors clearly instead of reporting empty windows.
     let e = fails(
         &mut d,
@@ -1120,7 +1146,7 @@ fn qa_workspaces_chart_counts_moves_and_watchlist_add_flag_delete() {
             .any(|s| s.as_str().unwrap().contains("BTCUSDT"))
     );
 
-    // WL-1: deleting the open list goes back to the one before it.
+    // WL-1: switching from L3 to L2 remembers L3, so deleting L2 restores L3.
     for n in ["L1", "L2", "L3"] {
         ok(&mut d, "watchlist", json!({"action": "create", "name": n}));
     }
@@ -1128,8 +1154,8 @@ fn qa_workspaces_chart_counts_moves_and_watchlist_add_flag_delete() {
     ok(&mut d, "watchlist", json!({"action": "delete", "name": "L2"}));
     let l = data(&mut d, "watchlist", json!({"action": "list"}));
     assert_eq!(
-        l["open"]["name"], "L1",
-        "deleting the open list jumped to the wrong one: {l}"
+        l["open"]["name"], "L3",
+        "deleting the open list didn't restore the previous one: {l}"
     );
     let active = l["lists"]
         .as_array()
@@ -1137,5 +1163,307 @@ fn qa_workspaces_chart_counts_moves_and_watchlist_add_flag_delete() {
         .iter()
         .find(|x| x["active"] == true)
         .unwrap();
-    assert_eq!(active["name"], "L1");
+    assert_eq!(active["name"], "L3");
+}
+
+// ------------------------------------------------- follow-up brief regressions
+
+#[test]
+fn qa_wl1_delete_restores_previously_open_watchlist() {
+    let mut d = start("qa-wl1");
+    // Repro: switch Crypto -> create QA WL (auto-opens) -> delete QA WL -> Crypto.
+    ok(&mut d, "watchlist", json!({"action": "create", "name": "Crypto"}));
+    ok(&mut d, "watchlist", json!({"action": "create", "name": "Commodities"}));
+    ok(&mut d, "watchlist", json!({"action": "switch", "name": "Crypto"}));
+    ok(
+        &mut d,
+        "watchlist",
+        json!({"action": "create", "name": "QA WL", "symbols": ["BTCUSDT"]}),
+    );
+    let l = data(&mut d, "watchlist", json!({"action": "list"}));
+    assert_eq!(l["open"]["name"], "QA WL");
+    ok(&mut d, "watchlist", json!({"action": "delete", "name": "QA WL"}));
+    let l = data(&mut d, "watchlist", json!({"action": "list"}));
+    assert_eq!(l["open"]["name"], "Crypto", "{l}");
+
+    // Same for a list created with no symbols.
+    ok(&mut d, "watchlist", json!({"action": "create", "name": "QA Sec"}));
+    ok(&mut d, "watchlist", json!({"action": "delete", "name": "QA Sec"}));
+    let l = data(&mut d, "watchlist", json!({"action": "list"}));
+    assert_eq!(l["open"]["name"], "Crypto", "{l}");
+
+    // Deleting a non-active list leaves the active one alone.
+    ok(&mut d, "watchlist", json!({"action": "delete", "name": "Commodities"}));
+    let l = data(&mut d, "watchlist", json!({"action": "list"}));
+    assert_eq!(l["open"]["name"], "Crypto", "{l}");
+
+    // A list opened via screener to_watchlist restores the prior list on delete.
+    ok(
+        &mut d,
+        "screener",
+        json!({"action": "run", "universe": "Crypto majors", "timeframe": "1D"}),
+    );
+    ok(
+        &mut d,
+        "screener",
+        json!({"action": "to_watchlist", "name": "Screen List", "top": 2}),
+    );
+    let l = data(&mut d, "watchlist", json!({"action": "list"}));
+    assert_eq!(l["open"]["name"], "Screen List");
+    ok(&mut d, "watchlist", json!({"action": "delete", "name": "Screen List"}));
+    let l = data(&mut d, "watchlist", json!({"action": "list"}));
+    assert_eq!(
+        l["open"]["name"], "Crypto",
+        "to_watchlist delete didn't restore prior: {l}"
+    );
+
+    // Deleting down to the only list leaves it active; deleting it is refused.
+    while d.app.watchlists.len() > 1 {
+        let name = d.app.watchlists[0].name.clone();
+        ok(&mut d, "watchlist", json!({"action": "delete", "name": name}));
+    }
+    let only = d.app.watchlists[0].name.clone();
+    let e = fails(&mut d, "watchlist", json!({"action": "delete", "name": only}));
+    assert!(e.contains("only watchlist"), "{e}");
+    assert_eq!(d.app.active_list, 0);
+}
+
+#[test]
+fn qa_sym2_calendar_corporate_actions_and_states() {
+    use sonicview_data::earnings::Earning;
+    use sonicview_data::yahoo::Corporate;
+    let mut d = start("qa-sym2");
+    ok(&mut d, "open_symbol", json!({"symbol": "NASDAQ:AAPL"}));
+    d.wait(|a| a.chart.symbol.id == "NASDAQ:AAPL" && !a.chart.bars.is_empty());
+    let day = 86_400_000i64;
+    let now = jiff::Timestamp::now().as_millisecond();
+    let split_2020 = jiff::civil::date(2020, 8, 31)
+        .to_zoned(jiff::tz::TimeZone::UTC)
+        .unwrap()
+        .timestamp()
+        .as_millisecond();
+    let sample = Corporate {
+        dividends: vec![(now - 90 * day, 0.25), (now - 180 * day, 0.24)],
+        splits: vec![(split_2020, 4.0)],
+        earnings: vec![
+            Earning {
+                time: now - 30 * day,
+                eps: Some(1.65),
+                estimate: Some(1.63),
+                surprise: Some(1.23),
+            },
+            Earning {
+                time: now + 30 * day,
+                eps: None,
+                estimate: Some(2.91),
+                surprise: None,
+            },
+        ],
+        unavailable: None,
+    };
+    d.app.chart.corporate = Some(sample);
+    let cal = data(&mut d, "calendar", json!({"days": 360}));
+    let divs = cal["dividends"].as_array().expect("dividends array");
+    assert_eq!(divs.len(), 2, "{cal}");
+    assert!(divs.iter().any(|x| (x["amount"].as_f64().unwrap() - 0.25).abs() < 1e-9));
+    let splits = cal["splits"].as_array().expect("splits array");
+    assert!(
+        splits
+            .iter()
+            .any(|x| { x["date"] == "2020-08-31" && (x["new_shares_per_old"].as_f64().unwrap() - 4.0).abs() < 1e-9 }),
+        "{cal}"
+    );
+    let earnings = cal["earnings"].as_array().expect("earnings array");
+    assert!(earnings.len() >= 2, "{cal}");
+    assert!(
+        earnings
+            .iter()
+            .any(|x| x["reported_eps"].as_f64() == Some(1.65) && x["estimate"].as_f64() == Some(1.63))
+    );
+    assert!(
+        earnings
+            .iter()
+            .any(|x| x["upcoming"] == true && x["estimate"].as_f64() == Some(2.91))
+    );
+    assert!(
+        cal.get("corporate").is_none(),
+        "loaded data must not read as none: {cal}"
+    );
+
+    // Genuinely none (source answered, empty).
+    d.app.chart.corporate = Some(Corporate::default());
+    let cal = data(&mut d, "calendar", json!({"days": 360}));
+    assert_eq!(cal["corporate"], "No dividends, splits or earnings for this symbol.");
+    assert_eq!(cal["dividends"], json!([]));
+    assert!(cal.get("corporate_unavailable").is_none(), "{cal}");
+
+    // Provider failure with no data: explicit unavailable, never "none".
+    d.app.chart.corporate = Some(Corporate {
+        unavailable: Some("Yahoo is too slow to answer right now.".into()),
+        ..Default::default()
+    });
+    let cal = data(&mut d, "calendar", json!({"days": 360}));
+    let msg = cal["corporate"].as_str().unwrap();
+    assert!(msg.starts_with("Unavailable:"), "{cal}");
+    assert!(msg.contains("Yahoo is too slow"), "{cal}");
+    assert!(!msg.to_lowercase().contains("no dividends"), "{cal}");
+    assert!(
+        cal["corporate_unavailable"]
+            .as_str()
+            .unwrap()
+            .contains("Yahoo is too slow"),
+        "{cal}"
+    );
+
+    // Partial failure: data that did arrive is still returned with the error.
+    d.app.chart.corporate = Some(Corporate {
+        dividends: vec![(now - 10 * day, 0.25)],
+        unavailable: Some("earnings: Nasdaq didn't answer".into()),
+        ..Default::default()
+    });
+    let cal = data(&mut d, "calendar", json!({"days": 360}));
+    assert_eq!(cal["dividends"].as_array().unwrap().len(), 1, "{cal}");
+    assert_eq!(cal["corporate_unavailable"], "earnings: Nasdaq didn't answer");
+    assert!(cal.get("corporate").is_none(), "{cal}");
+
+    // Waiting: while corporate actions are loading on a stock, calendar waits
+    // for the Event instead of replying "none"; once it arrives it answers.
+    d.app.chart.corporate = None;
+    let n = d.app.claude.answers.len();
+    let r = d.app.claude_tool(1, "r", &json!(1), "calendar", &json!({"days": 360}));
+    if r.is_none() {
+        assert!(
+            d.app
+                .claude
+                .waiting
+                .iter()
+                .any(|w| matches!(w.wait, super::control::Wait::Corporate { .. })),
+            "calendar didn't wait for corporate actions"
+        );
+        d.app.chart.corporate = Some(Corporate {
+            dividends: vec![(now - 5 * day, 0.25)],
+            ..Default::default()
+        });
+        d.app.poll_tool_waits();
+        assert!(d.app.claude.answers.len() > n, "waiting calendar wasn't answered");
+        let text = d.app.claude.answers.last().unwrap()["content"][0]["text"]
+            .as_str()
+            .unwrap()
+            .to_string();
+        let cal: Value = serde_json::from_str(&text).unwrap();
+        assert_eq!(cal["dividends"].as_array().unwrap().len(), 1, "{cal}");
+    }
+}
+
+#[test]
+fn qa_cv1_go_to_reply_matches_view_range() {
+    let mut d = start("qa-cv1b");
+    let reply = ok(
+        &mut d,
+        "chart_view",
+        json!({"action": "go_to", "from": "2026-12-20", "to": "2026-12-22"}),
+    );
+    let view = ok(&mut d, "chart_view", json!({"action": "view"}));
+    assert_eq!(reply, view, "go_to reply and view differ");
+    assert!(reply.contains("2026-12-2"), "unexpected range: {reply}");
+}
+
+#[test]
+fn qa_ind2_adr_reports_loading_then_becomes_numeric() {
+    let mut d = start("qa-ind2b");
+    ok(&mut d, "set_timeframe", json!({"timeframe": "1m"}));
+    let adr = sonicview_series::builtins::by_id("adr").unwrap();
+    // Add directly so no frame loads the daily feed between add and read.
+    d.app.add_study(adr);
+    // Immediately (before daily bars are in) values says loading, not blank.
+    let r = d
+        .app
+        .tool_indicator(&json!({"action": "values", "name": "ADR 14", "count": 3}));
+    let t = r["content"][0]["text"].as_str().unwrap_or("");
+    assert!(
+        r["isError"].as_bool().unwrap_or(false),
+        "values went through blank: {t}"
+    );
+    assert!(
+        t.to_lowercase().contains("loading"),
+        "not an explicit loading state: {t}"
+    );
+    // get_chart marks the study as loading with a note, not silent null values.
+    let chart: Value = serde_json::from_str(&ok(&mut d, "get_chart", json!({}))).unwrap();
+    let st = chart["studies"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .find(|s| s["title"].as_str().is_some_and(|t| t.starts_with("ADR")))
+        .expect("ADR study in get_chart");
+    assert_eq!(st["loading"], true, "{st}");
+    assert!(st["loading_note"].as_str().unwrap().contains("loading"), "{st}");
+    // Within a couple of seconds the daily bars land and values are numeric.
+    d.wait(|a| {
+        a.chart.studies.iter().find(|s| s.meta().id == "adr").is_some_and(|s| {
+            s.inst
+                .out
+                .plots
+                .first()
+                .and_then(|p| p.last())
+                .is_some_and(|v| v.is_finite() && *v > 0.0)
+        })
+    });
+    let csv = ok(
+        &mut d,
+        "indicator",
+        json!({"action": "values", "name": "ADR 14", "count": 3}),
+    );
+    let rows: Vec<&str> = csv.lines().skip(1).collect();
+    assert_eq!(rows.len(), 3, "{csv}");
+    assert!(
+        rows.iter().all(|l| {
+            l.split(',')
+                .nth(1)
+                .and_then(|v| v.parse::<f64>().ok())
+                .is_some_and(|v| v > 0.0)
+        }),
+        "{csv}"
+    );
+    let chart: Value = serde_json::from_str(&ok(&mut d, "get_chart", json!({}))).unwrap();
+    let st = chart["studies"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .find(|s| s["title"].as_str().is_some_and(|t| t.starts_with("ADR")))
+        .unwrap();
+    assert_eq!(st["loading"], false, "{st}");
+    assert!(
+        st["latest_values"]["ADR"]
+            .as_str()
+            .and_then(|v| v.replace(',', "").parse::<f64>().ok())
+            .is_some_and(|v| v > 0.0),
+        "{st}"
+    );
+}
+
+/// Live check for SYM-2: AAPL on a real feed returns actual dividends,
+/// the 2020 4:1 split and earnings rows from the Calendar tool.
+#[test]
+#[ignore = "live network: fetches AAPL corporate actions from Yahoo/Nasdaq"]
+fn live_calendar_shows_aapl_corporate_actions() {
+    let mut d = Driver::live("qa-live-sym2");
+    ok(&mut d, "open_symbol", json!({"symbol": "NASDAQ:AAPL"}));
+    d.wait(|a| a.chart.symbol.id == "NASDAQ:AAPL" && !a.chart.bars.is_empty());
+    let cal = data(&mut d, "calendar", json!({"days": 360}));
+    let divs = cal["dividends"].as_array().expect("dividends");
+    assert!(!divs.is_empty(), "{cal}");
+    let splits = cal["splits"].as_array().expect("splits");
+    assert!(
+        splits
+            .iter()
+            .any(|s| s["date"] == "2020-08-31" && (s["new_shares_per_old"].as_f64().unwrap() - 4.0).abs() < 1e-9),
+        "{cal}"
+    );
+    let earnings = cal["earnings"].as_array().expect("earnings");
+    assert!(earnings.len() >= 2, "{cal}");
+    assert!(earnings.iter().any(|e| e["reported_eps"].is_number()), "{cal}");
+    assert!(earnings.iter().any(|e| e["upcoming"] == true), "{cal}");
+    assert!(cal.get("corporate_unavailable").is_none(), "{cal}");
+    assert!(cal.get("corporate").is_none(), "{cal}");
 }

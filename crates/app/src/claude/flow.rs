@@ -46,7 +46,32 @@ fn norm(s: &str) -> String {
 impl App {
     // ------------------------------------------------------------ calendar
 
-    pub(crate) fn tool_calendar(&mut self, a: &Value) -> Value {
+    pub(crate) fn tool_calendar(&mut self, ctx: (u64, &str, &Value), a: &Value) -> Option<Value> {
+        let r = self.calendar_answer(a);
+        if r["isError"].as_bool() == Some(true) {
+            return Some(r);
+        }
+        // A stock's corporate actions come from the session shortly after
+        // the bars: wait for them instead of misreporting "none" meanwhile.
+        if self.chart.corporate.is_none() && sonicview_data::yahoo::corporate_applies(&self.chart.symbol) {
+            let (chat, request, id) = ctx;
+            self.claude.waiting.push(Waiting {
+                chat,
+                request: request.to_string(),
+                id: id.clone(),
+                wait: Wait::Corporate {
+                    chart: self.chart.id,
+                    symbol: self.chart.symbol.id.clone(),
+                    args: a.clone(),
+                },
+                since: Instant::now(),
+            });
+            return None;
+        }
+        Some(r)
+    }
+
+    pub(super) fn calendar_answer(&self, a: &Value) -> Value {
         let days = match a.get("days") {
             None | Some(Value::Null) => 120,
             Some(_) => match super::control::int_arg(a, "days", 1, 365) {
@@ -136,10 +161,12 @@ impl App {
         out["symbol"] = json!(self.chart.symbol.id);
         match &self.chart.corporate {
             Some(c) => {
-                let tz = self.chart.sym_tz.clone();
+                // Corporate events are dated at UTC midnight of the exchange's
+                // day (as the Calendar panel shows them): never shift again.
+                let utc = jiff::tz::TimeZone::UTC;
                 let day = |ms: i64| {
                     jiff::Timestamp::from_millisecond(ms)
-                        .map_or(String::new(), |t| t.to_zoned(tz.clone()).date().to_string())
+                        .map_or(String::new(), |t| t.to_zoned(utc.clone()).date().to_string())
                 };
                 let recent = |v: &[(i64, f64)]| -> Vec<(i64, f64)> {
                     let mut v = v.to_vec();
@@ -176,11 +203,22 @@ impl App {
                     })
                     .collect();
                 out["earnings"] = json!(earnings);
+                let any = !c.dividends.is_empty() || !c.splits.is_empty() || !c.earnings.is_empty();
+                if let Some(why) = &c.unavailable {
+                    out["corporate_unavailable"] = json!(why);
+                    if !any {
+                        out["corporate"] = json!(format!("Unavailable: {why}"));
+                    }
+                } else if !any {
+                    out["corporate"] = json!("No dividends, splits or earnings for this symbol.");
+                }
             }
             None => {
                 out["corporate"] = json!(match self.chart.symbol.kind {
                     sonicview_core::AssetKind::Crypto | sonicview_core::AssetKind::Forex =>
                         "None for this market (no dividends, splits or earnings).",
+                    _ if sonicview_data::yahoo::corporate_applies(&self.chart.symbol) =>
+                        "Corporate actions are still loading. Try again in a moment.",
                     _ => "No dividends, splits or earnings for this symbol.",
                 });
             }

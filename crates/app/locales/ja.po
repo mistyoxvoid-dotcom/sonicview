@@ -1816,6 +1816,9 @@ msgstr "テイクプロフィットをコピー"
 msgid "Copy this chart"
 msgstr "このチャートをコピー"
 
+msgid "Corporate actions unavailable: {why}"
+msgstr ""
+
 msgid "Corpus Christi"
 msgstr "聖体の祝日"
 
@@ -3891,6 +3894,9 @@ msgstr "{1}件中{0}件を読み込み済み…"
 
 msgid "Loading commands"
 msgstr "コマンドを読み込み中"
+
+msgid "Loading corporate actions…"
+msgstr ""
 
 msgid "Loading models"
 msgstr "モデルを読み込み中"
@@ -7015,6 +7021,9 @@ msgstr "実線"
 
 msgid "Some are on the chart. Deleting them takes them off the chart too."
 msgstr "一部はチャート上にあります。削除するとチャートからも外れます。"
+
+msgid "Some corporate actions couldn't load: {why}"
+msgstr ""
 
 msgid "Some stocks showed a sudden drop or jump on 1 January where Yahoo had only partly adjusted for a split or bonus. Those charts are smooth again."
 msgstr "Yahoo が株式分割や無償交付を一部しか調整していなかった銘柄で、1月1日に急落や急騰が表示されていました。これらのチャートは正しくつながります。"

@@ -4162,6 +4162,7 @@ mod formula_tests {
             dividends: vec![(at, 13.0)],
             splits: Vec::new(),
             earnings: Vec::new(),
+            ..Default::default()
         });
         for _ in 0..30 {
             d.frame(vec![]);

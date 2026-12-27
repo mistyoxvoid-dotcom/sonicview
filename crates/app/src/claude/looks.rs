@@ -882,7 +882,7 @@ impl App {
             }
         };
         self.show_flagged(None);
-        self.active_list = k;
+        self.activate_watchlist(k);
         self.save_watchlists();
         if self.agent_anim && self.agent_sees_list(k) {
             let rows = ids.iter().take(super::control::WATCH_SHOWN);

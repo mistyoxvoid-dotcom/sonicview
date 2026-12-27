@@ -1244,19 +1244,28 @@ fn shared_corporate(
         return c.clone();
     }
     let (c, answered) = fetch();
-    if answered {
+    // Only a complete answer is cached; a failure keeps the previous good
+    // data (if any) and carries the error so the caller can say so.
+    if answered && c.unavailable.is_none() {
         *kept = Some((now, c.clone()));
         return c;
     }
     match kept.as_ref() {
-        Some((_, last)) if c.dividends.is_empty() && c.splits.is_empty() => {
-            let mut last = last.clone();
-            if !c.earnings.is_empty() {
-                last.earnings = c.earnings;
+        Some((_, last)) => {
+            let mut out = last.clone();
+            if !c.dividends.is_empty() {
+                out.dividends = c.dividends;
             }
-            last
+            if !c.splits.is_empty() {
+                out.splits = c.splits;
+            }
+            if !c.earnings.is_empty() {
+                out.earnings = c.earnings;
+            }
+            out.unavailable = c.unavailable;
+            out
         }
-        _ => c,
+        None => c,
     }
 }
 
@@ -1564,13 +1573,7 @@ impl Session {
     /// and Nasdaq, whichever source serves the prices). Demo stocks get
     /// made-up earnings.
     fn corporate(&mut self, demo: bool) {
-        use sonicview_core::AssetKind;
-        let stocky = matches!(self.symbol.kind, AssetKind::Stock | AssetKind::Fund)
-            && matches!(
-                self.symbol.exchange(),
-                "NASDAQ" | "NYSE" | "AMEX" | "NSE" | "BSE" | "YAHOO" | sonicview_core::b3::EXCHANGE
-            );
-        if !stocky {
+        if !crate::yahoo::corporate_applies(&self.symbol) {
             return;
         }
         let earns = crate::earnings::applies(&self.symbol);
@@ -1586,11 +1589,27 @@ impl Session {
         } else {
             let symbol = self.symbol.clone();
             shared_corporate(&self.symbol.id, crate::provider::now_ms(), move || {
-                let events = Yahoo::default().corporate(&symbol);
-                let answered = events.is_ok();
-                let mut c = events.unwrap_or_default();
+                let mut c = crate::yahoo::Corporate::default();
+                let mut answered = false;
+                let mut errors = Vec::new();
+                match Yahoo::default().corporate(&symbol) {
+                    Ok(events) => {
+                        c = events;
+                        answered = true;
+                    }
+                    Err(e) => errors.push(format!("dividends and splits: {e}")),
+                }
                 if earns {
-                    c.earnings = crate::earnings::fetch(&symbol).unwrap_or_default();
+                    match crate::earnings::fetch(&symbol) {
+                        Ok(e) => {
+                            c.earnings = e;
+                            answered = true;
+                        }
+                        Err(e) => errors.push(format!("earnings: {e}")),
+                    }
+                }
+                if !errors.is_empty() {
+                    c.unavailable = Some(errors.join("; "));
                 }
                 (c, answered)
             })
@@ -4073,5 +4092,26 @@ mod tests {
             .find(|c| c.exchange() == "COMEX")
             .unwrap();
         assert!(super::searchable(&g, &f));
+    }
+    #[test]
+    fn a_failed_corporate_fetch_is_unavailable_not_none() {
+        use crate::yahoo::Corporate;
+        let fail = || Corporate {
+            unavailable: Some("Yahoo is down".into()),
+            ..Default::default()
+        };
+        let got = shared_corporate("TEST:UNAVAILABLE", 0, || (fail(), false));
+        assert_eq!(got.unavailable.as_deref(), Some("Yahoo is down"));
+        assert!(got.dividends.is_empty());
+        // A cached answer stays, and carries the error so it isn't shown as fresh/none.
+        let good = || Corporate {
+            dividends: vec![(1, 0.5)],
+            ..Default::default()
+        };
+        let first = shared_corporate("TEST:PARTIAL", 0, || (good(), true));
+        assert!(first.unavailable.is_none() && first.dividends.len() == 1);
+        let again = shared_corporate("TEST:PARTIAL", CORPORATE_FOR + 1, || (fail(), false));
+        assert_eq!(again.dividends, vec![(1, 0.5)]);
+        assert_eq!(again.unavailable.as_deref(), Some("Yahoo is down"));
     }
 }

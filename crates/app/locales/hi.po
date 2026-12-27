@@ -1816,6 +1816,9 @@ msgstr "टेक प्रॉफ़िट कॉपी करें"
 msgid "Copy this chart"
 msgstr "यह चार्ट कॉपी करें"
 
+msgid "Corporate actions unavailable: {why}"
+msgstr ""
+
 msgid "Corpus Christi"
 msgstr "कॉर्पस क्रिस्टी"
 
@@ -3891,6 +3894,9 @@ msgstr "{1} में से {0} लोड हुए…"
 
 msgid "Loading commands"
 msgstr "कमांड लोड हो रहे हैं"
+
+msgid "Loading corporate actions…"
+msgstr ""
 
 msgid "Loading models"
 msgstr "मॉडल लोड हो रहे हैं"
@@ -7015,6 +7021,9 @@ msgstr "ठोस"
 
 msgid "Some are on the chart. Deleting them takes them off the chart too."
 msgstr "कुछ चार्ट पर हैं। उन्हें हटाने से वे चार्ट से भी हट जाएँगे।"
+
+msgid "Some corporate actions couldn't load: {why}"
+msgstr ""
 
 msgid "Some stocks showed a sudden drop or jump on 1 January where Yahoo had only partly adjusted for a split or bonus. Those charts are smooth again."
 msgstr "कुछ शेयरों में 1 जनवरी को अचानक गिरावट या उछाल दिखता था, जहाँ Yahoo ने स्प्लिट या बोनस को केवल आंशिक रूप से समायोजित किया था। वे चार्ट अब फिर से सही हैं।"

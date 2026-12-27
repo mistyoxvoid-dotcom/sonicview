@@ -66,6 +66,9 @@ pub struct App {
     pub last_tab: Tab,
     pub watchlists: Vec<crate::watchlists::Watchlist>,
     pub active_list: usize,
+    /// The watchlist that was open before this one, by id: deleting the open
+    /// list restores it (if it still exists), else the first list.
+    pub prev_list: Option<i64>,
     /// Flagged symbols, in the order flagged (`watchlists::Flag`).
     pub flags: Vec<crate::watchlists::Flagged>,
     /// The colour's list open in the watchlist, if one is.
@@ -413,6 +416,7 @@ impl App {
             layout,
             watchlists,
             active_list,
+            prev_list: None,
             flags,
             flag_view: None,
             last_flag: Default::default(),

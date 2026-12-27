@@ -214,6 +214,20 @@ impl App {
         }
     }
 
+    /// Why a study on the active chart has no values yet: it reads the
+    /// symbol's daily history and that is still loading. None when ready
+    /// (or when it doesn't read daily bars).
+    pub(crate) fn study_loading_note(&self, sv: &crate::chart::StudyView) -> Option<&'static str> {
+        sv.inst.wants_daily()?;
+        let have = self
+            .chart
+            .daily
+            .as_ref()
+            .filter(|(id, _)| *id == self.chart.symbol.id)
+            .is_some_and(|(_, d)| !d.bars.is_empty());
+        (!have).then_some("its daily history is loading")
+    }
+
     fn indicator_title(&self, uid: u64) -> String {
         self.chart
             .studies

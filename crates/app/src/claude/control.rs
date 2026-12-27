@@ -48,6 +48,12 @@ pub enum Wait {
         /// `get`'s own, when it asked for a chart of it.
         args: Value,
     },
+    /// The chart symbol's corporate actions arriving (`flow.rs`).
+    Corporate {
+        chart: u64,
+        symbol: String,
+        args: Value,
+    },
     /// A symbol's headlines (`news.rs`).
     News {
         seq: u64,
@@ -400,6 +406,22 @@ impl App {
                         None
                     }
                 }
+                Wait::Corporate { chart, symbol, args } => {
+                    let (chart, symbol, args) = (*chart, symbol.clone(), args.clone());
+                    if self.chart.id == chart && self.chart.symbol.id == symbol && self.chart.corporate.is_some() {
+                        Some(self.calendar_answer(&args))
+                    } else if self.chart.id != chart || self.chart.symbol.id != symbol {
+                        Some(error(
+                            "The chart changed while waiting for corporate actions. Try again on this symbol.",
+                        ))
+                    } else if age > Duration::from_secs(45) {
+                        Some(error(
+                            "Corporate actions are unavailable right now: the data provider didn't answer. Try again in a moment.",
+                        ))
+                    } else {
+                        None
+                    }
+                }
                 Wait::News { seq, symbol, top } => {
                     let (seq, symbol, top) = (*seq, symbol.clone(), *top);
                     match self.news_answer(seq, &symbol, top) {
@@ -640,16 +662,9 @@ impl App {
                 for p in &mut self.chart.panes {
                     p.scale.auto = true;
                 }
-                let note = if bars[0].time > from {
-                    " (that's as far back as this symbol's history goes)"
-                } else {
-                    ""
-                };
-                text(format!(
-                    "Showing {} to {}{note}.",
-                    iso(bars[i0].time),
-                    iso(bars[i1].time)
-                ))
+                // Report the view actually applied (same as the view action),
+                // not the requested range: the view may be wider or clamped.
+                text(self.view_note())
             }
             "view" => text(self.view_note()),
             "pan" => {
@@ -1303,7 +1318,7 @@ impl App {
                     name: name.to_string(),
                     items: Vec::new(),
                 });
-                self.active_list = self.watchlists.len() - 1;
+                self.activate_watchlist(self.watchlists.len() - 1);
                 self.show_flagged(None);
                 self.save_watchlists();
                 if list(a, "symbols").is_empty() {
@@ -1314,7 +1329,7 @@ impl App {
             }
             "switch" => match self.list_index(name) {
                 Some(k) => {
-                    self.active_list = k;
+                    self.activate_watchlist(k);
                     self.show_flagged(None);
                     self.save_watchlists();
                     text(format!("{} is open.", self.watchlists[k].name))
@@ -1343,17 +1358,11 @@ impl App {
             "delete" => match self.list_index(name) {
                 _ if self.watchlists.len() <= 1 => error("That's the only watchlist; it can't go."),
                 Some(k) if !name.is_empty() => {
-                    let gone = self.watchlists.remove(k).name;
-                    // Deleting the open list goes back to the one before it
-                    // (the list that was open stays open otherwise).
-                    self.active_list = if k == self.active_list {
-                        k.saturating_sub(1)
-                    } else if k < self.active_list {
-                        self.active_list - 1
-                    } else {
-                        self.active_list
+                    // Deleting the open list restores the previously open
+                    // one (or the first list when that one is gone).
+                    let Some(gone) = self.delete_watchlist(k) else {
+                        return Some(error("That's the only watchlist; it can't go."));
                     };
-                    self.active_list = self.active_list.min(self.watchlists.len() - 1);
                     self.show_flagged(None);
                     self.save_watchlists();
                     text(format!("Deleted {gone}."))

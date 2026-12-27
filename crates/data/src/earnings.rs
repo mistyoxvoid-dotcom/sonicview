@@ -212,9 +212,14 @@ pub(crate) fn parse_next(v: &serde_json::Value, tz: &jiff::tz::TimeZone, now: i6
 /// Nasdaq's last four quarters (report date, EPS, consensus).
 fn nasdaq(agent: &ureq::Agent, ticker: &str, tz: &jiff::tz::TimeZone) -> Result<Vec<Earning>> {
     let url = format!("{NASDAQ}/{}/earnings-surprise", crate::yahoo::urlencode(ticker));
+    // Nasdaq's endpoint can stall indefinitely on some networks: don't let
+    // one slow source hold up the chart's other earnings and dividends.
     let mut resp = agent
         .get(&url)
         .header("Accept", "application/json")
+        .config()
+        .timeout_global(Some(std::time::Duration::from_secs(6)))
+        .build()
         .call()
         .map_err(|_| Error::Offline)?;
     let body = resp.body_mut().read_to_string().map_err(|_| Error::Offline)?;

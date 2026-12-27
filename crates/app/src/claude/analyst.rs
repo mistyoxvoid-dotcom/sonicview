@@ -513,6 +513,12 @@ impl App {
             .iter()
             .find(|s| s.uid == uid)
             .ok_or("That study just went away.")?;
+        if self.study_loading_note(sv).is_some() {
+            return Err(format!(
+                "{} is still loading: its daily history is on its way. Try again in a moment.",
+                sv.title(true)
+            ));
+        }
         let meta = sv.meta();
         // Every plot with values (a candle's high, low and close parts too),
         // not bgcolor/barcolor.

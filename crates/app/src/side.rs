@@ -476,7 +476,7 @@ impl App {
         }
         // Every stock gets its own view (earnings, even with no dividends or
         // splits), and anything else that has events (a fund's dividends).
-        let corporate = sonicview_data::earnings::applies(&self.chart.symbol)
+        let corporate = sonicview_data::yahoo::corporate_applies(&self.chart.symbol)
             || self
                 .chart
                 .corporate
@@ -736,7 +736,12 @@ impl App {
     fn calendar_symbol(&mut self, ui: &mut Ui, t: &Theme) {
         let none = tr("No dividends, splits or earnings");
         let Some(c) = &self.chart.corporate else {
-            crate::widgets::empty_state(ui, t, ph::CALENDAR_BLANK, none);
+            let msg = if sonicview_data::yahoo::corporate_applies(&self.chart.symbol) {
+                tr("Loading corporate actions…")
+            } else {
+                none
+            };
+            crate::widgets::empty_state(ui, t, ph::CALENDAR_BLANK, msg);
             return;
         };
         // The events' dates are the exchange's days, kept as UTC midnight.
@@ -783,8 +788,16 @@ impl App {
             ev.push((e.time, kind, tr("Earnings"), value, col, tip));
         }
         if ev.is_empty() {
-            crate::widgets::empty_state(ui, t, ph::CALENDAR_BLANK, none);
+            let msg = match &c.unavailable {
+                Some(why) => trf!("Corporate actions unavailable: {why}"),
+                None => none.to_string(),
+            };
+            crate::widgets::empty_state(ui, t, ph::CALENDAR_BLANK, &msg);
             return;
+        }
+        if let Some(why) = &c.unavailable {
+            ui.label(egui::RichText::new(trf!("Some corporate actions couldn't load: {why}")).color(t.warn));
+            ui.add_space(4.0);
         }
         let day = |ms: i64| {
             jiff::Timestamp::from_millisecond(ms)
@@ -1403,6 +1416,7 @@ mod calendar_tests {
                     surprise: None,
                 },
             ],
+            ..Default::default()
         });
         d.app.side.cal_tab = CalTab::Symbol;
         d.frame(vec![]);

@@ -1816,6 +1816,9 @@ msgstr "Kopiera ta hem vinst"
 msgid "Copy this chart"
 msgstr "Kopiera detta diagram"
 
+msgid "Corporate actions unavailable: {why}"
+msgstr ""
+
 msgid "Corpus Christi"
 msgstr "Kristi lekamens fest"
 
@@ -3891,6 +3894,9 @@ msgstr "Laddat {0} av {1}…"
 
 msgid "Loading commands"
 msgstr "Läser in kommandon"
+
+msgid "Loading corporate actions…"
+msgstr ""
 
 msgid "Loading models"
 msgstr "Laddar modeller"
@@ -7015,6 +7021,9 @@ msgstr "Heldragen"
 
 msgid "Some are on the chart. Deleting them takes them off the chart too."
 msgstr "Några finns på diagrammet. Tar du bort dem försvinner de också från diagrammet."
+
+msgid "Some corporate actions couldn't load: {why}"
+msgstr ""
 
 msgid "Some stocks showed a sudden drop or jump on 1 January where Yahoo had only partly adjusted for a split or bonus. Those charts are smooth again."
 msgstr "Vissa aktier visade ett plötsligt fall eller hopp den 1 januari där Yahoo bara delvis justerat för en split eller fondemission. De diagrammen är jämna igen."

@@ -1816,6 +1816,9 @@ msgstr ""
 msgid "Copy this chart"
 msgstr ""
 
+msgid "Corporate actions unavailable: {why}"
+msgstr ""
+
 msgid "Corpus Christi"
 msgstr ""
 
@@ -3890,6 +3893,9 @@ msgid "Loaded {0} of {1}…"
 msgstr ""
 
 msgid "Loading commands"
+msgstr ""
+
+msgid "Loading corporate actions…"
 msgstr ""
 
 msgid "Loading models"
@@ -7014,6 +7020,9 @@ msgid "Solid"
 msgstr ""
 
 msgid "Some are on the chart. Deleting them takes them off the chart too."
+msgstr ""
+
+msgid "Some corporate actions couldn't load: {why}"
 msgstr ""
 
 msgid "Some stocks showed a sudden drop or jump on 1 January where Yahoo had only partly adjusted for a split or bonus. Those charts are smooth again."
